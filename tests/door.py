@@ -26,7 +26,8 @@ with sync_playwright() as pw:
         const card=host.firstElementChild;
         const style=getComputedStyle(card);
         if(card.dataset.goat!==team || style.backgroundColor==='rgba(0, 0, 0, 0)')return false;
-        colors.add(style.backgroundColor+style.borderColor);
+        if(!style.backgroundImage.includes('conic-gradient'))return false;
+        colors.add(style.backgroundColor+style.getPropertyValue('--gem'));
       }
       host.remove();
       return teams.size===30 && colors.size===30;
@@ -52,5 +53,18 @@ with sync_playwright() as pw:
     assert page.locator('#doorStage.goat').count()==0
     page.evaluate('skipDoorReveal()')
     assert '97' in page.inner_text('.reveal-stats')
+    page.set_viewport_size(dict(width=390,height=844))
+    for score,tier,particles in [(90,'传奇',16),(95,'殿堂',0),(99,'GOAT',36)]:
+        page.evaluate(f'closeReveal(); drawTest({score})')
+        assert page.get_attribute('#doorStage','data-tier')==tier
+        assert page.locator('.door-sparks i').count()==particles
+        page.wait_for_selector('#doorFrame.open')
+        assert page.locator('#doorPlayer .card').count()==0
+        page.evaluate('skipDoorReveal()')
+        assert page.locator('#revealCards .card').count()==1
+    for score in [79,82,87]:
+        page.evaluate(f'closeReveal(); drawTest({score})')
+        assert page.locator('#doorStage').is_hidden()
+        assert page.locator('#revealCards .card').count()==1
     assert not errors,errors
     browser.close()

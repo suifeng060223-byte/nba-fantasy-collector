@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080f1e">
-<title>NBA 梦幻收藏家 V3.10</title>
+<title>NBA 梦幻收藏家 V3.11</title>
 <style>
 :root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -88,7 +88,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 .card[class*="rarity-"] .portrait{border-color:var(--edge);box-shadow:0 0 12px var(--glow),inset 0 -45px 35px #050914aa}
 .rarity-殿堂:before{border:1px solid #e9fbffbb;background:linear-gradient(120deg,#ffffff55,transparent 22%,transparent 65%,#b9eaff33),repeating-linear-gradient(45deg,transparent 0 13px,#dff7ff12 14px 15px);}
 .rarity-殿堂:after{opacity:.8;background:radial-gradient(circle at 12% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 22%,#dff8ff 0 1px,transparent 2px),radial-gradient(circle at 78% 78%,#fff 0 1px,transparent 2px),linear-gradient(135deg,transparent 30%,#d9f5ff22 50%,transparent 70%)}
-.rarity-殿堂 .edition-tag:after{content:" ✦ GOAT EDITION ✦";display:block;font-size:8px;margin-top:2px;letter-spacing:2px;color:#e7f9ff}
+.rarity-殿堂 .edition-tag:before,.rarity-殿堂 .edition-tag:after{content:" ✧ ";color:#bcffff}
 .rarity-殿堂 .rating{color:#f1fbff;text-shadow:0 0 12px #8bdcff}
 .rarity-殿堂 .name{color:#f4fbff;text-shadow:0 1px 8px #7acfff88}
 @media(max-width:600px){.card{min-height:205px}.card .portrait,.card .portrait.real-photo{height:112px!important}.reveal-inner .card .portrait.real-photo{height:92px!important}}
@@ -200,11 +200,6 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 [data-goat="森林狼"]{--club:#0c365e;--gem:#94db46}
 [data-goat="奇才"]{--club:#002b5c;--gem:#ff505e}
 
-.card.rarity-GOAT{
- border:2px solid var(--gem);
- background:linear-gradient(155deg,#ffffff45,transparent 22%,#030611ce 70%,#0004),repeating-conic-gradient(from 45deg,#fff1 0deg 90deg,transparent 90deg 180deg) 0 0/44px 44px,var(--club);
- box-shadow:0 0 17px color-mix(in srgb,var(--gem) 50%,transparent),inset 0 0 16px #0009;
-}
 .card.rarity-GOAT .portrait{border-color:var(--gem);box-shadow:0 0 12px var(--gem)}
 .card.rarity-GOAT :is(.rating,.name,.edition-tag){color:white;text-shadow:0 2px 4px #000,0 0 9px var(--gem)}
 .card.rarity-GOAT:before{border-color:var(--gem);background:radial-gradient(circle,var(--gem) 1px,transparent 2px) 0 0/47px 59px,radial-gradient(circle,white 1px,transparent 1.8px) 0 0/67px 83px}
@@ -227,6 +222,108 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 @keyframes iceShine{from{background-position:100% 0}to{background-position:0 0}}
 @media(max-height:560px){#doorStage .door-frame{height:56dvh}.door-player{scale:.62}.door-kicker{font-size:10px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){#doorStage *:before,#doorStage *:after{animation:none!important}.goat .door-frame.revealed:after,.goat .door-player .card:after{display:none}}
+</style>
+<style>
+/* V3.11: keep score and labels outside the photo. */
+.card[class*="rarity-"]{min-width:0;justify-content:flex-start;text-align:center;padding:8px;gap:4px}
+.card .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2px}
+.card .tag{justify-self:start;font-size:10px;padding:4px 6px}
+.card .rating{line-height:1.12;font-variant-numeric:tabular-nums}
+.card .pos{justify-self:end;padding:3px 5px}
+.card .edition-tag{font-size:9px;margin:0;overflow-wrap:anywhere}
+.card .serial{position:relative;right:auto;bottom:auto;margin:auto auto 0;font-size:8px;line-height:1.35;letter-spacing:.5px}
+.card .bottom{overflow-wrap:anywhere}
+.card .photo-caption{margin:0;font-size:8px}
+.card[class*="rarity-"] .portrait:is(.real-photo,.photo-missing){
+ height:auto!important;aspect-ratio:1/1.09;flex:none;margin:1px auto;max-height:300px
+}
+.card .portrait.real-photo img{object-fit:cover;object-position:50% 20%;border-radius:0}
+.card .portrait.action-photo img{object-position:50% 31%}
+.card .portrait img[src$="action-201939.jpg"]{object-position:50% 16%}
+.card .portrait img[src$="action-77142-2k15.jpg"]{object-position:50% 10%}
+.card .portrait img[src$="action-203999.jpg"]{object-position:32% 50%}
+.card .portrait img[src$="action-947.jpg"]{object-position:20% 50%}
+.card .portrait img[src$="action-201935.jpg"]{object-position:75% 50%}
+.detail-layout .card .portrait.real-photo img{object-fit:contain;object-position:center}
+.sell-card .card .tag,.sell-card .card .pos{font-size:8px;padding:2px}
+.sell-card .card .rating{font-size:17px}
+#doorStage .door-player{width:min(250px,64vw,calc(56dvh - 120px));max-height:none}
+#doorStage .door-player .card{min-height:0}
+@media(max-height:560px) and (orientation:landscape){
+ #doorStage .door-player{width:190px;scale:.54}
+}
+@media(min-width:601px) and (max-width:825px){.reveal-inner .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Rotating cut-gem rim, light streaks and star points in the team palette */
+@property --orbit{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card.rarity-GOAT{
+ --edge:var(--gem);--glow:color-mix(in srgb,var(--gem) 55%,transparent);
+ border:3px solid transparent;
+ background:
+ linear-gradient(140deg,transparent,#050410a8 60%,#060616f5) padding-box,
+ repeating-conic-gradient(from 45deg,#fff2 0 90deg,#0001 90deg 180deg) 0 0/32px 32px padding-box,
+ linear-gradient(var(--club),var(--club)) padding-box,
+ repeating-conic-gradient(from var(--orbit),var(--gem),white 10deg,var(--gem) 16deg,var(--club) 48deg,var(--gem) 90deg) border-box;
+ background-color:var(--club);
+ box-shadow:0 0 17px var(--glow),inset 0 0 18px var(--glow)
+}
+.card.rarity-GOAT:before{inset:2px;border:1px solid #ffffff70;border-radius:14px}
+.card.rarity-GOAT:after{z-index:2;opacity:.85;mix-blend-mode:screen}
+.card.rarity-GOAT .tag{background:linear-gradient(120deg,#fff,var(--gem));color:#070a16;letter-spacing:.6px;font-weight:1000}
+.card.rarity-GOAT .rating{font-size:29px;font-style:italic;text-shadow:0 1px 0 var(--gem),0 2px 3px #000,0 0 10px var(--gem)}
+.sell-card .card.rarity-GOAT .rating{font-size:18px}
+.card.rarity-GOAT .edition-tag{display:flex;align-items:center;justify-content:center;gap:6px}
+.card.rarity-GOAT .edition-tag:before,.card.rarity-GOAT .edition-tag:after{content:"✦";color:var(--gem);font-size:13px}
+.card.rarity-GOAT .serial{color:var(--gem);background:#060817}
+@keyframes prismTurn{to{--orbit:360deg}}
+@keyframes glint{50%{transform:scale(1.55) rotate(90deg);color:white;text-shadow:0 0 7px white}}
+@media(prefers-reduced-motion:no-preference){
+ .card.rarity-GOAT{animation:prismTurn 5s linear infinite}
+ .card.rarity-GOAT .edition-tag:before,.card.rarity-GOAT .edition-tag:after{animation:glint 2.1s ease-in-out infinite}
+ .card.rarity-GOAT .edition-tag:after{animation-delay:-1s}
+ #revealCards .rarity-普通{animation:cardUp .32s ease-out}
+ #revealCards .rarity-稀有{animation:blueFlip .6s ease-out}
+ #revealCards .rarity-史诗{animation:violetBloom .8s ease-out}
+}
+@keyframes cardUp{from{opacity:0;transform:translateY(12px)}}
+@keyframes blueFlip{from{transform:perspective(600px) rotateY(85deg);filter:brightness(2)}}
+@keyframes violetBloom{from{transform:scale(.7);opacity:0}60%{transform:scale(1.03);box-shadow:0 0 28px #d19aff}}
+
+/* Legendary swings open, Hall splits vertically, GOAT breaks into a double burst. */
+#doorStage[data-tier="传奇"]{--flare:#ffd271;background:radial-gradient(ellipse,#73421e,#24110a 52%,#06050a)}
+#doorStage[data-tier="传奇"] .door-wing{background:repeating-linear-gradient(125deg,#ffffff07 0 2px,transparent 2px 12px),linear-gradient(135deg,#95510e,#211308 60%,#704121);transition-duration:.85s}
+#doorStage[data-tier="殿堂"]{--flare:#80faff;background:radial-gradient(ellipse,#186aa8,#131b45 55%,#030718)}
+[data-tier="殿堂"] .door-wing{width:100%;height:50%;border-radius:15px;border-color:#87f5ff;background:linear-gradient(120deg,#193260,#376fa8 35%,#101c49 65%,#3297af);box-shadow:inset 0 0 32px #67d6ff80}
+[data-tier="殿堂"] .door-wing.right{top:50%}
+[data-tier="殿堂"] .door-wing:before{content:"✧";color:#bcffff;text-shadow:0 0 22px #57e1ff;font-size:64px}
+[data-tier="殿堂"] .open .door-wing.left{transform:translateY(-160%)}
+[data-tier="殿堂"] .open .door-wing.right{transform:translateY(160%)}
+[data-tier="殿堂"] .door-glow{background:radial-gradient(ellipse,#e5ffff,#32c6ff80 32%,transparent 70%)}
+[data-tier="殿堂"] .door-step,[data-tier="殿堂"] .door-kicker{color:#c7ffff;text-shadow:0 0 16px #34cfff}
+[data-tier="殿堂"] .open:before,[data-tier="殿堂"] .open:after{content:"";position:absolute;z-index:-1;width:80%;aspect-ratio:1;border-radius:50%;border:2px solid #9afaff;box-shadow:0 0 26px #4ed9ff,inset 0 0 24px #65eaff;animation:halo 2.4s ease-out infinite}
+[data-tier="殿堂"] .open:after{animation-delay:-1.2s}
+@keyframes halo{from{transform:scale(.25);opacity:0}25%{opacity:.85}to{transform:scale(1.6);opacity:0}}
+#doorStage.goat{--flare:var(--gem)}
+.goat .door-wing{background:repeating-conic-gradient(from 45deg,#fff1 0 90deg,transparent 90deg 180deg) 0 0/56px 56px,linear-gradient(145deg,var(--club),#06091a 70%)}
+.goat .door-wing:before{content:"♛";color:var(--gem)}
+.goat .open .door-wing.left{transform:translate(-145%,-25%) rotate(-18deg)}
+.goat .open .door-wing.right{transform:translate(145%,25%) rotate(18deg)}
+.goat .door-frame.open:before{animation-duration:13s}
+#doorStage .door-player.show-player{filter:drop-shadow(0 0 22px var(--flare))!important}
+@media(max-height:620px) and (orientation:portrait){
+ #doorStage .door-player{width:210px;scale:.76}
+}
+.door-sparks{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.door-sparks i{position:absolute;top:50%;left:50%;width:5px;height:28px;opacity:0;background:linear-gradient(white,var(--flare));clip-path:polygon(50% 0,100% 45%,50% 100%,0 45%)}
+.goat .door-sparks i{width:12px;height:48px}
+.open .door-sparks i{animation:shard 1.8s ease-out var(--delay) infinite}
+.revealed .door-sparks i{animation:finalShard 1.65s ease-out var(--delay) both}
+@keyframes shard{0%{transform:rotate(var(--angle)) translateY(-20px);opacity:0}25%{opacity:.9}100%{transform:rotate(var(--angle)) translateY(-50vmax) scale(.2);opacity:0}}
+@keyframes finalShard{from{transform:rotate(var(--angle)) translateY(-70px) scale(1.5);opacity:1}to{transform:rotate(var(--angle)) translateY(-68vmax) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #doorStage *,#doorStage *:before,#doorStage *:after,.card,.card:before,.card:after{animation:none!important;transition:none!important}
+ .door-sparks{display:none}
+}
 </style>
 </head>
 <body>
@@ -277,10 +374,10 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  <div class="panel"><div class="section-head"><h3 style="margin:0">今日对手</h3><span class="tag">随机匹配</span></div><div class="grid"><div><div class="muted">对手球队</div><div class="stat" id="opponentName">城市挑战者</div></div><div><div class="muted">预计战力</div><div class="stat" id="opponentPower">—</div></div><div><div class="muted">胜利奖励</div><div class="stat">🪙 250</div></div></div><div class="action-row"><button onclick="playArena()" id="arenaButton">开始比赛</button><button class="secondary" onclick="refreshOpponent()">更换对手</button></div><div class="arena-result" id="arenaResult">完成五个位置的阵容配置后，即可进入竞技场。</div></div>
  <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
 </section>
-<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V3.10 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
+<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V3.11 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
 </main>
 <div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
-<div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
+<div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-sparks" aria-hidden="true"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
 <div id="reveal"><div class="reveal-inner"><div class="eyebrow">PLAYER DISCOVERED</div><div class="reveal-title" id="revealTitle">新球员加入</div><div class="reveal-sub" id="revealSub">你的收藏又添新成员</div><div id="revealCards"></div><button onclick="closeReveal()">收下球员</button></div></div>
 <script>
 const DB=[
@@ -1037,7 +1134,12 @@ function getPlayer(rarity){return randomCardForRarity(rarity)||randomCardForRari
 function addPlayer(c){let duplicate=state.owned.some(x=>x.id===c.id);if(duplicate)c.duplicate=true;state.owned.push(c);return c}
 function pull(n,kind){let cost=kind==='coin'?100:kind==='gem'?10:90;if(!isTestMode()&&kind==='coin'&&state.coins<cost)return alert('金币不足！');if(!isTestMode()&&kind!=='coin'&&!state.unlimitedGems&&state.gems<cost)return alert('钻石不足！');if(!isTestMode()){if(kind==='coin')state.coins-=cost;else if(!state.unlimitedGems)state.gems-=cost;}let got=[];for(let i=0;i<n;i++){let r=rarityRoll();let c=getPlayer(r);if(!c)continue;addPlayer(c);got.push(c);state.pulls++}save();showReveal(got)}
 function getOVR(c){let p=player(c.id);return p?p[3]+(c.level||0):0}
-function cardHTML(c,extra=''){let p=c.data||player(c.id);if(!p)return'';let rarity=c.rarity||p[4],serial=String(Math.abs(Math.floor((c.uid||0)*1000))%99999).padStart(5,'0'),series=rarity==='GOAT'?'GOAT · ICE DIAMOND':rarity==='殿堂'?'HALL OF FAME':rarity==='传奇'?'LEGENDS':rarity==='史诗'?'ALL-STAR':rarity==='稀有'?'SPOTLIGHT':'ROOKIE';return `<div class="card rarity-${rarity} ${extra}" ${rarity==='GOAT'?'data-goat="'+p[1]+'"':''} onclick="showPlayerDetail('${encodeURIComponent(c.id)}','${c.uid||''}')" style="cursor:pointer"><div class="series">${series}</div><div class="edition-tag">${p[7]||'CLASSIC'}</div><div class="top"><div style="display:flex;justify-content:space-between"><span class="tag">${rarity}</span><span class="pos">${p[2]}</span></div><div class="rating">${getOVR(c)}</div></div>${portraitHTML(p,rarity)}<div class="photo-caption"></div><div class="bottom"><div class="name">${p[0]}</div><div class="team">${p[1]} · ${p[2]}</div></div><div class="serial">NO. ${serial} · ${series}</div></div>`}
+function cardHTML(c,extra=''){let p=c.data||player(c.id);if(!p)return'';let rarity=c.rarity||p[4],serial=String(Math.abs(Math.floor((c.uid||0)*1000))%99999).padStart(5,'0'),series=rarity==='GOAT'?'GOAT · ICE DIAMOND':rarity==='殿堂'?'HALL OF FAME':rarity==='传奇'?'LEGENDS':rarity==='史诗'?'ALL-STAR':rarity==='稀有'?'SPOTLIGHT':'ROOKIE';return `<div class="card rarity-${rarity} ${extra}" ${rarity==='GOAT'?'data-goat="'+p[1]+'"':''} onclick="showPlayerDetail('${encodeURIComponent(c.id)}','${c.uid||''}')" style="cursor:pointer"><div class="edition-tag">${p[7]||'CLASSIC'}</div><div class="top"><span class="tag">${rarity}</span><div class="rating">${getOVR(c)}</div><span class="pos">${p[2]}</span></div>${portraitHTML(p,rarity)}<div class="photo-caption"></div><div class="bottom"><div class="name">${p[0]}</div><div class="team">${p[1]} · ${p[2]}</div></div><div class="serial">NO. ${serial} · ${series}</div></div>`}
+const doorThemes={
+ '传奇':{intro:'★ LEGEND · 黄金时刻',final:'★ 传奇登场 ★',beat:780,hold:1600,sparks:16},
+ '殿堂':{intro:'✧ HALL OF FAME · 荣耀殿堂',final:'✧ 殿堂降临 ✧',beat:950,hold:2050,sparks:0},
+ GOAT:{intro:'◆ GOAT · ICE DIAMOND ◆',final:'◆ GOAT · 巅峰加冕 ◆',beat:1150,hold:2600,sparks:36}
+};
 let doorTimer=null,doorResolve=null;
 function waitDoor(ms){return new Promise(resolve=>{doorTimer=setTimeout(resolve,ms)})}
 async function startDoorReveal(c){
@@ -1045,27 +1147,31 @@ async function startDoorReveal(c){
  // 先清空球员卡：开门和属性公布阶段绝不提前露出球员照片。
  hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open','revealed');
  const goat=c.rarity==='GOAT';
+ const theme=doorThemes[c.rarity];
+ stage.dataset.tier=c.rarity;
+ frame.querySelector('.door-sparks').innerHTML=Array.from({length:theme.sparks},(_,i)=>
+  `<i style="--angle:${360*i/theme.sparks}deg;--delay:${(i*7%13)*.04}s"></i>`).join('');
  stage.classList.toggle('goat',goat);
  if(goat)stage.dataset.goat=p[1];else delete stage.dataset.goat;
  const kicker=stage.querySelector('.door-kicker');
- kicker.textContent=goat?'◆ GOAT · ICE DIAMOND ◆':'NBA DREAM COLLECTOR · LEGENDARY MOMENT';
+ kicker.textContent=theme.intro;
  step.hidden=false;
  step.innerHTML=`<small>PLAYER DISCOVERED</small>${c.rarity} 球员即将登场`;
  await waitDoor(550);frame.classList.add('open');await waitDoor(1050);
- step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(1150);
- step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;await waitDoor(1150);
- step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(1350);
+ step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(theme.beat);
+ step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;await waitDoor(theme.beat);
+ step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(theme.beat+200);
  // 最后一步才展示完整球员卡与照片。
  hero.innerHTML=cardHTML(c);hero.classList.add('show-player');
  step.hidden=true;frame.classList.add('revealed');
- kicker.textContent=goat?'◆ GOAT · 冰钻降临 ◆':'巨星登场！';
- await waitDoor(goat?2600:1750);stage.classList.remove('show');
+ kicker.textContent=theme.final;
+ await waitDoor(theme.hold);stage.classList.remove('show');
 }
 function skipDoorReveal(){if(doorTimer){clearTimeout(doorTimer);doorTimer=null;}document.getElementById('doorStage').classList.remove('show');if(doorResolve){doorResolve();doorResolve=null;}}
 function showReveal(got){
  const star=got.reduce((best,c)=>getOVR(c)>getOVR(best)?c:best);
  const high=RANK[star.rarity]>=4;
- document.getElementById('revealTitle').textContent=star.rarity==='GOAT'?'◆ GOAT · 冰钻时刻':high?'✨ 传奇时刻！':'新球员加入';
+ document.getElementById('revealTitle').textContent=doorThemes[star.rarity]?.final||'新球员加入';
  document.getElementById('revealSub').textContent=high?'发现高稀有度球员！准备迎接你的新巨星。':`本次招募获得 ${got.length} 名球员 · 可上下滑动查看全部卡片`;
  let wrap=document.getElementById('revealCards');wrap.innerHTML='';
  document.getElementById('reveal').classList.add('show');
