@@ -118,7 +118,7 @@ with sync_playwright() as pw:
     }""")
     for mode,key in [('normal','nbaFCsave'),('test','nbaFCsave_test_v34')]:
         page.evaluate("""([mode,key])=>{
-          localStorage.setItem(GAME_MODE_KEY,mode);
+          sessionStorage.setItem(SESSION_KEY,mode==='test'?ACCESS_HASH:'');
           localStorage.setItem(key, JSON.stringify({...fresh(),coins:4321, pulls:87,
             owned:[{id:'Michael Jordan',uid:123,level:2,locked:true,rarity:'GOAT'}],lineup:{SG:123}}));
         }""",[mode,key])
