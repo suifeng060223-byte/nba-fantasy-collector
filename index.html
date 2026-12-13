@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080f1e">
-<title>NBA 梦幻收藏家 V3.9</title>
+<title>NBA 梦幻收藏家 V3.10</title>
 <style>
 :root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -161,6 +161,72 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 </style><style>.mode-switch{display:flex;align-items:center;gap:6px}.mode-switch select{background:#14243a;color:#fff;border:1px solid #557092;border-radius:9px;padding:7px;font-weight:700;max-width:125px}.mode-notice{padding:7px 18px;text-align:center;font-size:12px;background:#11233b;color:#c9d7ed}.mode-notice.test{background:#3a244d;color:#f5d5ff;border-bottom:1px solid #a778cf}@media(max-width:420px){.mode-switch label{display:none}.mode-switch select{max-width:105px;padding:5px}}</style><style>
 .portrait.real-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 .detail-layout .photo-source{overflow-wrap:anywhere}
+#doorStage .door-frame{height:min(62dvh,430px);min-height:0}
+.door-kicker,.door-skip,.door-step{position:absolute;left:50%;transform:translateX(-50%);margin:0;z-index:5}
+.door-kicker{bottom:calc(100% + 12px);width:100%}
+.door-skip{top:calc(100% + 12px);white-space:nowrap}
+#doorStage .door-step{top:50%;transform:translate(-50%,-50%);width:100%;padding:18px 6px;font-size:clamp(21px,5vw,34px);background:linear-gradient(90deg,transparent,#050b19f5 18% 82%,transparent)}
+.door-step small{letter-spacing:3px;margin-bottom:8px}
+[data-goat]{--club:#235581;--gem:#94eaff}
+[data-goat="湖人"]{--club:#552583;--gem:#fdb927}
+[data-goat="公牛"]{--club:#ce1141;--gem:#ff5363}
+[data-goat="勇士"]{--club:#1d428a;--gem:#ffc72c}
+[data-goat="凯尔特人"]{--club:#007a33;--gem:#eaffef}
+[data-goat="火箭"]{--club:#ce1141;--gem:#c4ced4}
+[data-goat="马刺"]{--club:#16191e;--gem:#c4ced4}
+[data-goat="热火"]{--club:#98002e;--gem:#f9a01b}
+[data-goat="骑士"]{--club:#860038;--gem:#ffbd37}
+[data-goat="步行者"]{--club:#002d62;--gem:#fdbb30}
+[data-goat="活塞"]{--club:#c8102e;--gem:#639aff}
+[data-goat="老鹰"]{--club:#e03a3e;--gem:#c1d32f}
+[data-goat="黄蜂"]{--club:#451788;--gem:#1de4dc}
+[data-goat="雄鹿"]{--club:#00471b;--gem:#eee1c6}
+[data-goat="独行侠"]{--club:#00538c;--gem:#b8c4ca}
+[data-goat="快船"]{--club:#1d428a;--gem:#ff4654}
+[data-goat="猛龙"]{--club:#a10b29;--gem:#ffa1a9}
+[data-goat="太阳"]{--club:#391c70;--gem:#ff871c}
+[data-goat="鹈鹕"]{--club:#0c2340;--gem:#bda56b}
+[data-goat="雷霆"]{--club:#007ac1;--gem:#ff7337}
+[data-goat="爵士"]{--club:#291558;--gem:#ffe552}
+[data-goat="国王"]{--club:#5a2d81;--gem:#c5c9d0}
+[data-goat="篮网"]{--club:#151515;--gem:#ffffff}
+[data-goat="开拓者"]{--club:#b51c31;--gem:#f1eeee}
+[data-goat="超音速"]{--club:#00653a;--gem:#ffc200}
+[data-goat="尼克斯"]{--club:#006bb6;--gem:#f58426}
+[data-goat="魔术"]{--club:#0077c0;--gem:#e1efff}
+[data-goat="灰熊"]{--club:#243d66;--gem:#a2bbee}
+[data-goat="76人"]{--club:#006bb6;--gem:#ff405d}
+[data-goat="掘金"]{--club:#16345c;--gem:#fec524}
+[data-goat="森林狼"]{--club:#0c365e;--gem:#94db46}
+[data-goat="奇才"]{--club:#002b5c;--gem:#ff505e}
+
+.card.rarity-GOAT{
+ border:2px solid var(--gem);
+ background:linear-gradient(155deg,#ffffff45,transparent 22%,#030611ce 70%,#0004),repeating-conic-gradient(from 45deg,#fff1 0deg 90deg,transparent 90deg 180deg) 0 0/44px 44px,var(--club);
+ box-shadow:0 0 17px color-mix(in srgb,var(--gem) 50%,transparent),inset 0 0 16px #0009;
+}
+.card.rarity-GOAT .portrait{border-color:var(--gem);box-shadow:0 0 12px var(--gem)}
+.card.rarity-GOAT :is(.rating,.name,.edition-tag){color:white;text-shadow:0 2px 4px #000,0 0 9px var(--gem)}
+.card.rarity-GOAT:before{border-color:var(--gem);background:radial-gradient(circle,var(--gem) 1px,transparent 2px) 0 0/47px 59px,radial-gradient(circle,white 1px,transparent 1.8px) 0 0/67px 83px}
+@keyframes gemDust{to{background-position:0 -59px,0 -83px}}
+@media(prefers-reduced-motion:no-preference){
+ .card.rarity-GOAT:before{animation:gemDust 7s linear infinite}
+ .card.rarity-GOAT:after{background:linear-gradient(115deg,transparent 41%,#fff6 50%,transparent 59%) 100% 0/300% 100%;animation:iceShine 4s ease-in-out infinite}
+}
+#doorStage.goat{--ray:color-mix(in srgb,var(--gem) 24%,transparent);background:radial-gradient(ellipse,var(--club),#09182e 55%,#020612)}
+.goat .door-wing{border-color:var(--gem);background:linear-gradient(125deg,var(--club),#06152c 45%,var(--club));box-shadow:inset 0 0 40px var(--gem)}
+.goat .door-wing:before{content:'◆';color:var(--gem);text-shadow:0 0 24px var(--gem)}
+.goat .door-step,.goat .door-kicker{color:white;text-shadow:0 0 16px var(--gem)}
+.goat .door-glow{background:radial-gradient(ellipse,#fff,var(--club) 40%,transparent 70%)}
+.goat .door-player{filter:drop-shadow(0 0 26px var(--gem))}
+.goat .door-frame.open:before{content:'';position:absolute;z-index:-2;width:140vmax;aspect-ratio:1;background:repeating-conic-gradient(transparent 0deg 10deg,var(--ray) 12deg,transparent 15deg);animation:iceRays 25s linear infinite}
+@keyframes iceRays{to{transform:rotate(360deg)}}
+.goat .door-frame.revealed:after{content:'';position:absolute;pointer-events:none;width:68%;aspect-ratio:1;border:3px solid var(--gem);box-shadow:0 0 28px var(--gem),inset 0 0 22px var(--gem);animation:iceBurst 1.3s ease-out both}
+@keyframes iceBurst{from{transform:rotate(45deg) scale(.4)}to{transform:rotate(45deg) scale(2.4);opacity:0}}
+.goat .door-player .card:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffffaa 50%,transparent 60%);background-size:300% 100%;animation:iceShine 1.3s .4s both}
+@keyframes iceShine{from{background-position:100% 0}to{background-position:0 0}}
+@media(max-height:560px){#doorStage .door-frame{height:56dvh}.door-player{scale:.62}.door-kicker{font-size:10px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#doorStage *:before,#doorStage *:after{animation:none!important}.goat .door-frame.revealed:after,.goat .door-player .card:after{display:none}}
 </style>
 </head>
 <body>
@@ -211,7 +277,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  <div class="panel"><div class="section-head"><h3 style="margin:0">今日对手</h3><span class="tag">随机匹配</span></div><div class="grid"><div><div class="muted">对手球队</div><div class="stat" id="opponentName">城市挑战者</div></div><div><div class="muted">预计战力</div><div class="stat" id="opponentPower">—</div></div><div><div class="muted">胜利奖励</div><div class="stat">🪙 250</div></div></div><div class="action-row"><button onclick="playArena()" id="arenaButton">开始比赛</button><button class="secondary" onclick="refreshOpponent()">更换对手</button></div><div class="arena-result" id="arenaResult">完成五个位置的阵容配置后，即可进入竞技场。</div></div>
  <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
 </section>
-<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V3.9 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
+<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V3.10 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
 </main>
 <div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
 <div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
@@ -971,35 +1037,43 @@ function getPlayer(rarity){return randomCardForRarity(rarity)||randomCardForRari
 function addPlayer(c){let duplicate=state.owned.some(x=>x.id===c.id);if(duplicate)c.duplicate=true;state.owned.push(c);return c}
 function pull(n,kind){let cost=kind==='coin'?100:kind==='gem'?10:90;if(!isTestMode()&&kind==='coin'&&state.coins<cost)return alert('金币不足！');if(!isTestMode()&&kind!=='coin'&&!state.unlimitedGems&&state.gems<cost)return alert('钻石不足！');if(!isTestMode()){if(kind==='coin')state.coins-=cost;else if(!state.unlimitedGems)state.gems-=cost;}let got=[];for(let i=0;i<n;i++){let r=rarityRoll();let c=getPlayer(r);if(!c)continue;addPlayer(c);got.push(c);state.pulls++}save();showReveal(got)}
 function getOVR(c){let p=player(c.id);return p?p[3]+(c.level||0):0}
-function cardHTML(c,extra=''){let p=c.data||player(c.id);if(!p)return'';let rarity=c.rarity||p[4],serial=String(Math.abs(Math.floor((c.uid||0)*1000))%99999).padStart(5,'0'),series=rarity==='GOAT'?'GOAT · ICE DIAMOND':rarity==='殿堂'?'HALL OF FAME':rarity==='传奇'?'LEGENDS':rarity==='史诗'?'ALL-STAR':rarity==='稀有'?'SPOTLIGHT':'ROOKIE';return `<div class="card rarity-${rarity} ${extra}" onclick="showPlayerDetail('${encodeURIComponent(c.id)}','${c.uid||''}')" style="cursor:pointer"><div class="series">${series}</div><div class="edition-tag">${p[7]||'CLASSIC'}</div><div class="top"><div style="display:flex;justify-content:space-between"><span class="tag">${rarity}</span><span class="pos">${p[2]}</span></div><div class="rating">${getOVR(c)}</div></div>${portraitHTML(p,rarity)}<div class="photo-caption"></div><div class="bottom"><div class="name">${p[0]}</div><div class="team">${p[1]} · ${p[2]}</div></div><div class="serial">NO. ${serial} · ${series}</div></div>`}
+function cardHTML(c,extra=''){let p=c.data||player(c.id);if(!p)return'';let rarity=c.rarity||p[4],serial=String(Math.abs(Math.floor((c.uid||0)*1000))%99999).padStart(5,'0'),series=rarity==='GOAT'?'GOAT · ICE DIAMOND':rarity==='殿堂'?'HALL OF FAME':rarity==='传奇'?'LEGENDS':rarity==='史诗'?'ALL-STAR':rarity==='稀有'?'SPOTLIGHT':'ROOKIE';return `<div class="card rarity-${rarity} ${extra}" ${rarity==='GOAT'?'data-goat="'+p[1]+'"':''} onclick="showPlayerDetail('${encodeURIComponent(c.id)}','${c.uid||''}')" style="cursor:pointer"><div class="series">${series}</div><div class="edition-tag">${p[7]||'CLASSIC'}</div><div class="top"><div style="display:flex;justify-content:space-between"><span class="tag">${rarity}</span><span class="pos">${p[2]}</span></div><div class="rating">${getOVR(c)}</div></div>${portraitHTML(p,rarity)}<div class="photo-caption"></div><div class="bottom"><div class="name">${p[0]}</div><div class="team">${p[1]} · ${p[2]}</div></div><div class="serial">NO. ${serial} · ${series}</div></div>`}
 let doorTimer=null,doorResolve=null;
 function waitDoor(ms){return new Promise(resolve=>{doorTimer=setTimeout(resolve,ms)})}
 async function startDoorReveal(c){
  let p=player(c.id),stage=document.getElementById('doorStage'),frame=document.getElementById('doorFrame'),step=document.getElementById('doorStep'),hero=document.getElementById('doorPlayer');
  // 先清空球员卡：开门和属性公布阶段绝不提前露出球员照片。
- hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open');
- step.innerHTML='<small>PLAYER DISCOVERED</small>传奇球员即将登场';
+ hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open','revealed');
+ const goat=c.rarity==='GOAT';
+ stage.classList.toggle('goat',goat);
+ if(goat)stage.dataset.goat=p[1];else delete stage.dataset.goat;
+ const kicker=stage.querySelector('.door-kicker');
+ kicker.textContent=goat?'◆ GOAT · ICE DIAMOND ◆':'NBA DREAM COLLECTOR · LEGENDARY MOMENT';
+ step.hidden=false;
+ step.innerHTML=`<small>PLAYER DISCOVERED</small>${c.rarity} 球员即将登场`;
  await waitDoor(550);frame.classList.add('open');await waitDoor(1050);
  step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(1150);
- step.innerHTML=`<small>TOP ATTRIBUTE</small>最高数据 · 综合评分 ${getOVR(c)}`;await waitDoor(1150);
+ step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;await waitDoor(1150);
  step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(1350);
  // 最后一步才展示完整球员卡与照片。
  hero.innerHTML=cardHTML(c);hero.classList.add('show-player');
- step.innerHTML='<small>PLAYER REVEALED</small>巨星登场！';
- await waitDoor(1750);stage.classList.remove('show');
+ step.hidden=true;frame.classList.add('revealed');
+ kicker.textContent=goat?'◆ GOAT · 冰钻降临 ◆':'巨星登场！';
+ await waitDoor(goat?2600:1750);stage.classList.remove('show');
 }
 function skipDoorReveal(){if(doorTimer){clearTimeout(doorTimer);doorTimer=null;}document.getElementById('doorStage').classList.remove('show');if(doorResolve){doorResolve();doorResolve=null;}}
 function showReveal(got){
- let best=Math.max(...got.map(x=>RANK[x.rarity])),high=best>=4;
- document.getElementById('revealTitle').textContent=high?'✨ 传奇时刻！':'新球员加入';
+ const star=got.reduce((best,c)=>getOVR(c)>getOVR(best)?c:best);
+ const high=RANK[star.rarity]>=4;
+ document.getElementById('revealTitle').textContent=star.rarity==='GOAT'?'◆ GOAT · 冰钻时刻':high?'✨ 传奇时刻！':'新球员加入';
  document.getElementById('revealSub').textContent=high?'发现高稀有度球员！准备迎接你的新巨星。':`本次招募获得 ${got.length} 名球员 · 可上下滑动查看全部卡片`;
  let wrap=document.getElementById('revealCards');wrap.innerHTML='';
  document.getElementById('reveal').classList.add('show');
  const renderCards=()=>{
   if(got.length===1){let c=got[0],p=player(c.id);wrap.innerHTML=`<div class="reveal-card">${cardHTML(c)}</div><div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(c)}</span><span>球队：${p[1]}</span></div>`}
-  else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;let highCard=got.find(c=>RANK[c.rarity]>=4);if(highCard){let p=player(highCard.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(highCard)}</span><span>球队：${p[1]}</span></div>`}}
+  else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;if(high){let p=player(star.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(star)}</span><span>球队：${p[1]}</span></div>`}}
  };
- if(high){let star=got.find(c=>RANK[c.rarity]===5)||got.find(c=>RANK[c.rarity]===4);doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
+ if(high){doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
  else renderCards();
 }
 function closeReveal(){document.getElementById('reveal').classList.remove('show')}
@@ -1008,7 +1082,7 @@ function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList
 function closeDetail(){document.getElementById('detail').classList.remove('show')}
 function showPlayerDetail(encoded,uid){
  let id=decodeURIComponent(encoded),p=player(id);if(!p)return;
- let c=state.owned.find(x=>String(x.uid)===String(uid))||{id,rarity:p[4],level:0};
+ let c=state.owned.find(x=>String(x.uid)===String(uid))||{id,rarity:rarityByOVR(p[3]),level:0};
  let lv=c.level||0,ovr=getOVR(c),seed=p[0].split('').reduce((a,ch)=>a+ch.charCodeAt(0),0);
  let vals=[ovr+((seed*3)%5),Math.max(55,ovr-4+((seed*7)%9)),Math.max(50,ovr-8+((seed*11)%12)),Math.max(50,ovr-6+((seed*13)%10)),Math.max(50,ovr-5+((seed*17)%11))];
  let labels=['得分','篮板','助攻','防守','三分'];
