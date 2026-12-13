@@ -160,6 +160,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 @media(max-width:360px){#marketGrid,.sell-grid{grid-template-columns:1fr}.market-card-art{max-width:210px}}
 </style><style>.mode-switch{display:flex;align-items:center;gap:6px}.mode-switch select{background:#14243a;color:#fff;border:1px solid #557092;border-radius:9px;padding:7px;font-weight:700;max-width:125px}.mode-notice{padding:7px 18px;text-align:center;font-size:12px;background:#11233b;color:#c9d7ed}.mode-notice.test{background:#3a244d;color:#f5d5ff;border-bottom:1px solid #a778cf}@media(max-width:420px){.mode-switch label{display:none}.mode-switch select{max-width:105px;padding:5px}}</style><style>
 .portrait.real-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.detail-layout .photo-source{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -837,17 +838,24 @@ const ACTION_PHOTOS={
 const localPhotos=new Map();
 function photoOptions(name,preferAction){
  const local=localPhotos.get(photoKey(name));
- const head=local?.nbaId
-  ? {url:'images/players/'+local.nbaId+'.webp',credit:'NBA.com',source:'https://www.nba.com/player/'+local.nbaId}
-  : null;
- const remote=head
-  ? {...head,url:'https://cdn.nba.com/headshots/nba/latest/260x190/'+local.nbaId+'.png'}
-  : findPhoto(PLAYER_PHOTOS,name);
+ const portrait=local?.portrait;
+ const nba=local?.nbaId;
+ const head=portrait
+  ? {...portrait,url:'images/players/'+portrait.file}
+  : nba && {url:'images/players/'+nba+'.webp',credit:'NBA.com',source:'https://www.nba.com/player/'+nba};
+ const remote=nba
+  ? {...head,url:'https://cdn.nba.com/headshots/nba/latest/260x190/'+nba+'.png'}
+  : !portrait && findPhoto(PLAYER_PHOTOS,name);
  const action=local?.action;
  const game=action && {url:'images/players/'+action.file,credit:'Wikimedia Commons',source:action.source};
  const onlineGame=findPhoto(ACTION_PHOTOS,name);
- const games=[game,onlineGame].filter(Boolean).map(photo=>({...photo,action:true}));
- return (preferAction||!head&&!remote ? [...games,head,remote] : [head,remote,...games]).filter(Boolean);
+ // Keep both local variants ahead of any network request when the preferred file fails.
+ const localGame=game && {...game,action:true};
+ const fallbackGame=onlineGame && {...onlineGame,action:true};
+ const candidates=preferAction
+  ? [localGame,head,fallbackGame,remote]
+  : [head,localGame,remote,fallbackGame];
+ return candidates.filter(Boolean);
 }
 function portraitHTML(p,rarityOverride){
  const name=p[6]||p[0], rarity=rarityOverride||p[4];
@@ -873,7 +881,9 @@ function loadPortrait(el){
  const name=decodeURIComponent(el.dataset.player);
  const options=photoOptions(name,el.dataset.action==='1');
  const caption=el.nextElementSibling?.matches('.photo-caption')?el.nextElementSibling:null;
- const credit=el.closest('.detail-layout')?.querySelector('.photo-source');
+ const detail=el.closest('.detail-layout');
+ const credit=detail?.querySelector('.photo-source');
+ const license=detail?.querySelector('.photo-license');
  const img=new Image();
  img.alt=name;
  el.replaceChildren(img);
@@ -888,7 +898,15 @@ function loadPortrait(el){
   }
   if(credit){
    credit.hidden=!photo;
-   if(photo){credit.href=photo.source;credit.textContent=photo.credit+' · 查看来源、作者与许可'}
+   if(photo){
+    credit.href=photo.source;
+    credit.textContent=photo.credit+' · 查看图片来源';
+   }
+  }
+  if(license){
+   license.hidden=!photo?.license;
+   if(photo?.license)license.href=photo.license;
+   else license.removeAttribute('href');
   }
   if(!photo){
    el.className='portrait photo-missing avatar-fallback';
@@ -995,7 +1013,7 @@ function showPlayerDetail(encoded,uid){
  let lv=c.level||0,ovr=getOVR(c),seed=p[0].split('').reduce((a,ch)=>a+ch.charCodeAt(0),0);
  let vals=[ovr+((seed*3)%5),Math.max(55,ovr-4+((seed*7)%9)),Math.max(50,ovr-8+((seed*11)%12)),Math.max(50,ovr-6+((seed*13)%10)),Math.max(50,ovr-5+((seed*17)%11))];
  let labels=['得分','篮板','助攻','防守','三分'];
- document.getElementById('detailContent').innerHTML=`<div class="detail-layout"><div>${cardHTML(c)}</div><div><div class="eyebrow">${p[1]} · ${p[2]}</div><h2 style="margin:5px 0">${p[0]}</h2><p class="muted">${c.rarity||p[4]} · 等级 ${lv+1} · 综合评分 ${ovr}</p><div class="detail-stats">${labels.map((x,i)=>`<div class="detail-stat"><span class="muted">${x}</span><b>${vals[i]}</b></div>`).join('')}</div><p class="detail-note">综合评分以历代 NBA 2K 公开评分资料为参考；已核实版本采用对应版本评分，其余版本为游戏平衡估算，不冒充官方原始评分。球员照片按本人匹配，历史时期专属照片将逐步补齐。训练等级会提升综合评分。</p><a class="photo-source detail-note" hidden target="_blank" rel="noopener"></a><div class="action-row"><button onclick="trainPlayer('${c.uid||''}')">训练升级 · 🪙 ${250*(lv+1)}</button></div><p class="detail-note">最高训练等级 +5。升级消耗金币。</p></div></div>`;
+ document.getElementById('detailContent').innerHTML=`<div class="detail-layout"><div>${cardHTML(c)}</div><div><div class="eyebrow">${p[1]} · ${p[2]}</div><h2 style="margin:5px 0">${p[0]}</h2><p class="muted">${c.rarity||p[4]} · 等级 ${lv+1} · 综合评分 ${ovr}</p><div class="detail-stats">${labels.map((x,i)=>`<div class="detail-stat"><span class="muted">${x}</span><b>${vals[i]}</b></div>`).join('')}</div><p class="detail-note">综合评分以历代 NBA 2K 公开评分资料为参考；已核实版本采用对应版本评分，其余版本为游戏平衡估算，不冒充官方原始评分。球员照片按本人匹配，历史时期专属照片将逐步补齐。训练等级会提升综合评分。</p><a class="photo-source detail-note" hidden target="_blank" rel="noopener"></a><a class="photo-license detail-note" hidden target="_blank" rel="noopener"> · 许可条款</a><div class="action-row"><button onclick="trainPlayer('${c.uid||''}')">训练升级 · 🪙 ${250*(lv+1)}</button></div><p class="detail-note">最高训练等级 +5。升级消耗金币。</p></div></div>`;
  document.getElementById('detail').classList.add('show');
 }
 function trainPlayer(uid){
@@ -1121,9 +1139,10 @@ async function loadPhotoCoverage(){
  }
  await roster;
  const names=new Set(DB.map(p=>photoKey(p[6]||p[0])));
- const covered=[...names].map(key=>localPhotos.get(key)).filter(Boolean);
+ const covered=[...names].map(key=>localPhotos.get(key)).filter(p=>p?.nbaId||p?.portrait||p?.action);
+ const portraits=covered.filter(p=>p.nbaId||p.portrait).length;
  status.textContent+=localPhotos.size
-  ? ` 按姓名去重共 ${names.size} 人，本地照片覆盖 ${covered.length} 人，其中比赛实拍 ${covered.filter(p=>p.action).length} 人。`
+  ? ` 按姓名去重共 ${names.size} 人，本地照片覆盖 ${covered.length} 人（头像 ${portraits} 人，比赛实拍 ${covered.filter(p=>p.action).length} 人）。`
   : ' 本地图片清单不可用，已切换至在线图源。';
 }
 document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 03 · PLAYER DATABASE '+new Set(DB.map(p=>p[0])).size;arenaReset();renderAll();loadPhotoCoverage();

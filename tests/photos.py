@@ -1,4 +1,6 @@
 """Run from the repo root with Python Playwright and Chromium. Optional CSV via NBA_CSV."""
+import hashlib
+import json
 import os
 import shutil
 from pathlib import Path
@@ -6,6 +8,22 @@ from playwright.sync_api import sync_playwright
 
 root = Path.cwd()
 csv = os.getenv('NBA_CSV')
+library = root / 'images' / 'players'
+players = json.loads((library / 'manifest.json').read_text(encoding='utf-8'))['players']
+files = []
+for entry in players:
+    assert bool(entry.get('nbaId')) != bool(entry.get('portrait')), entry
+    if 'nbaId' in entry:
+        files.append(library / f"{entry['nbaId']}.webp")
+    for kind in ('portrait', 'action'):
+        if kind in entry:
+            photo = entry[kind]
+            assert photo['source'].startswith('https://')
+            if kind == 'portrait':
+                assert photo['credit'].strip()
+            files.append(library / photo['file'])
+assert set(files) == {f for f in library.rglob('*') if f.suffix in ('.webp', '.jpg')}
+assert len(files) == len({hashlib.sha256(f.read_bytes()).digest() for f in files})
 
 def serve(route):
     url = route.request.url
@@ -30,6 +48,7 @@ with sync_playwright() as pw:
       const files=[];
       for(const entry of localPhotos.values()){
         if(entry.nbaId)files.push(entry.nbaId+'.webp');
+        if(entry.portrait)files.push(entry.portrait.file);
         if(entry.action)files.push(entry.action.file);
       }
       for(let i=0;i<files.length;i+=20){
@@ -39,7 +58,11 @@ with sync_playwright() as pw:
           return img.decode();
         }));
       }
-      const stats={files:files.length};
+      const keys=new Set(DB.map(p=>photoKey(p[6]||p[0])));
+      const hasPortrait=p=>!!(p?.nbaId||p?.portrait);
+      const stats={files:files.length,players:localPhotos.size,
+        unique:keys.size,portraits:[...keys].filter(k=>hasPortrait(localPhotos.get(k))).length,
+        coveredCards:DB.filter(p=>hasPortrait(localPhotos.get(photoKey(p[6]||p[0])))).length};
       for(const rarity of ['all','殿堂','GOAT']){
         const rows=DB.slice(0,500).filter(p=>rarity==='all'||rarityByOVR(p[3])===rarity);
         const keys=[...new Set(rows.map(p=>photoKey(p[6])))];
@@ -49,7 +72,21 @@ with sync_playwright() as pw:
       return stats;
     }""")
     print(result)
+    assert result['files'] == len(files)
+    assert result['players'] == len(players)
     assert result['all'][2:4] == [93,93]
+    assert result['portraits'] == (len(players) if csv else 93)
+    if csv:
+        page.evaluate("showPlayerDetail(encodeURIComponent('Mark Aguirre'))")
+        page.wait_for_function("document.querySelector('#detail img')?.naturalWidth>0")
+        assert page.locator('#detail img').get_attribute('src').endswith('/markaguirre.webp')
+        assert 'Keith Allison' in page.inner_text('#detail .photo-source')
+        assert page.locator('#detail .photo-license').get_attribute('href').startswith('https://creativecommons.org/')
+    assert page.evaluate("""() => {
+      const normal=photoOptions('Jason Kidd',false), premium=photoOptions('Jason Kidd',true);
+      return normal[0].url.endsWith('/jasonkidd.webp') && premium[0].action &&
+        premium[1].url===normal[0].url && photoOptions('Vitor Luiz Faverani',false)[0].url.endsWith('/vitorluizfaverani.webp');
+    }""")
     for mode,key in [('normal','nbaFCsave'),('test','nbaFCsave_test_v34')]:
         page.evaluate("""([mode,key])=>{
           localStorage.setItem(GAME_MODE_KEY,mode);

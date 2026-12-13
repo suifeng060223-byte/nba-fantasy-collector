@@ -2085,6 +2085,11 @@
       "action": {
         "file": "action-467.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Jason_Kidd_mavs_allison.jpg"
+      },
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jason%20Kidd.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jasonkidd.webp"
       }
     },
     {
@@ -2092,6 +2097,11 @@
       "action": {
         "file": "action-200750.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Brandon_Roy_Wizards.jpg"
+      },
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brandon%20Roy.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/brandonroy.webp"
       }
     },
     {
@@ -2099,6 +2109,3824 @@
       "action": {
         "file": "action-121.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_ca._1995_cropped.jpg"
+      },
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_2021_(cropped).jpg",
+        "credit": "AlexanderJonesi / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/patrickewing.webp"
+      }
+    },
+    {
+      "name": "Alaa Abdelnaby",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Alaa_Abdelnaby,_Duke_MBB_poster_1988-89_-_Encore_(cropped).jpg",
+        "credit": "Duke University / Public domain",
+        "file": "portraits/alaaabdelnaby.webp"
+      }
+    },
+    {
+      "name": "Zaid Abdul-Aziz",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Zaid_Abdul-Aziz_ISU.jpg",
+        "credit": "Unknown Iowa State University / Public domain",
+        "file": "portraits/zaidabdulaziz.webp"
+      }
+    },
+    {
+      "name": "Mahmoud Abdul-Rauf",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mahmoud_abdul-rauf_cropped.jpg",
+        "credit": "Mahmoud_abdul-rauf.jpg : User:STB-1 derivative work: Lpdrew ( talk ) / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/mahmoudabdulrauf.webp"
+      }
+    },
+    {
+      "name": "Tariq Abdul-Wahad",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tariq_Abdul-Wahad_2.jpg",
+        "credit": "Made by one of User:Poppy 's friend / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/tariqabdulwahad.webp"
+      }
+    },
+    {
+      "name": "Tom Abernethy",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tom_Abernethy.jpg",
+        "credit": "Wikimedia Commons / Public domain",
+        "file": "portraits/tomabernethy.webp"
+      }
+    },
+    {
+      "name": "Forest Able",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Forest_Able.jpg",
+        "credit": "Unknown author / CC0",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file": "portraits/forestable.webp"
+      }
+    },
+    {
+      "name": "Alex Acker",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Alex_Acker.jpg",
+        "credit": "Elemaki / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/alexacker.webp"
+      }
+    },
+    {
+      "name": "Alvan Adams",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Alvan_Adams_-_Phoenix_Suns.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/alvanadams.webp"
+      }
+    },
+    {
+      "name": "George Adams",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:George_Adams_basketball.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/georgeadams.webp"
+      }
+    },
+    {
+      "name": "Rick Adelman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Rick_Adelman.png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/rickadelman.webp"
+      }
+    },
+    {
+      "name": "Maurice Ager",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Maurice%20Ager.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/mauriceager.webp"
+      }
+    },
+    {
+      "name": "Mark Aguirre",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mark_Aguirre_2007_(cropped).jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/markaguirre.webp"
+      }
+    },
+    {
+      "name": "Blake Ahearn",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Blake%20Ahearn.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/blakeahearn.webp"
+      }
+    },
+    {
+      "name": "Danny Ainge",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Danny,_calm_as_always.jpg",
+        "credit": "Aaron Frutman / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/dannyainge.webp"
+      }
+    },
+    {
+      "name": "Matthew Aitch",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Matt_Aitch_1967.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/matthewaitch.webp"
+      }
+    },
+    {
+      "name": "Josh Akognon",
+      "portrait": {
+        "credit": "ESPN",
+        "source": "https://www.espn.com/nba/player/_/id/6656/josh-emmanuel-akognon",
+        "file": "portraits/joshakognon.webp"
+      }
+    },
+    {
+      "name": "Solomon Alabi",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Solomon%20Alabi.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/solomonalabi.webp"
+      }
+    },
+    {
+      "name": "Mark Alarie",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mark_Alarie_color,_Duke_Chronicle_1985-11-21_(cropped).jpg",
+        "credit": "The Chronicle / Public domain",
+        "file": "portraits/markalarie.webp"
+      }
+    },
+    {
+      "name": "Cory Alexander",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Cory_Alexander.jpg",
+        "credit": "SneakinDeacon / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/coryalexander.webp"
+      }
+    },
+    {
+      "name": "Joe Alexander",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Joe%20Alexander.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/joealexander.webp"
+      }
+    },
+    {
+      "name": "Steve Alford",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Steve_Alford_in_2009.jpg",
+        "credit": "Dirk Hansen / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/stevealford.webp"
+      }
+    },
+    {
+      "name": "Lucius Allen",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walt_Frazier_and_Lucius_Allen.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/luciusallen.webp"
+      }
+    },
+    {
+      "name": "Malik Allen",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Malik%20Allen.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/malikallen.webp"
+      }
+    },
+    {
+      "name": "Willie Allen",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Will_Allen_holding_fish.jpg",
+        "credit": "Will Allen / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/willieallen.webp"
+      }
+    },
+    {
+      "name": "Lance Allred",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Lance%20Allred.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/lanceallred.webp"
+      }
+    },
+    {
+      "name": "Morris Almond",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Morris_Almond.jpg",
+        "credit": "Bobik / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/morrisalmond.webp"
+      }
+    },
+    {
+      "name": "Derrick Alston",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Derrick_Alston_2014.jpg",
+        "credit": "United States Embassy in Manila / Public domain",
+        "file": "portraits/derrickalston.webp"
+      }
+    },
+    {
+      "name": "John Amaechi",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Amaechi_OBE.jpg",
+        "credit": "AmaechiPerformance / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/johnamaechi.webp"
+      }
+    },
+    {
+      "name": "David Andersen",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/David%20Andersen.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/davidandersen.webp"
+      }
+    },
+    {
+      "name": "Antonio Anderson",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Antonio%20Anderson.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/antonioanderson.webp"
+      }
+    },
+    {
+      "name": "Dan Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dan_Anderson_Augsburg.jpg",
+        "credit": "Unknown Augsburg College / Public domain",
+        "file": "portraits/dananderson.webp"
+      }
+    },
+    {
+      "name": "J.J. Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mitchell_Anderson.jpg",
+        "credit": "Berns at Italian Wikipedia / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "portraits/jjanderson.webp"
+      }
+    },
+    {
+      "name": "Kenny Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kenny_Anderson_Montclair_Film_Festival.jpg",
+        "credit": "Neil Grabowsky / Montclair Film Festival / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/kennyanderson.webp"
+      }
+    },
+    {
+      "name": "Kim Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kim_Anderson_coaching_during_a_basketball_game.png",
+        "credit": "Bwwolz86 / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/kimanderson.webp"
+      }
+    },
+    {
+      "name": "Shandon Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Shandon_Anderson_2005.jpg",
+        "credit": "Anderson_in_the_Corner.jpg : Jeramey Jannene derivative work: Lpdrew ( talk ) / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/shandonanderson.webp"
+      }
+    },
+    {
+      "name": "Willie Anderson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Willie_Lloyd_Anderson_Jr._(2zf8_AJ8YQ0).png",
+        "credit": "Georgia Sports Hall of Fame / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/willieanderson.webp"
+      }
+    },
+    {
+      "name": "Martynas Andriuškevičius",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Martynas_Andriuskevicius.jpg_-_La_selecci%C3%B3n_de_Lituania_celebra_su_tercer_puesto_en_el_Mundial_de_baloncesto_2010_(cropped).jpg",
+        "credit": "Christopher Johnson from Tokyo, Japan / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/martynasandriuskevicius.webp"
+      }
+    },
+    {
+      "name": "Greg Anthony",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Greg_Anthony_(cropped).jpg",
+        "credit": "Erik Drost / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/greganthony.webp"
+      }
+    },
+    {
+      "name": "Pero Antić",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Pero%20Antic.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/peroantic.webp"
+      }
+    },
+    {
+      "name": "Robert Archibald",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:RArchibald.JPG",
+        "credit": "Elemaki / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/robertarchibald.webp"
+      }
+    },
+    {
+      "name": "Tiny Archibald",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Nate_Archibald_1974.jpeg",
+        "credit": "Malcolm W. Emmons / Public domain",
+        "file": "portraits/tinyarchibald.webp"
+      }
+    },
+    {
+      "name": "Jim Ard",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Ard.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/jimard.webp"
+      }
+    },
+    {
+      "name": "Joe Arlauckas",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Joe_Arlauckas_20261118.JPG",
+        "credit": "User:Zafer / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/joearlauckas.webp"
+      }
+    },
+    {
+      "name": "Curly Armstrong",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Paul_Armstrong_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/curlyarmstrong.webp"
+      }
+    },
+    {
+      "name": "Jay Arnette",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jay_Arnette_1960.jpg",
+        "credit": "UPI / Public domain",
+        "file": "portraits/jayarnette.webp"
+      }
+    },
+    {
+      "name": "Carlos Arroyo",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Carlos%20Arroyo.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/carlosarroyo.webp"
+      }
+    },
+    {
+      "name": "Ömer Aşık",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Omer_Asik.jpg",
+        "credit": "Keith Allison from Owings Mills, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/omerask.webp"
+      }
+    },
+    {
+      "name": "Chucky Atkins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Chucky%20Atkins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/chuckyatkins.webp"
+      }
+    },
+    {
+      "name": "Al Attles",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Al_Attles_1970_(cropped).JPG",
+        "credit": "Golden State Warriors / Public domain",
+        "file": "portraits/alattles.webp"
+      }
+    },
+    {
+      "name": "Chet Aubuchon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Chet_Aubuchon.png",
+        "credit": "Photo attributed to \"Robinson's\" / Public domain",
+        "file": "portraits/chetaubuchon.webp"
+      }
+    },
+    {
+      "name": "Stacey Augmon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Stacey_Augmon_in_2009.jpg",
+        "credit": "David Herrera / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/staceyaugmon.webp"
+      }
+    },
+    {
+      "name": "James Augustine",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:James_Augustine_BCKhimki.JPG",
+        "credit": "Hodyachih / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/jamesaugustine.webp"
+      }
+    },
+    {
+      "name": "Bird Averitt",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bird_Averitt.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/birdaveritt.webp"
+      }
+    },
+    {
+      "name": "Gustavo Ayón",
+      "portrait": {
+        "credit": "ESPN",
+        "source": "https://www.espn.com/nba/player/_/id/6546/gustavo-alfonso-ayon",
+        "file": "portraits/gustavoayon.webp"
+      }
+    },
+    {
+      "name": "Henry Bacon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Henry_Bacon_basketball.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/henrybacon.webp"
+      }
+    },
+    {
+      "name": "Dalibor Bagarić",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dalibor_Bagari%C4%87_2010.jpg",
+        "credit": "Ex13 / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/daliborbagaric.webp"
+      }
+    },
+    {
+      "name": "Thurl Bailey",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Thurl_Bailey.jpg",
+        "credit": "United States Forest Service / Public domain",
+        "file": "portraits/thurlbailey.webp"
+      }
+    },
+    {
+      "name": "Vin Baker",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Lipofsky-Vin_Baker.jpg",
+        "credit": "Cavic Steve Lipofsky (Me) / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/vinbaker.webp"
+      }
+    },
+    {
+      "name": "Wade Baldwin",
+      "portrait": {
+        "credit": "ESPN",
+        "source": "https://www.espn.com/nba/player/_/id/3136696/wade-baldwin-iv",
+        "file": "portraits/wadebaldwin.webp"
+      }
+    },
+    {
+      "name": "Renaldo Balkman",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Renaldo%20Balkman.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/renaldobalkman.webp"
+      }
+    },
+    {
+      "name": "Gene Banks",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gene_Banks_Hawks_vs_Wizards_(cropped).jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/genebanks.webp"
+      }
+    },
+    {
+      "name": "Marcus Banks",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Marcus%20Banks.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/marcusbanks.webp"
+      }
+    },
+    {
+      "name": "Mike Bantom",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mike_Bantom.jpg",
+        "credit": "Bertolinephotos / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/mikebantom.webp"
+      }
+    },
+    {
+      "name": "John Barber",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Barber_1953.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johnbarber.webp"
+      }
+    },
+    {
+      "name": "Steve Bardo",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:20140814_World_Basketball_Festival_Steve_Bardo.JPG",
+        "credit": "TonyTheTiger / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/stevebardo.webp"
+      }
+    },
+    {
+      "name": "Don Barksdale",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Barksdale_1948.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/donbarksdale.webp"
+      }
+    },
+    {
+      "name": "Harry Barnes",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Harry_Barnes_1969.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/harrybarnes.webp"
+      }
+    },
+    {
+      "name": "Dick Barnett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dick_Barnett.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/dickbarnett.webp"
+      }
+    },
+    {
+      "name": "Jim Barnett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Barnett_in_2011.jpg",
+        "credit": "Nicholas La / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/jimbarnett.webp"
+      }
+    },
+    {
+      "name": "John Barnhill",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Barnhill.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johnbarnhill.webp"
+      }
+    },
+    {
+      "name": "Andre Barrett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:AndreBarret.JPG",
+        "credit": "Elemaki / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/andrebarrett.webp"
+      }
+    },
+    {
+      "name": "Mike Barrett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mike_Barrett.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/mikebarrett.webp"
+      }
+    },
+    {
+      "name": "Dana Barros",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dana_Barros_XBHS.jpg",
+        "credit": "XBHS / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/danabarros.webp"
+      }
+    },
+    {
+      "name": "Maceo Baston",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Baston104.JPG",
+        "credit": "Avi kedmi / Public domain",
+        "file": "portraits/maceobaston.webp"
+      }
+    },
+    {
+      "name": "Billy Ray Bates",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Billy_Ray_Bates.jpg",
+        "credit": "Portland Trail Blazers / Public domain",
+        "file": "portraits/billyraybates.webp"
+      }
+    },
+    {
+      "name": "Esteban Batista",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:BatistaVenezia.jpg",
+        "credit": "FrancescoSoliani / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/estebanbatista.webp"
+      }
+    },
+    {
+      "name": "Mike Batiste",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Batiste_Panathinaikos_BC_Euroleague_20261204_(5).JPG",
+        "credit": "User:Zafer / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/mikebatiste.webp"
+      }
+    },
+    {
+      "name": "Tony Battie",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Tony%20Battie.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/tonybattie.webp"
+      }
+    },
+    {
+      "name": "Shane Battier",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Shane%20Battier.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/shanebattier.webp"
+      }
+    },
+    {
+      "name": "Johnny Baum",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1977_-_John_Baun_-_Allentown_Jets_-_Allentown_PA.jpg",
+        "credit": "Self Scanned / Public domain",
+        "file": "portraits/johnnybaum.webp"
+      }
+    },
+    {
+      "name": "Frankie Baumholtz",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Frankie_Baumholtz_1941.jpg",
+        "credit": "Ohio University / Public domain",
+        "file": "portraits/frankiebaumholtz.webp"
+      }
+    },
+    {
+      "name": "Lonny Baxter",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Lonny_Baxter_(2).jpg",
+        "credit": "This photo is a work by Artem Korzhimanov . You can find more of my works in my gallery and in the category Photos by User:Artem Korzhimanov . Even more of my works can be found in my galleries at Picasa and Panoramio . / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/lonnybaxter.webp"
+      }
+    },
+    {
+      "name": "Sergei Bazarevich",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Sergei_bazarevich2.jpg",
+        "credit": "Daniil Masich / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/sergeibazarevich.webp"
+      }
+    },
+    {
+      "name": "Ralph Beard",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ralph_Beard.jpg",
+        "credit": "Unknown University of Kentucky / Public domain",
+        "file": "portraits/ralphbeard.webp"
+      }
+    },
+    {
+      "name": "Charles Beasley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Charlie_Beasley.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/charlesbeasley.webp"
+      }
+    },
+    {
+      "name": "Jerome Beasley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jerome_Beasley.jpg",
+        "credit": "Jos @ FPS-Groningen from Ten Boer, Netherlands / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/jeromebeasley.webp"
+      }
+    },
+    {
+      "name": "John Beasley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Beasley_TAMU.jpg",
+        "credit": "Unknown Texas A&M University / Public domain",
+        "file": "portraits/johnbeasley.webp"
+      }
+    },
+    {
+      "name": "Zelmo Beaty",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Zelmo_Beaty_1966.JPG",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/zelmobeaty.webp"
+      }
+    },
+    {
+      "name": "Rodrigue Beaubois",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Rodrigue%20Beaubois.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/rodriguebeaubois.webp"
+      }
+    },
+    {
+      "name": "Byron Beck",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Byron_Beck.jpg",
+        "credit": "c. 1971 / Public domain",
+        "file": "portraits/byronbeck.webp"
+      }
+    },
+    {
+      "name": "Charlie Bell",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Charlie%20Bell.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/charliebell.webp"
+      }
+    },
+    {
+      "name": "Dennis Bell",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dennis_Bell_basketball.jpg",
+        "credit": "Self Scanned / Public domain",
+        "file": "portraits/dennisbell.webp"
+      }
+    },
+    {
+      "name": "Raja Bell",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Raja%20Bell.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/rajabell.webp"
+      }
+    },
+    {
+      "name": "Whitey Bell",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Whitey_Bell.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/whiteybell.webp"
+      }
+    },
+    {
+      "name": "Walt Bellamy",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walt_Bellamy_1972.JPG",
+        "credit": "NBA / Public domain",
+        "file": "portraits/waltbellamy.webp"
+      }
+    },
+    {
+      "name": "Jerrelle Benimon",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jerrelle%20Benimon.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jerrellebenimon.webp"
+      }
+    },
+    {
+      "name": "Tony Bennett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bennett_copy.jpg",
+        "credit": "Ben Lunsford / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/tonybennett.webp"
+      }
+    },
+    {
+      "name": "Kent Benson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kent_Benson_(cropped).jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/kentbenson.webp"
+      }
+    },
+    {
+      "name": "Gene Berce",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gene_Berce.jpg",
+        "credit": "Unknown Marquette University / Public domain",
+        "file": "portraits/geneberce.webp"
+      }
+    },
+    {
+      "name": "Gary Bergen",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gary_Bergen.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/garybergen.webp"
+      }
+    },
+    {
+      "name": "Larry Bergh",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Bergh_1968.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/larrybergh.webp"
+      }
+    },
+    {
+      "name": "Dairis Bertāns",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:08.22_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8CFIBA_2023%E4%B8%96%E7%95%8C%E7%9B%83%E7%B1%83%E7%90%83%E8%B3%BD%E7%86%B1%E8%BA%AB%E8%B3%BD%E3%80%8D_(53134256646)_Bertans_(cropped).jpg",
+        "credit": "總統府 / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/dairisbertans.webp"
+      }
+    },
+    {
+      "name": "Sim Bhullar",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Sim%20Bhullar.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/simbhullar.webp"
+      }
+    },
+    {
+      "name": "Al Bianchi",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Al_Bianchi_1958.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/albianchi.webp"
+      }
+    },
+    {
+      "name": "Henry Bibby",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Henry_Bibby_playing_against_Santa_Clara,_1972_(cropped).jpg",
+        "credit": "Larry Sharkey, Los Angeles Times / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/henrybibby.webp"
+      }
+    },
+    {
+      "name": "Ed Biedenbach",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Eddie_Biedenbach.jpg",
+        "credit": "SneakinDeacon / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/edbiedenbach.webp"
+      }
+    },
+    {
+      "name": "Andris Biedriņš",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andris%20Biedrins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andrisbiedrins.webp"
+      }
+    },
+    {
+      "name": "Otis Birdsong",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Otis_Birdsong_1978.JPG",
+        "credit": "Kansas City Kings / NBA / Public domain",
+        "file": "portraits/otisbirdsong.webp"
+      }
+    },
+    {
+      "name": "Gale Bishop",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gale_Bishop_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/galebishop.webp"
+      }
+    },
+    {
+      "name": "Charlie Black",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Charlie_Black_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/charlieblack.webp"
+      }
+    },
+    {
+      "name": "Norman Black",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Norman_Black_2025.jpg",
+        "credit": "https://www.youtube.com/@RockyPadila / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/normanblack.webp"
+      }
+    },
+    {
+      "name": "Andray Blatche",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andray%20Blatche.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andrayblatche.webp"
+      }
+    },
+    {
+      "name": "John Block",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Block_1969.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johnblock.webp"
+      }
+    },
+    {
+      "name": "Bucky Bockhorn",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Arlen_Bockhorn.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/buckybockhorn.webp"
+      }
+    },
+    {
+      "name": "Tom Boerwinkle",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tom_Boerwinkle_1969.JPG",
+        "credit": "Chicago Bulls / NBA / Public domain",
+        "file": "portraits/tomboerwinkle.webp"
+      }
+    },
+    {
+      "name": "Keith Bogans",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Keith%20Bogans.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/keithbogans.webp"
+      }
+    },
+    {
+      "name": "Muggsy Bogues",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Muggsy_Bogues_(250128-Z-KG453-1009)_(cropped).jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/muggsybogues.webp"
+      }
+    },
+    {
+      "name": "Manute Bol",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Manute_Bol_at_Bridgeport_Knights_1984_(cropped).jpg",
+        "credit": "University of Bridgeport - Uncredited photographer / Public domain",
+        "file": "portraits/manutebol.webp"
+      }
+    },
+    {
+      "name": "Ron Bonham",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1963_NCAA_Basketball_Championship_program_-_Ron_Bonham_(cropped).jpg",
+        "credit": "NCAA / Public domain",
+        "file": "portraits/ronbonham.webp"
+      }
+    },
+    {
+      "name": "Anthony Bonner",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Anthony_Bonner_in_israel.jpg",
+        "credit": "Flickr_-_Israel_Defense_Forces_-_NBA_Players_Visit_Air_Force_Base_(1).jpg : Israel Defense Forces from Israel derivative work: Amirki ( talk ) / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/anthonybonner.webp"
+      }
+    },
+    {
+      "name": "Josh Boone",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Josh%20Boone.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/joshboone.webp"
+      }
+    },
+    {
+      "name": "Ron Boone",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ron_Boone.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/ronboone.webp"
+      }
+    },
+    {
+      "name": "Calvin Booth",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Calvin_Booth_cropped.jpg",
+        "credit": "Keith Allison from Owings Mills, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/calvinbooth.webp"
+      }
+    },
+    {
+      "name": "Keith Booth",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Keith_Booth.jpg",
+        "credit": "Rikster2 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/keithbooth.webp"
+      }
+    },
+    {
+      "name": "Bob Boozer",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Boozer.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/bobboozer.webp"
+      }
+    },
+    {
+      "name": "Carlos Boozer",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Carlos%20Boozer.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/carlosboozer.webp"
+      }
+    },
+    {
+      "name": "Curtis Borchardt",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Curtis_Borchardt.jpg",
+        "credit": "Sasha Villa / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "portraits/curtisborchardt.webp"
+      }
+    },
+    {
+      "name": "Vince Boryla",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Vince_Boryla.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/vinceboryla.webp"
+      }
+    },
+    {
+      "name": "Brandon Boston Jr.",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brandon%20Boston%20Jr..png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/brandonbostonjr.webp"
+      }
+    },
+    {
+      "name": "Lawrence Boston",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Lawrence_Boston_color_photo.jpg",
+        "credit": "University off Maryland / Public domain",
+        "file": "portraits/lawrenceboston.webp"
+      }
+    },
+    {
+      "name": "Tom Boswell",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tom_Boswell_Celtics.jpg",
+        "credit": "Boston Celtics / Public domain",
+        "file": "portraits/tomboswell.webp"
+      }
+    },
+    {
+      "name": "Don Boven",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Donald_Boven.JPG",
+        "credit": "Donal Boven / Public domain",
+        "file": "portraits/donboven.webp"
+      }
+    },
+    {
+      "name": "Brian Bowen",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bowen_US_2022.jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/brianbowen.webp"
+      }
+    },
+    {
+      "name": "Ryan Bowen",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ryan_Bowen_2008.jpg",
+        "credit": "Rmtip21 / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/ryanbowen.webp"
+      }
+    },
+    {
+      "name": "Sam Bowie",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Sam_Bowie_during_1985_NBA_Playoffs.jpg",
+        "credit": "Lori Shepler, Los Angeles Times / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/sambowie.webp"
+      }
+    },
+    {
+      "name": "Ira Bowman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ira_Bowman_(cropped).jpg",
+        "credit": "United States Naval Academy Photo Archive / Public domain",
+        "file": "portraits/irabowman.webp"
+      }
+    },
+    {
+      "name": "Cedric Bozeman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Cedric_Bozeman_(cropped).JPG",
+        "credit": "Sakuragijr / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/cedricbozeman.webp"
+      }
+    },
+    {
+      "name": "Craig Brackins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Craig%20Brackins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/craigbrackins.webp"
+      }
+    },
+    {
+      "name": "Gary Bradds",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gary_Bradds.jpg",
+        "credit": "Unknown Ohio State University / Public domain",
+        "file": "portraits/garybradds.webp"
+      }
+    },
+    {
+      "name": "Charles Bradley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Charles_Bradley_Sonics.jpg",
+        "credit": "Scott Bass / Public domain",
+        "file": "portraits/charlesbradley.webp"
+      }
+    },
+    {
+      "name": "Dudley Bradley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dudley_Bradley_1976.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/dudleybradley.webp"
+      }
+    },
+    {
+      "name": "Adrian Branch",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Adrian_Branch_dribble_(Duke_Chronicle_1983-03-18).jpg",
+        "credit": "Duke Chronicle / Public domain",
+        "file": "portraits/adrianbranch.webp"
+      }
+    },
+    {
+      "name": "Carl Braun",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Carl_Braun_1959.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/carlbraun.webp"
+      }
+    },
+    {
+      "name": "Pete Brennan",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Pete_Brennan.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/petebrennan.webp"
+      }
+    },
+    {
+      "name": "Ron Brewer",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ron_Brewer_Arkansas.jpg",
+        "credit": "Unknown U of Arkansas / Public domain",
+        "file": "portraits/ronbrewer.webp"
+      }
+    },
+    {
+      "name": "Ronnie Brewer",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Ronnie%20Brewer.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/ronniebrewer.webp"
+      }
+    },
+    {
+      "name": "Primož Brezec",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Primo%C5%BE_Brezec_2009.jpg",
+        "credit": "Patryk Chmiel derivative work: Sporti ( talk ) / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/primozbrezec.webp"
+      }
+    },
+    {
+      "name": "Frankie Brian",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:FrankBrian.jpg",
+        "credit": "A presentation by Ronald Barlow / Public domain",
+        "file": "portraits/frankiebrian.webp"
+      }
+    },
+    {
+      "name": "Junior Bridgeman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Junior_Bridgeman_1977_(higher_quality)_(cropped).jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/juniorbridgeman.webp"
+      }
+    },
+    {
+      "name": "Bill Bridges",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:BillBridges.png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/billbridges.webp"
+      }
+    },
+    {
+      "name": "John Brisker",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Brisker.jpg",
+        "credit": "Unknown University of Toledo / Public domain",
+        "file": "portraits/johnbrisker.webp"
+      }
+    },
+    {
+      "name": "Allan Bristow",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Allan_Bristow,_1972.png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/allanbristow.webp"
+      }
+    },
+    {
+      "name": "Wayman Britt",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Wayman_Britt.png",
+        "credit": "Unidentified ( Michiganensian is the University of Michigan yearbook published by University of Michigan) / Public domain",
+        "file": "portraits/waymanbritt.webp"
+      }
+    },
+    {
+      "name": "Jon Brockman",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jon%20Brockman.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jonbrockman.webp"
+      }
+    },
+    {
+      "name": "Price Brookfield",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Price_Brookfield_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/pricebrookfield.webp"
+      }
+    },
+    {
+      "name": "Michael Brooks",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Brooks_La_Salle.jpg",
+        "credit": "Unknown La Salle University / Public domain",
+        "file": "portraits/michaelbrooks.webp"
+      }
+    },
+    {
+      "name": "Scott Brooks",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:2019_Scott_Brooks_(48824335932)_(cropped).jpg",
+        "credit": "All-Pro Reels from District of Columbia, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/scottbrooks.webp"
+      }
+    },
+    {
+      "name": "Andre Brown",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andre%20Brown.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andrebrown.webp"
+      }
+    },
+    {
+      "name": "Dee Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Pistons_asst_coach_Dee_Brown_in_2012.jpg",
+        "credit": "Joe Bielawa / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/deebrown.webp"
+      }
+    },
+    {
+      "name": "Derrick Brown",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Derrick%20Brown.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/derrickbrown.webp"
+      }
+    },
+    {
+      "name": "Devin Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Devin_Brown.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/devinbrown.webp"
+      }
+    },
+    {
+      "name": "John Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Brown_Mizzou.jpg",
+        "credit": "Unknown University of Missouri / Public domain",
+        "file": "portraits/johnbrown.webp"
+      }
+    },
+    {
+      "name": "Kedrick Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kedrick_Brown_Bornova2.jpg",
+        "credit": "Kedrick_Brown_Bornova.JPG : Mach derivative work: Niko Vercetti ( talk ) / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/kedrickbrown.webp"
+      }
+    },
+    {
+      "name": "Kwame Brown",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Kwame%20Brown.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/kwamebrown.webp"
+      }
+    },
+    {
+      "name": "Larry Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Brown_2014.png",
+        "credit": "Rutgers Athletics / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/larrybrown.webp"
+      }
+    },
+    {
+      "name": "Marcus Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Marcus_Brown_Euroleague_Final_Four_2005.JPG",
+        "credit": "Original uploader was Sportswikiman at en.wikipedia / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "portraits/marcusbrown.webp"
+      }
+    },
+    {
+      "name": "Roger Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Roger_Brown_1970.jpeg",
+        "credit": "Unknown / Public domain",
+        "file": "portraits/rogerbrown.webp"
+      }
+    },
+    {
+      "name": "Shannon Brown",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Shannon%20Brown.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/shannonbrown.webp"
+      }
+    },
+    {
+      "name": "Tony Brown",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tony_Brown_Wizards.jpg",
+        "credit": "Rikster2 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/tonybrown.webp"
+      }
+    },
+    {
+      "name": "George Bruns",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:George_Bruns_1977.jpg",
+        "credit": "Self Scanned / Public domain",
+        "file": "portraits/georgebruns.webp"
+      }
+    },
+    {
+      "name": "Rick Brunson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:20140322_Rick_Brunson_2_(cropped).JPG",
+        "credit": "TonyTheTiger / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/rickbrunson.webp"
+      }
+    },
+    {
+      "name": "Elijah Bryant",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Elijah%20Bryant.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/elijahbryant.webp"
+      }
+    },
+    {
+      "name": "Em Bryant",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Emmette_Bryant.jpg",
+        "credit": "Jan Lloyd / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/embryant.webp"
+      }
+    },
+    {
+      "name": "Joe Bryant",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Joe_Bryant_2010.jpg",
+        "credit": "User:STB-1 / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/joebryant.webp"
+      }
+    },
+    {
+      "name": "Joe Buckhalter",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Joe_Buckhalter.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/joebuckhalter.webp"
+      }
+    },
+    {
+      "name": "Quinn Buckner",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Quinn_Buckner.jpg",
+        "credit": "Boston Celtics / Public domain",
+        "file": "portraits/quinnbuckner.webp"
+      }
+    },
+    {
+      "name": "Dave Budd",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dave_Budd.jpg",
+        "credit": "Unknown Wake Forest University / Public domain",
+        "file": "portraits/davebudd.webp"
+      }
+    },
+    {
+      "name": "Walt Budko",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walter_Budko_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/waltbudko.webp"
+      }
+    },
+    {
+      "name": "Jud Buechler",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jud_Buechler_-_Arizona_Wildcats.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/judbuechler.webp"
+      }
+    },
+    {
+      "name": "Reggie Bullock",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Reggie%20Bullock.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/reggiebullock.webp"
+      }
+    },
+    {
+      "name": "Larry Bunce",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Bunce_1968.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/larrybunce.webp"
+      }
+    },
+    {
+      "name": "Bill Buntin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bill_Buntin.png",
+        "credit": "Unidentified (Ensian published by University of Michigan) / Public domain",
+        "file": "portraits/billbuntin.webp"
+      }
+    },
+    {
+      "name": "Bill Bunting",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bill_Bunting_1969_(2).jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/billbunting.webp"
+      }
+    },
+    {
+      "name": "Ticky Burden",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Luther_Burden.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/tickyburden.webp"
+      }
+    },
+    {
+      "name": "Pat Burke",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Burke_Pat.jpg",
+        "credit": "Robert Young / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/patburke.webp"
+      }
+    },
+    {
+      "name": "Kevin Burleson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Burleson.jpg",
+        "credit": "Bobcats_at_Lakers_2005-10-21.jpg : Niv Singer derivative work: Lpdrew ( talk ) / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/kevinburleson.webp"
+      }
+    },
+    {
+      "name": "Tom Burleson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tommy_Burleson.jpg",
+        "credit": "Unknown North Carolina State University / Public domain",
+        "file": "portraits/tomburleson.webp"
+      }
+    },
+    {
+      "name": "Jack Burmaster",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1948-1949_Oshkosh_All-Stars_Jack_Burmaster.jpg",
+        "credit": "Mcissne2 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/jackburmaster.webp"
+      }
+    },
+    {
+      "name": "Don Buse",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Buse_1986-87.jpg",
+        "credit": "United States Forest Service / Public domain",
+        "file": "portraits/donbuse.webp"
+      }
+    },
+    {
+      "name": "Jackie Butler",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jackie_Butler_Knicks.jpg",
+        "credit": "Mo_Williams_free_throw.jpg : Jeramey Jannene derivative work: Lpdrew ( talk ) / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/jackiebutler.webp"
+      }
+    },
+    {
+      "name": "Mike Butler",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mike_Butler.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/mikebutler.webp"
+      }
+    },
+    {
+      "name": "Derrick Byars",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Derrick%20Byars.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/derrickbyars.webp"
+      }
+    },
+    {
+      "name": "Andrew Bynum",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andrew%20Bynum.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andrewbynum.webp"
+      }
+    },
+    {
+      "name": "Tommy Byrnes",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tommy_Byrnes_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/tommybyrnes.webp"
+      }
+    },
+    {
+      "name": "Žarko Čabarkapa",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:%C5%BDarko_%C4%8Cabarkapa_Fenerbah%C3%A7e_Basketball_20210913_(1).jpg",
+        "credit": "Sakhalinio / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/zarkocabarkapa.webp"
+      }
+    },
+    {
+      "name": "Michael Cage",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Cage_1982%E2%80%9383.png",
+        "credit": "S.D.S.U. Circle K Club and Alumni & Associates / Public domain",
+        "file": "portraits/michaelcage.webp"
+      }
+    },
+    {
+      "name": "Nick Calathes",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Nick%20Calathes.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/nickcalathes.webp"
+      }
+    },
+    {
+      "name": "Jim Caldwell",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Caldwell_Georgia_Tech.jpg",
+        "credit": "Unknown Georgia Tech / Public domain",
+        "file": "portraits/jimcaldwell.webp"
+      }
+    },
+    {
+      "name": "Ernie Calverley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ernie_Calverley_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/erniecalverley.webp"
+      }
+    },
+    {
+      "name": "Mack Calvin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mack_Calvin.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/mackcalvin.webp"
+      }
+    },
+    {
+      "name": "Larry Cannon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Cannon.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/larrycannon.webp"
+      }
+    },
+    {
+      "name": "Derrick Caracter",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Derrick%20Caracter.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/derrickcaracter.webp"
+      }
+    },
+    {
+      "name": "Frank Card",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Frank_Card.jpg",
+        "credit": "Self Scanned / Public domain",
+        "file": "portraits/frankcard.webp"
+      }
+    },
+    {
+      "name": "Brian Cardinal",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brian%20Cardinal.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/briancardinal.webp"
+      }
+    },
+    {
+      "name": "Howie Carl",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Howie_Carl.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/howiecarl.webp"
+      }
+    },
+    {
+      "name": "Rick Carlisle",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Rick_Carlisle_OPHS_Drive_and_Dish_Presser_2023-11-15_(cropped2).jpg",
+        "credit": "City of Indianapolis | Mayor's Office / Public domain",
+        "file": "portraits/rickcarlisle.webp"
+      }
+    },
+    {
+      "name": "Don Carlos",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Carlos_Otterbein.jpg",
+        "credit": "Unknown Otterbein University / Public domain",
+        "file": "portraits/doncarlos.webp"
+      }
+    },
+    {
+      "name": "Don Carlson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Carlson_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/doncarlson.webp"
+      }
+    },
+    {
+      "name": "Austin Carr",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Austin_Carr_(28061481448)_c.jpg",
+        "credit": "Erik Drost / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/austincarr.webp"
+      }
+    },
+    {
+      "name": "Cory Carr",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Cory_Carr.jpg",
+        "credit": "Orrling / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/corycarr.webp"
+      }
+    },
+    {
+      "name": "Kenny Carr",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kenny_Carr.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/kennycarr.webp"
+      }
+    },
+    {
+      "name": "M.L. Carr",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:M.L.Carr.jpg",
+        "credit": "Mwinog2777 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/mlcarr.webp"
+      }
+    },
+    {
+      "name": "Matt Carroll",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Matt%20Carroll.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/mattcarroll.webp"
+      }
+    },
+    {
+      "name": "Anthony Carter",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Anthony%20Carter.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/anthonycarter.webp"
+      }
+    },
+    {
+      "name": "Fred Carter",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Fred_Carter_1969.JPG",
+        "credit": "Baltimore Bullets / NBA / Public domain",
+        "file": "portraits/fredcarter.webp"
+      }
+    },
+    {
+      "name": "George Carter",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Georgecarterbona.jpg",
+        "credit": "Unknown author / CC0",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file": "portraits/georgecarter.webp"
+      }
+    },
+    {
+      "name": "Ron Carter",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:20190516_Ron_Carter_crop.jpg",
+        "credit": "TonyTheTiger / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/roncarter.webp"
+      }
+    },
+    {
+      "name": "Bill Cartwright",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:NBA_Champion_Bill_Cartwright_Celebrates_Launch_of_New_Book_at_College_of_DuPage_(54292035685).jpg",
+        "credit": "COD Newsroom / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/billcartwright.webp"
+      }
+    },
+    {
+      "name": "Terry Catledge",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_vs_Bullets_(12_Nov_1986)_2.jpg",
+        "credit": "Bo Rader / Public domain",
+        "file": "portraits/terrycatledge.webp"
+      }
+    },
+    {
+      "name": "Kelvin Cato",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:2003_0205_215853AA_Game_second_half_Cato_and_Mihm.JPG",
+        "credit": "Nick Juhasz / Public domain",
+        "file": "portraits/kelvincato.webp"
+      }
+    },
+    {
+      "name": "Ahmad Caver",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ahmad_Caver.jpg",
+        "credit": "Chris Crews / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/ahmadcaver.webp"
+      }
+    },
+    {
+      "name": "Al Cervi",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Al_Cervi.jpeg",
+        "credit": "Unknown / Public domain",
+        "file": "portraits/alcervi.webp"
+      }
+    },
+    {
+      "name": "Bill Chamberlain",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bill_Chamberlain_1969_(2).jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/billchamberlain.webp"
+      }
+    },
+    {
+      "name": "Jerry Chambers",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jerry_Chambers.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/jerrychambers.webp"
+      }
+    },
+    {
+      "name": "Tom Chambers",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tom_Chambers_by_Gage_Skidmore.jpg",
+        "credit": "Gage Skidmore / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/tomchambers.webp"
+      }
+    },
+    {
+      "name": "Don Chaney",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Chaney,_Game_of_the_Century,_1968.png",
+        "credit": "Students of the University of Houston / Public domain",
+        "file": "portraits/donchaney.webp"
+      }
+    },
+    {
+      "name": "Wayne Chapman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Wayne_Chapman.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/waynechapman.webp"
+      }
+    },
+    {
+      "name": "Len Chappell",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Len_Chappell.jpg",
+        "credit": "Unknown Wake Forest University / Public domain",
+        "file": "portraits/lenchappell.webp"
+      }
+    },
+    {
+      "name": "Calbert Cheaney",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Calbert-Cheaney.jpg",
+        "credit": "IndyNotes / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/calbertcheaney.webp"
+      }
+    },
+    {
+      "name": "Maurice Cheeks",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Maurice_Cheeks.jpg",
+        "credit": "Keith Allison from Owings Mills, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/mauricecheeks.webp"
+      }
+    },
+    {
+      "name": "Phil Chenier",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Phil_Chenier.jpg",
+        "credit": "Keith Allison from Owings Mills, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/philchenier.webp"
+      }
+    },
+    {
+      "name": "Will Cherry",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Will%20Cherry.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/willcherry.webp"
+      }
+    },
+    {
+      "name": "Randolph Childress",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Randolph_Childress_Varese.jpg",
+        "credit": "The original uploader was Caulfield at Italian Wikipedia . / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "file": "portraits/randolphchildress.webp"
+      }
+    },
+    {
+      "name": "Leroy Chollet",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Leroy_Chollet_from_Buffalo_Evening_News_Sat_Mar_6_1948_(1).jpg",
+        "credit": "Article by Cy Kritzer, photo of Leroy Chollet at Canisius / Public domain",
+        "file": "portraits/leroychollet.webp"
+      }
+    },
+    {
+      "name": "Jim Chones",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Chones.jpg",
+        "credit": "Unknown Marquette University / Public domain",
+        "file": "portraits/jimchones.webp"
+      }
+    },
+    {
+      "name": "Dionte Christmas",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Dionte%20Christmas.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/diontechristmas.webp"
+      }
+    },
+    {
+      "name": "Patrick Christopher",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Patrick%20Christopher.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/patrickchristopher.webp"
+      }
+    },
+    {
+      "name": "Carlos Clark",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Carlos_Clark_(9516896275).jpg",
+        "credit": "City of Boston Archives from West Roxbury, United States / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/carlosclark.webp"
+      }
+    },
+    {
+      "name": "Earl Clark",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Earl%20Clark.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/earlclark.webp"
+      }
+    },
+    {
+      "name": "Victor Claver",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Victor%20Claver.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/victorclaver.webp"
+      }
+    },
+    {
+      "name": "Speedy Claxton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:SpeedyClaxton.jpg",
+        "credit": "HofstraUniversity / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/speedyclaxton.webp"
+      }
+    },
+    {
+      "name": "Jim Cleamons",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Cleamons_(Crop).jpg",
+        "credit": "File:Lakers White House.jpg : Jason Rosenberg derivative work: Shakeydeal33 / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/jimcleamons.webp"
+      }
+    },
+    {
+      "name": "Mateen Cleaves",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mateen_Cleaves_(100071202)_(cropped).jpg",
+        "credit": "Jeramey Jannene from Milwaukee, WI, United States of America / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/mateencleaves.webp"
+      }
+    },
+    {
+      "name": "Barry Clemens",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Barry_Clemens.png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/barryclemens.webp"
+      }
+    },
+    {
+      "name": "Nat Clifton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Nat_Clifton_1949.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/natclifton.webp"
+      }
+    },
+    {
+      "name": "Bill Closs",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bill_Closs_1947.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/billcloss.webp"
+      }
+    },
+    {
+      "name": "Bimbo Coles",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bimbo_Coles_(cropped).jpg",
+        "credit": "PO2 Wendy Hamme / Public domain",
+        "file": "portraits/bimbocoles.webp"
+      }
+    },
+    {
+      "name": "Doug Collins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Doug_Collins_gestures.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/dougcollins.webp"
+      }
+    },
+    {
+      "name": "Jarron Collins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jarron%20Collins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jarroncollins.webp"
+      }
+    },
+    {
+      "name": "Jason Collins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jason%20Collins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jasoncollins.webp"
+      }
+    },
+    {
+      "name": "Jimmy Collins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jimmy_Earl_Collins.jpg",
+        "credit": "Streykatt / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/jimmycollins.webp"
+      }
+    },
+    {
+      "name": "Mardy Collins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mardy_Collins_2007_preseason.jpg",
+        "credit": "Knicks_no_aquecimento.jpg : Daniel Torres Bonatto derivative work: Arbor to SJ / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/mardycollins.webp"
+      }
+    },
+    {
+      "name": "Sherron Collins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Sherron%20Collins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/sherroncollins.webp"
+      }
+    },
+    {
+      "name": "Glen Combs",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Glen_Combs.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/glencombs.webp"
+      }
+    },
+    {
+      "name": "Jeffrey Congdon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jeff_Congdon.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/jeffreycongdon.webp"
+      }
+    },
+    {
+      "name": "Gene Conley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gene_Conley_-_Boston_Red_Sox_-_1961.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/geneconley.webp"
+      }
+    },
+    {
+      "name": "Ed Conlin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ed_Conlin_1958.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/edconlin.webp"
+      }
+    },
+    {
+      "name": "Lester Conner",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Lester_Conner_2005.jpg",
+        "credit": "Jeramey Jannene / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/lesterconner.webp"
+      }
+    },
+    {
+      "name": "Chuck Connors",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Chuck_Connors_The_Rifleman_1962.JPG",
+        "credit": "Rogers & Cowan, public relations, Beverly Hills, CA. / Public domain",
+        "file": "portraits/chuckconnors.webp"
+      }
+    },
+    {
+      "name": "Will Conroy",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Will%20Conroy.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/willconroy.webp"
+      }
+    },
+    {
+      "name": "Anthony Cook",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Anthony_Cook_-_Arizona_Wildcats.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/anthonycook.webp"
+      }
+    },
+    {
+      "name": "Bert Cook",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bert_Cook_basketball.jpg",
+        "credit": "Salt Lake Tribune / Public domain",
+        "file": "portraits/bertcook.webp"
+      }
+    },
+    {
+      "name": "Brian Cook",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brian%20Cook.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/briancook.webp"
+      }
+    },
+    {
+      "name": "Daequan Cook",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Daequan%20Cook.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/daequancook.webp"
+      }
+    },
+    {
+      "name": "Jeff Cook",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jeff_Cook_-_Phoenix_Suns.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/jeffcook.webp"
+      }
+    },
+    {
+      "name": "Omar Cook",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Omar_Cook_by_Augustas_Didzgalvis.jpg",
+        "credit": "Augustas Didžgalvis / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/omarcook.webp"
+      }
+    },
+    {
+      "name": "Duane Cooper",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Duane_Cooper.jpg",
+        "credit": "Keres 40 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/duanecooper.webp"
+      }
+    },
+    {
+      "name": "Michael Cooper",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Cooper_(7834581)_(cropped).jpg",
+        "credit": "U.S. Navy photo by Mass Communication Specialist 2nd Class Rion Codrington / Public domain",
+        "file": "portraits/michaelcooper.webp"
+      }
+    },
+    {
+      "name": "Tyrone Corbin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tyrone-Corbin-Salt-Lake-City-2013.jpg",
+        "credit": "Brad Barlow / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/tyronecorbin.webp"
+      }
+    },
+    {
+      "name": "Ray Corley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ray_Corley.jpeg",
+        "credit": "Unknown / Public domain",
+        "file": "portraits/raycorley.webp"
+      }
+    },
+    {
+      "name": "Larry Costello",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1961%E2%80%9362_Fleer_-_Larry_Costello_(cropped).jpg",
+        "credit": "Fleer / Public domain",
+        "file": "portraits/larrycostello.webp"
+      }
+    },
+    {
+      "name": "Bryce Cotton",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Bryce%20Cotton.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/brycecotton.webp"
+      }
+    },
+    {
+      "name": "John Coughran",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Coughran_1982-83_TCMA.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johncoughran.webp"
+      }
+    },
+    {
+      "name": "Mel Counts",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mel_Counts_OSU.jpg",
+        "credit": "Unknown Oregon State University / Public domain",
+        "file": "portraits/melcounts.webp"
+      }
+    },
+    {
+      "name": "Marcus Cousin",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Marcus%20Cousin.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/marcuscousin.webp"
+      }
+    },
+    {
+      "name": "Johnny Cox",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Johnny_Cox.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johnnycox.webp"
+      }
+    },
+    {
+      "name": "Freddie Crawford",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Frederick_crawford_portrait_1962.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/freddiecrawford.webp"
+      }
+    },
+    {
+      "name": "Mitch Creek",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Nets_vs_NY_Knicks_2018-10-03_td_33_-_Pregame_(cropped).jpg",
+        "credit": "Tdorante10 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/mitchcreek.webp"
+      }
+    },
+    {
+      "name": "Joe Crispin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Joe_Crispin.jpg",
+        "credit": "Trevor Cokley / Public domain",
+        "file": "portraits/joecrispin.webp"
+      }
+    },
+    {
+      "name": "Charlie Criss",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Charlie_Criss.jpg",
+        "credit": "Unknown New Mexico State University / Public domain",
+        "file": "portraits/charliecriss.webp"
+      }
+    },
+    {
+      "name": "Winston Crite",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Winston_Crite_-_Phoenix_Suns.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/winstoncrite.webp"
+      }
+    },
+    {
+      "name": "Javaris Crittenton",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Javaris%20Crittenton.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/javariscrittenton.webp"
+      }
+    },
+    {
+      "name": "Geoff Crompton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Geoff_Crompton_1976.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/geoffcrompton.webp"
+      }
+    },
+    {
+      "name": "Austin Croshere",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Austin_Croshere_2007.jpg",
+        "credit": "Celtics_Warriors_pregame_shootaround_2007.jpg : Eric Kilby derivative work: Lpdrew ( talk ) / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/austincroshere.webp"
+      }
+    },
+    {
+      "name": "Corey Crowder",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:SQBB_-Corey_CROWDER_Saison_2006-2007.jpg",
+        "credit": "René Hourdry / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/coreycrowder.webp"
+      }
+    },
+    {
+      "name": "Jarron Cumberland",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jarron%20Cumberland.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jarroncumberland.webp"
+      }
+    },
+    {
+      "name": "Vonteego Cummings",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Cummings2.JPG",
+        "credit": "Elemaki / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/vonteegocummings.webp"
+      }
+    },
+    {
+      "name": "Earl Cureton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Earl_Cureton_2011.jpg",
+        "credit": "Dave Hogg / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/earlcureton.webp"
+      }
+    },
+    {
+      "name": "Mike D'Antoni",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mike_D'Antoni_2010.jpg",
+        "credit": "[1] Matt Hickey / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/mikedantoni.webp"
+      }
+    },
+    {
+      "name": "Howie Dallmar",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Howard_Dallmar_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/howiedallmar.webp"
+      }
+    },
+    {
+      "name": "Louie Dampier",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Louie_Dampier_1979.jpg",
+        "credit": "San Antonio Spurs / NBA / Public domain",
+        "file": "portraits/louiedampier.webp"
+      }
+    },
+    {
+      "name": "Mel Daniels",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mel_Daniels.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/meldaniels.webp"
+      }
+    },
+    {
+      "name": "Sasha Danilović",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Predrag_Danilovi%C4%87_1995.jpg",
+        "credit": "Unknown / Public domain",
+        "file": "portraits/sashadanilovic.webp"
+      }
+    },
+    {
+      "name": "Ollie Darden",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Oliver_M._Darden.png",
+        "credit": "Unidentified (Ensian published by University of Michigan) / Public domain",
+        "file": "portraits/olliedarden.webp"
+      }
+    },
+    {
+      "name": "Gigi Datome",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Luigi%20Datome.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/gigidatome.webp"
+      }
+    },
+    {
+      "name": "Brad Daugherty",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Brad_Daugherty_NASCAR_Photography_By_Darryl_Moran_(cropped).jpg",
+        "credit": "Darryl Moran / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/braddaugherty.webp"
+      }
+    },
+    {
+      "name": "Mack Daughtry",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mack_Daughtry.jpg",
+        "credit": "Unknown Albany State University / Public domain",
+        "file": "portraits/mackdaughtry.webp"
+      }
+    },
+    {
+      "name": "Jermareo Davidson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jermareo_Davidson_cropped.jpg",
+        "credit": "eric molina / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/jermareodavidson.webp"
+      }
+    },
+    {
+      "name": "Bob Davies",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Davies.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/bobdavies.webp"
+      }
+    },
+    {
+      "name": "Brandon Davies",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brandon%20Davies.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/brandondavies.webp"
+      }
+    },
+    {
+      "name": "Antonio Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:AD33Cincy2009_(cropped).jpg",
+        "credit": "PETEYTHEREF / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/antoniodavis.webp"
+      }
+    },
+    {
+      "name": "Brad Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Brad_Davis_77-78.JPG",
+        "credit": "LA Lakers / NBA / Public domain",
+        "file": "portraits/braddavis.webp"
+      }
+    },
+    {
+      "name": "Brian Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Duke_MBB_1988-89_card_-_Brian_Davis_front_(cropped).jpg",
+        "credit": "Sports Marketing, Inc. / Public domain",
+        "file": "portraits/briandavis.webp"
+      }
+    },
+    {
+      "name": "Charlie Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Charlie_Davis_1971.jpg",
+        "credit": "Wake Forest University / Public domain",
+        "file": "portraits/charliedavis.webp"
+      }
+    },
+    {
+      "name": "Dwight Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dwight_Davis_basketball.jpg",
+        "credit": "Unknown USL / Public domain",
+        "file": "portraits/dwightdavis.webp"
+      }
+    },
+    {
+      "name": "Glen Davis",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Glen%20Davis.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/glendavis.webp"
+      }
+    },
+    {
+      "name": "Josh Davis",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Josh%20Davis.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/joshdavis.webp"
+      }
+    },
+    {
+      "name": "Paul Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Paul_Davis_Wizards.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/pauldavis.webp"
+      }
+    },
+    {
+      "name": "Ralph Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ralph_Davis_basketball.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/ralphdavis.webp"
+      }
+    },
+    {
+      "name": "Ricky Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ricky_Davis_2007-12-30.jpg",
+        "credit": "Keith Allison from Baltimore, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/rickydavis.webp"
+      }
+    },
+    {
+      "name": "Walt Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walt_Davis_1952.jpg",
+        "credit": "Unknown (Associated Press) / Public domain",
+        "file": "portraits/waltdavis.webp"
+      }
+    },
+    {
+      "name": "Walter Davis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walter_Davis_-_Phoenix_Suns.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/walterdavis.webp"
+      }
+    },
+    {
+      "name": "Andre Dawkins",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andre%20Dawkins.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andredawkins.webp"
+      }
+    },
+    {
+      "name": "Darryl Dawkins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:NBA_Nation_@_CityWalk_037_(cropped).JPG",
+        "credit": "Dickieboy818 / Public domain",
+        "file": "portraits/darryldawkins.webp"
+      }
+    },
+    {
+      "name": "Johnny Dawkins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Johnny_Dawkins_in_2010.jpg",
+        "credit": "beaverbasketball / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/johnnydawkins.webp"
+      }
+    },
+    {
+      "name": "Paul Dawkins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Paul_Dawkins007.jpg",
+        "credit": "Csound11 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/pauldawkins.webp"
+      }
+    },
+    {
+      "name": "Eric Dawson",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Eric%20Dawson.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/ericdawson.webp"
+      }
+    },
+    {
+      "name": "Nando De Colo",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Nando%20De%20Colo.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/nandodecolo.webp"
+      }
+    },
+    {
+      "name": "Don Dee",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Don_Dee_SLU.jpg",
+        "credit": "Unknown Saint Louis University / Public domain",
+        "file": "portraits/dondee.webp"
+      }
+    },
+    {
+      "name": "Terry Dehere",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:TerryDehere.jpg",
+        "credit": "JimMillerJr / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/terrydehere.webp"
+      }
+    },
+    {
+      "name": "Carlos Delfino",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Carlos%20Delfino.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/carlosdelfino.webp"
+      }
+    },
+    {
+      "name": "Tony Delk",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:20230519_Tony_Delk_at_the_NBA_Draft_Combine.jpg",
+        "credit": "TonyTheTiger / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/tonydelk.webp"
+      }
+    },
+    {
+      "name": "Kenny Dennard",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kenny_Dennard_cut_net,_Duke_Chronicle_1981-02-27.jpg",
+        "credit": "The Chronicle / Public domain",
+        "file": "portraits/kennydennard.webp"
+      }
+    },
+    {
+      "name": "Blaine Denning",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Blaine_Denning.jpg",
+        "credit": "Unknown Lawrence Technological University / Public domain",
+        "file": "portraits/blainedenning.webp"
+      }
+    },
+    {
+      "name": "Justin Dentmon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Justin_Dentmon_by_Augustas_Didzgalvis.jpg",
+        "credit": "Augustas Didžgalvis / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/justindentmon.webp"
+      }
+    },
+    {
+      "name": "Randy Denton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Randy_Denton_1970.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/randydenton.webp"
+      }
+    },
+    {
+      "name": "Ernie DiGregorio",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Digregorio_braves.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/erniedigregorio.webp"
+      }
+    },
+    {
+      "name": "Kaniel Dickens",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Kaniel_Dickens4.jpg",
+        "credit": "Renato Battaioni / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/kanieldickens.webp"
+      }
+    },
+    {
+      "name": "Travis Diener",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Travis_Diener.JPG",
+        "credit": "Francesco Canu / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/travisdiener.webp"
+      }
+    },
+    {
+      "name": "Connie Dierking",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Connie_Dierking_1969.JPG",
+        "credit": "Cincinnati Royals / NBA / Public domain",
+        "file": "portraits/conniedierking.webp"
+      }
+    },
+    {
+      "name": "Coby Dietrick",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Coby_Dietrick.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/cobydietrick.webp"
+      }
+    },
+    {
+      "name": "Craig Dill",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Craig_H._Dill.png",
+        "credit": "Unidentified (Ensian published by University of Michigan) / Public domain",
+        "file": "portraits/craigdill.webp"
+      }
+    },
+    {
+      "name": "Bob Dille",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Dille.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/bobdille.webp"
+      }
+    },
+    {
+      "name": "Hook Dillon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Dillon,_1944-45.png",
+        "credit": "Unknown / Public domain",
+        "file": "portraits/hookdillon.webp"
+      }
+    },
+    {
+      "name": "Harry Dinnel",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Harry_Dinnel_Pepperdine.jpg",
+        "credit": "Unknown Pepperdine College / Public domain",
+        "file": "portraits/harrydinnel.webp"
+      }
+    },
+    {
+      "name": "Ike Diogu",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Ike%20Diogu.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/ikediogu.webp"
+      }
+    },
+    {
+      "name": "DeSagana Diop",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/DeSagana%20Diop.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/desaganadiop.webp"
+      }
+    },
+    {
+      "name": "Terry Dischinger",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Terry_Dischinger_Purdue.jpg",
+        "credit": "Unknown Purdue University / Public domain",
+        "file": "portraits/terrydischinger.webp"
+      }
+    },
+    {
+      "name": "Juan Dixon",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jdixon.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/juandixon.webp"
+      }
+    },
+    {
+      "name": "Michael Doleac",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Doleac_at_White_House.jpg",
+        "credit": "Heatwhitehouse.jpg : Original uploader was Zorro37 at en.wikipedia derivative work: Lpdrew ( talk ) / Public domain",
+        "file": "portraits/michaeldoleac.webp"
+      }
+    },
+    {
+      "name": "Bob Doll",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Doll_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/bobdoll.webp"
+      }
+    },
+    {
+      "name": "James Donaldson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:James_Donaldson_01A.jpg",
+        "credit": "Joe Mabel / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/jamesdonaldson.webp"
+      }
+    },
+    {
+      "name": "Billy Donovan",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Billy_Donovan_2014.jpg",
+        "credit": "Dennis Adair / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/billydonovan.webp"
+      }
+    },
+    {
+      "name": "Keyon Dooling",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Keyon%20Dooling.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/keyondooling.webp"
+      }
+    },
+    {
+      "name": "Aleksandar Djordjevic",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Aleksandar_%C4%90or%C4%91evi%C4%87_Bah%C3%A7e%C5%9Fehir_Koleji_SK_Eurocup_20261027_(1).JPG",
+        "credit": "User:Zafer / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/aleksandardjordjevic.webp"
+      }
+    },
+    {
+      "name": "Joey Dorsey",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Joey%20Dorsey.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/joeydorsey.webp"
+      }
+    },
+    {
+      "name": "Quincy Douby",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Quincy_Douby_2006_Las_Vegas_Summer_League.jpg",
+        "credit": "Michael Cortina / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/quincydouby.webp"
+      }
+    },
+    {
+      "name": "Zabian Dowdell",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Zabian%20Dowdell.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/zabiandowdell.webp"
+      }
+    },
+    {
+      "name": "Jeff Dowtin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jeff_Dowtin.jpg",
+        "credit": "Cam Andrews , sports photographer for The Diamondback at The University of Maryland / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/jeffdowtin.webp"
+      }
+    },
+    {
+      "name": "Zoran Dragić",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Zoran%20Dragic.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/zorandragic.webp"
+      }
+    },
+    {
+      "name": "Bryce Drew",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bryce_Drew_GCU.jpg",
+        "credit": "Phoenix955 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/brycedrew.webp"
+      }
+    },
+    {
+      "name": "John Drew",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Drew_1974.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johndrew.webp"
+      }
+    },
+    {
+      "name": "Larry Drew",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Drew_(32651764877).jpg",
+        "credit": "Erik Drost / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/larrydrew.webp"
+      }
+    },
+    {
+      "name": "Terry Driscoll",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Terry_Driscoll_1968.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/terrydriscoll.webp"
+      }
+    },
+    {
+      "name": "Ralph Drollinger",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ralph_Drollinger_(crop)_in_2013.jpg",
+        "credit": "Danielle Drollinger / CC0",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file": "portraits/ralphdrollinger.webp"
+      }
+    },
+    {
+      "name": "Chris Dudley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Chris_Dudley_at_the_NEBBHOF_(cropped).jpg",
+        "credit": "Sphilbrick / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/chrisdudley.webp"
+      }
+    },
+    {
+      "name": "Chris Duhon",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Chris%20Duhon.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/chrisduhon.webp"
+      }
+    },
+    {
+      "name": "Walter Dukes",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Walter_Dukes,_1954.jpg",
+        "credit": "Los Angeles Times / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/walterdukes.webp"
+      }
+    },
+    {
+      "name": "Richard Dumas",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Richard_Dumas_2020_(cropped).jpg",
+        "credit": "Kemp850 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/richarddumas.webp"
+      }
+    },
+    {
+      "name": "Ronald Dupree",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Ronald%20Dupree.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/ronalddupree.webp"
+      }
+    },
+    {
+      "name": "Jack Dwan",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jack_Dwan_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/jackdwan.webp"
+      }
+    },
+    {
+      "name": "Jerome Dyson",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jerome%20Dyson.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jeromedyson.webp"
+      }
+    },
+    {
+      "name": "Jim Eakins",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Eakins_1976.JPG",
+        "credit": "Kansas City Kings / NBA / Public domain",
+        "file": "portraits/jimeakins.webp"
+      }
+    },
+    {
+      "name": "Mark Eaton",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Mark_Eaton_1988-89.jpg",
+        "credit": "United States Forest Service / Public domain",
+        "file": "portraits/markeaton.webp"
+      }
+    },
+    {
+      "name": "Devin Ebanks",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Devin%20Ebanks.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/devinebanks.webp"
+      }
+    },
+    {
+      "name": "Ndudi Ebi",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ebi_ritaglio_(cropped).jpg",
+        "credit": "El cestofilo / Public domain",
+        "file": "portraits/ndudiebi.webp"
+      }
+    },
+    {
+      "name": "Tyus Edney",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Tyus_Edney.jpg",
+        "credit": "J R / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/tyusedney.webp"
+      }
+    },
+    {
+      "name": "Corsley Edwards",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Corsley_Edwards_and_wife_(6800968858)_(cropped).jpg",
+        "credit": "Piotr Drabik on Flickr / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/corsleyedwards.webp"
+      }
+    },
+    {
+      "name": "Franklin Edwards",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Franklin_Edwards_1986-87.jpg",
+        "credit": "United States Forest Service / Public domain",
+        "file": "portraits/franklinedwards.webp"
+      }
+    },
+    {
+      "name": "James Edwards",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:James_Edwards_-_Phoenix_Suns.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/jamesedwards.webp"
+      }
+    },
+    {
+      "name": "Shane Edwards",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:PBA_-_TNT_vs_Alaska_-_Shane_Edwards-Alaska_-_2016-0224_(24896482179).jpg",
+        "credit": "dann_garcia / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/shaneedwards.webp"
+      }
+    },
+    {
+      "name": "Vince Edwards",
+      "portrait": {
+        "credit": "ESPN",
+        "source": "https://www.espn.com/nba/player/_/id/3136989/vincent-edwards",
+        "file": "portraits/vinceedwards.webp"
+      }
+    },
+    {
+      "name": "Lonnie Eggleston",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Lonnie_Eggleston.jpg",
+        "credit": "Phillips 66 / Public domain",
+        "file": "portraits/lonnieeggleston.webp"
+      }
+    },
+    {
+      "name": "Bulbs Ehlers",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Eddie_Ehlers_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/bulbsehlers.webp"
+      }
+    },
+    {
+      "name": "Craig Ehlo",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:87-88_Cle_Cavs_(cropped).png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/craigehlo.webp"
+      }
+    },
+    {
+      "name": "Rich Eichhorst",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Rich_Eichhorst_SEMU.jpg",
+        "credit": "Unknown Southeast Missouri State University / Public domain",
+        "file": "portraits/richeichhorst.webp"
+      }
+    },
+    {
+      "name": "Howard Eisley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Howard_Eisley_in_2013.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/howardeisley.webp"
+      }
+    },
+    {
+      "name": "Sean Elliott",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Sean_Elliott_USDHHS_2008_Calendar.jpg",
+        "credit": "United States Department of Health and Human Services, uncredited photograph / Public domain",
+        "file": "portraits/seanelliott.webp"
+      }
+    },
+    {
+      "name": "LaPhonso Ellis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:LaPhonso_Ellis_2020.png",
+        "credit": "Auburn Athletics / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0",
+        "file": "portraits/laphonsoellis.webp"
+      }
+    },
+    {
+      "name": "LeRon Ellis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:LeRonEllisGraduation.jpg",
+        "credit": "LeRon Ellis / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/leronellis.webp"
+      }
+    },
+    {
+      "name": "Leroy Ellis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:LeRoy_Ellis,_1972.jpg",
+        "credit": "Cal Montney, Los Angeles Times / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/leroyellis.webp"
+      }
+    },
+    {
+      "name": "Pervis Ellison",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Pervis_Ellison_1987.jpeg",
+        "credit": "Steve McGill / Public domain",
+        "file": "portraits/pervisellison.webp"
+      }
+    },
+    {
+      "name": "Len Elmore",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Len_Elmore_by_David_Shankbone_(cropped).jpg",
+        "credit": "David Shankbone / CC BY 2.5",
+        "license": "https://creativecommons.org/licenses/by/2.5",
+        "file": "portraits/lenelmore.webp"
+      }
+    },
+    {
+      "name": "Francisco Elson",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Francisco%20Elson.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/franciscoelson.webp"
+      }
+    },
+    {
+      "name": "Melvin Ely",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Melvin%20Ely.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/melvinely.webp"
+      }
+    },
+    {
+      "name": "Wayne Embry",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Wayne_Embry.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/wayneembry.webp"
+      }
+    },
+    {
+      "name": "Andre Emmett",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Andre%20Emmett.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/andreemmett.webp"
+      }
+    },
+    {
+      "name": "Alex English",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Alex_English.jpg",
+        "credit": "Gamecock Central / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/alexenglish.webp"
+      }
+    },
+    {
+      "name": "Claude English",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Claude_English_1970.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/claudeenglish.webp"
+      }
+    },
+    {
+      "name": "Kim English",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Kim%20English.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/kimenglish.webp"
+      }
+    },
+    {
+      "name": "Gene Englund",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1948-1949_Oshkosh_All-Stars_Gene_Englund.jpg",
+        "credit": "Mcissne2 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/geneenglund.webp"
+      }
+    },
+    {
+      "name": "Semih Erden",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Semih%20Erden.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/semiherden.webp"
+      }
+    },
+    {
+      "name": "Keith Erickson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Keith_Erickson_1976.JPG",
+        "credit": "Phoenix Suns / NBA / Public domain",
+        "file": "portraits/keitherickson.webp"
+      }
+    },
+    {
+      "name": "Maurice Evans",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Maurice%20Evans.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/mauriceevans.webp"
+      }
+    },
+    {
+      "name": "Reggie Evans",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Reggie%20Evans.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/reggieevans.webp"
+      }
+    },
+    {
+      "name": "Daniel Ewing",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Daniel_Ewing.jpg",
+        "credit": "Patryk Chmiel / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/danielewing.webp"
+      }
+    },
+    {
+      "name": "Christian Eyenga",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Christian%20Eyenga.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/christianeyenga.webp"
+      }
+    },
+    {
+      "name": "John Fairchild",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:John_Fairchild_basketball.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/johnfairchild.webp"
+      }
+    },
+    {
+      "name": "Dick Farley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dick_Farley_IU.jpg",
+        "credit": "Unknown Indiana University / Public domain",
+        "file": "portraits/dickfarley.webp"
+      }
+    },
+    {
+      "name": "Vítor Luiz Faverani",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Vitor%20Faverani.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/vitorluizfaverani.webp"
+      }
+    },
+    {
+      "name": "Nick Fazekas",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Nick_Fazekas_2018_(cropped).jpg",
+        "credit": "https://www.flickr.com/photos/127079960@N08/ / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/nickfazekas.webp"
+      }
+    },
+    {
+      "name": "Dave Fedor",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dave_Fedor_1961.jpg",
+        "credit": "Florida State University / Public domain",
+        "file": "portraits/davefedor.webp"
+      }
+    },
+    {
+      "name": "Bob Feerick",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Feerick_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/bobfeerick.webp"
+      }
+    },
+    {
+      "name": "Arnie Ferrin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Arnie_Ferrin.jpg",
+        "credit": "Unknown University of Utah / Public domain",
+        "file": "portraits/arnieferrin.webp"
+      }
+    },
+    {
+      "name": "Bob Ferry",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Ferry.jpg",
+        "credit": "Unknown Saint Louis University / Public domain",
+        "file": "portraits/bobferry.webp"
+      }
+    },
+    {
+      "name": "Danny Ferry",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Danny_Ferry,_Duke_Chronicle_1985-11-21.jpg",
+        "credit": "The Chronicle / Public domain",
+        "file": "portraits/dannyferry.webp"
+      }
+    },
+    {
+      "name": "Kyrylo Fesenko",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Kyrylo%20Fesenko.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/kyrylofesenko.webp"
+      }
+    },
+    {
+      "name": "Landry Fields",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Landry%20Fields.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/landryfields.webp"
+      }
+    },
+    {
+      "name": "Greg Fillmore",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1971_-_Greg_Fillmore_-_Allentown_Jets_-_Allentown_PA_(cropped).jpg",
+        "credit": "Self-Scanned / Public domain",
+        "file": "portraits/gregfillmore.webp"
+      }
+    },
+    {
+      "name": "Hank Finkel",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Hank_Finkel_1969.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/hankfinkel.webp"
+      }
+    },
+    {
+      "name": "Michael Finley",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Finley_042216_cropped.jpg",
+        "credit": "David Krichmar / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/michaelfinley.webp"
+      }
+    },
+    {
+      "name": "Derek Fisher",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Derek%20Fisher.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/derekfisher.webp"
+      }
+    },
+    {
+      "name": "Gerald Fitch",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Gerald_Fitch.jpg",
+        "credit": "Jeramey Jannene / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/geraldfitch.webp"
+      }
+    },
+    {
+      "name": "Marcus Fizer",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Marcus_Fizer.jpg",
+        "credit": "Arkansas_RimRockers_vs_Austin_Toros_2006-01-27_2.jpg : Jeff Kramer derivative work: Arbor to SJ / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/marcusfizer.webp"
+      }
+    },
+    {
+      "name": "Jonny Flynn",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jonny%20Flynn.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jonnyflynn.webp"
+      }
+    },
+    {
+      "name": "Gary Forbes",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Gary%20Forbes.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/garyforbes.webp"
+      }
+    },
+    {
+      "name": "Phil Ford",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Phil_Ford_UNC.jpg",
+        "credit": "Unknown University of North Carolina at Chapel Hill / Public domain",
+        "file": "portraits/philford.webp"
+      }
+    },
+    {
+      "name": "Sharrod Ford",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Sharrod_Ford_-_Bourg-en-Bresse_vs._Paris-Levallois,_15th_November_2014_(cropped).jpg",
+        "credit": "Fanny Schertzer / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/sharrodford.webp"
+      }
+    },
+    {
+      "name": "Bayard Forrest",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bayard_Forrest_GCU.jpg",
+        "credit": "Unknown Grand Canyon University / Public domain",
+        "file": "portraits/bayardforrest.webp"
+      }
+    },
+    {
+      "name": "Courtney Fortson",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Courtney_Fortson.jpg",
+        "credit": "Alexei HaRRiS Kharitonov / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/courtneyfortson.webp"
+      }
+    },
+    {
+      "name": "Jeff Foster",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jeff%20Foster.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jefffoster.webp"
+      }
+    },
+    {
+      "name": "Antonis Fotsis",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:PA020112Fotsis.JPG",
+        "credit": "Sportingn / Public domain",
+        "file": "portraits/antonisfotsis.webp"
+      }
+    },
+    {
+      "name": "Harold Fox",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Harold_Fox_and_Roland_Taylor.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/haroldfox.webp"
+      }
+    },
+    {
+      "name": "Rick Fox",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Rick_Fox_(40679251643)_(cropped).jpg",
+        "credit": "Greg2600 / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/rickfox.webp"
+      }
+    },
+    {
+      "name": "Richie Frahm",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Richie_Frahm_Houston_Rockets_2006-03-29.jpg",
+        "credit": "keithjj ] on Pixabay / CC0",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file": "portraits/richiefrahm.webp"
+      }
+    },
+    {
+      "name": "Jamaal Franklin",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jamaal%20Franklin.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/jamaalfranklin.webp"
+      }
+    },
+    {
+      "name": "Melvin Frazier",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Melvin_Frazier_2020.jpg",
+        "credit": "Tom Hagerty / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/melvinfrazier.webp"
+      }
+    },
+    {
+      "name": "Michael Frazier",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Frazier_II.jpg",
+        "credit": "Dennis Adair / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/michaelfrazier.webp"
+      }
+    },
+    {
+      "name": "World B. Free",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:World_B_Free.jpg",
+        "credit": "TastyPoutine / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/worldbfree.webp"
+      }
+    },
+    {
+      "name": "Joel Freeland",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Joel%20Freeland.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/joelfreeland.webp"
+      }
+    },
+    {
+      "name": "Donnie Freeman",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Donnie_Freeman_1975.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/donniefreeman.webp"
+      }
+    },
+    {
+      "name": "Matt Freije",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Playoffs_-_Liga_Uruguaya_de_B%C3%A1squetbol_-_120424-0201-jikatu.jpg",
+        "credit": "Jimmy Baikovicius / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/mattfreije.webp"
+      }
+    },
+    {
+      "name": "Bernie Fryer",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bernie_Fryer.png",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/berniefryer.webp"
+      }
+    },
+    {
+      "name": "Joe Fulks",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Joe_Fulks.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/joefulks.webp"
+      }
+    },
+    {
+      "name": "Bill Gabor",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Billy_Gabor.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/billgabor.webp"
+      }
+    },
+    {
+      "name": "Dan Gadzuric",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Dan%20Gadzuric.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/dangadzuric.webp"
+      }
+    },
+    {
+      "name": "Corey Gaines",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Corey_Gaines_Japan_20260312_(2).jpg",
+        "credit": "Zafer / CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0",
+        "file": "portraits/coreygaines.webp"
+      }
+    },
+    {
+      "name": "Reece Gaines",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Reece_Gaines.jpg",
+        "credit": "Anderson_in_the_Corner.jpg : Jeramey Jannene derivative work: Lpdrew ( talk ) / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0",
+        "file": "portraits/reecegaines.webp"
+      }
+    },
+    {
+      "name": "Sundiata Gaines",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Sundiata%20Gaines.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/sundiatagaines.webp"
+      }
+    },
+    {
+      "name": "Harry Gallatin",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Harry_Gallatin.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/harrygallatin.webp"
+      }
+    },
+    {
+      "name": "Dave Gambee",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dave_Gambee.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/davegambee.webp"
+      }
+    },
+    {
+      "name": "Bob Gantt",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Gantt,_Duke_Chronicle_1942-02-17.jpg",
+        "credit": "Duke Chronicle / Public domain",
+        "file": "portraits/bobgantt.webp"
+      }
+    },
+    {
+      "name": "Jorge Garbajosa",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jorge_Garbajosa_20241002_(1).jpg",
+        "credit": "Zafer / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/jorgegarbajosa.webp"
+      }
+    },
+    {
+      "name": "Alex Garcia",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Alex_Garcia_(120716-A-SR101-107)_(cropped).jpg",
+        "credit": "Sgt. 1st Class Tyrone C. Marshall Jr. / Public domain",
+        "file": "portraits/alexgarcia.webp"
+      }
+    },
+    {
+      "name": "Francisco García",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Francisco%20Garcia.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/franciscogarcia.webp"
+      }
+    },
+    {
+      "name": "Kenneth Gardner",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ken_Gardner_1971.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/kennethgardner.webp"
+      }
+    },
+    {
+      "name": "Thomas Gardner",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Thomas%20Gardner.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/thomasgardner.webp"
+      }
+    },
+    {
+      "name": "Vern Gardner",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Vern_Gardner.jpg",
+        "credit": "Unknown University of Utah / Public domain",
+        "file": "portraits/verngardner.webp"
+      }
+    },
+    {
+      "name": "Jack Garfinkel",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Jack_Garfinkel_1948.jpg",
+        "credit": "Bowman Gum / Public domain",
+        "file": "portraits/jackgarfinkel.webp"
+      }
+    },
+    {
+      "name": "Dick Garmaker",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Dick_Garmaker.jpeg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/dickgarmaker.webp"
+      }
+    },
+    {
+      "name": "Billy Garrett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Billy_Garrett_Jr.jpg",
+        "credit": "Rikster2 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0",
+        "file": "portraits/billygarrett.webp"
+      }
+    },
+    {
+      "name": "Calvin Garrett",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Calvin_Garrett_1982-83_TCMA.jpg",
+        "credit": "Unknown author / Public domain",
+        "file": "portraits/calvingarrett.webp"
+      }
+    },
+    {
+      "name": "Diante Garrett",
+      "portrait": {
+        "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Diante%20Garrett.png",
+        "credit": "NBA Headshots · Addison-McGhee",
+        "file": "portraits/diantegarrett.webp"
+      }
+    },
+    {
+      "name": "Kenny Gattison",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:1986_Duke_v_Old_Dominion_-_Kenny_Gattison_floors_David_Henderson.jpg",
+        "credit": "The Chronicle / Public domain",
+        "file": "portraits/kennygattison.webp"
+      }
+    },
+    {
+      "name": "Ed Gayda",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Ed_Gayda.jpg",
+        "credit": "Unknown WSU / Public domain",
+        "file": "portraits/edgayda.webp"
+      }
+    },
+    {
+      "name": "Andrew Gaze",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Andrew_gaze_(cropped).JPG",
+        "credit": "Sliat 1981 at en.wikipedia / CC0",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "file": "portraits/andrewgaze.webp"
+      }
+    },
+    {
+      "name": "Reggie Geary",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Reggie_Geary.jpg",
+        "credit": "User:STB-1 / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0",
+        "file": "portraits/reggiegeary.webp"
+      }
+    },
+    {
+      "name": "Mickaël Gelabale",
+      "portrait": {
+        "source": "https://commons.wikimedia.org/wiki/File:Micka%C3%ABl_Gelabale.jpg",
+        "credit": "jan fante / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0",
+        "file": "portraits/mickaelgelabale.webp"
       }
     }
   ]

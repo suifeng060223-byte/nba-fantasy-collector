@@ -2,9 +2,23 @@
 
 GitHub Pages 按相对路径读取同目录的 manifest.json。请通过 HTTP 打开游戏。直接打开 file:// 文件时浏览器可能禁止读取清单。
 
+本次清单收录 951 名球员的独立头像，另有 33 张比赛照。部分历史球员使用可辨认本人的赛场、大学时期、执教或其他公开活动照片。不同赛季复用同一名球员的照片。统计只包含清单内的本地图片，在线回退结果不计入。
+
 - name 使用卡牌的球员本名。匹配时忽略重音符号、空格及标点。不要用赛季卡名作为键。
 - nbaId 对应同目录的数字编号.webp。头像来自 https://cdn.nba.com/headshots/nba/latest/260x190/{nbaId}.png ，转换为 WebP，已排除重复的默认剪影。编号参考 [nba_api 球员表](https://github.com/swar/nba_api/blob/master/src/nba_api/stats/library/data.py)，同名球员需单独核对。
+- 其他头像用 portrait.file 指向 portraits/ 下的 WebP 文件。portrait.source 保存来源链接，portrait.credit 保存署名，portrait.license 在有许可链接时填写。每条记录使用 nbaId 或 portrait 其中一种头像来源。
 - action.file 指向比赛照片。action.source 链接到 Wikimedia Commons 原文件说明页，列有作者、来源和各自的许可条件。详情页会随实际加载的图片更新来源链接。照片按球员匹配，不保证与卡牌赛季和球队相同。
-- 第三方照片权利归各自权利人。公开发布前请核对 NBA 头像的再分发授权及各张比赛照的署名和许可要求。
+
+## 新增头像来源
+
+| 来源 | 数量 |
+| --- | ---: |
+| [Wikimedia Commons](https://commons.wikimedia.org/)，部分通过 [NBA Career Map](https://github.com/jsierrahoopshype/nba-career-map/blob/7ecf12a8491daf0806c5edd4ade01e948d0f92ff/data/commons_photos.json) 查找 | 358 |
+| [NBA Headshots](https://github.com/Addison-McGhee/NBA_Headshots/tree/63ba6320ac388db5ae5565e27f2b65bbf820a3e4) | 99 |
+| [ESPN](https://www.espn.com/nba/)，编号参考[球员 ID 表](https://github.com/djblechn-su/nba-player-team-ids) | 4 |
+
+新增图片已等比缩小并转为 WebP。各张照片的来源、作者和已知许可见 [manifest.json](manifest.json)。适用 CC BY-SA 的图片沿用各自的相同许可。第三方照片权利归各自权利人，公开发布前请核对再分发授权，特别是 NBA、ESPN 和 GitHub 图库中的照片。
+
+## 测试
 
 在仓库根目录运行 `python tests/photos.py`，需安装 Python Playwright 和 Chromium。设置 NBA_CSV 为游戏所用 nba_players.csv 的本地路径可复测扩展卡库。测试拦截外部请求，在独立的浏览器上下文中使用模拟旧存档。
