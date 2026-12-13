@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080f1e">
+<title>NBA 梦幻收藏家 V2.5</title>
+<style>
+:root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;color:#07101e;background:linear-gradient(135deg,#ffe18a,#e6a832);cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263c5d;color:#eaf2ff;border:1px solid #385477}.danger{background:#5d2936;color:#ffe9ee}
+header{position:sticky;top:0;z-index:5;background:#091323eF;border-bottom:1px solid #263b59;backdrop-filter:blur(12px);padding:12px max(14px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:1000;letter-spacing:.5px}.brand span{color:var(--gold)}.wallet{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#172943;border:1px solid #304866;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:800}
+main{max-width:1120px;margin:auto;padding:18px 14px 100px}.hero{padding:25px;border:1px solid #395474;border-radius:22px;background:linear-gradient(120deg,#142b48,#101b30 65%,#29213b);box-shadow:0 16px 50px #0005;position:relative;overflow:hidden}.hero:after{content:"🏀";position:absolute;right:25px;top:10px;font-size:100px;opacity:.12}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(26px,5vw,42px);margin:8px 0}.hero p{color:#b8c8df;max-width:620px;margin:0 0 16px;line-height:1.6}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0}.tab{white-space:nowrap;background:#14233a;color:#b9c8df;border:1px solid #2b4262}.tab.active{background:#f0bd4d;color:#171d2b;border-color:#f0bd4d}
+.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:12px 0}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}.panel{background:linear-gradient(160deg,#152641,#101b2e);border:1px solid #2b4261;border-radius:18px;padding:15px}.stat{font-size:25px;font-weight:950}.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card{min-height:220px;border-radius:17px;padding:12px;position:relative;overflow:hidden;background:linear-gradient(155deg,#32425c,#111b2c 70%);border:1px solid #52647d;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 20px #0005}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#ffffff22,transparent 55%);pointer-events:none}.card .top,.card .bottom{position:relative;z-index:1}.edition-tag{position:relative;z-index:1;text-align:center;font-size:10px;letter-spacing:1.4px;color:#f6d889;font-weight:900;margin-top:2px}.card .rating{font-size:28px;font-weight:1000}.card .avatar{font-size:56px;text-align:center;filter:drop-shadow(0 5px 8px #0008)}.card .portrait{height:118px;width:100%;margin:4px auto 7px;border-radius:12px;background-size:cover;background-position:center 24%;border:1px solid #ffffff55;box-shadow:inset 0 -25px 35px #0005,0 7px 18px #0005}.rarity-传奇 .portrait,.rarity-殿堂 .portrait{height:132px}.rarity-殿堂 .portrait{border:2px solid #ff9bd7;box-shadow:0 0 18px #ff75c888}.card .portrait.real-photo{position:relative;height:158px;background-size:cover;background-position:center 24%;border-radius:11px;overflow:hidden;border:1px solid #ffffff88;box-shadow:inset 0 -55px 38px #050914bb,0 7px 18px #0007;isolation:isolate}
+.rarity-传奇 .portrait.real-photo,.rarity-殿堂 .portrait.real-photo{height:174px}
+.rarity-传奇 .portrait.real-photo{border:2px solid #f7d36b;box-shadow:0 0 18px #f6c44b77,inset 0 -55px 38px #050914bb}
+.rarity-殿堂 .portrait.real-photo{border:2px solid #ff9bd7;box-shadow:0 0 24px #ff75c8aa,inset 0 -55px 38px #050914bb}
+.card .name{font-weight:1000;font-size:17px}.card .team{font-size:11px;color:#c5d3e8}.card .pos{font-size:11px;color:#dce7f7;border:1px solid #ffffff44;padding:3px 7px;border-radius:7px}
+.rarity-普通{border-color:#71849b;background:linear-gradient(145deg,#43536a,#111b2c 72%)}.rarity-稀有{border-color:#58b9e8;background:linear-gradient(145deg,#18557a,#111b2c 72%)}.rarity-史诗{border-color:#b17bff;background:linear-gradient(145deg,#56328b,#111b2c 72%)}.rarity-传奇{border-color:#f5c85b;background:linear-gradient(145deg,#85601b,#201a28 72%);box-shadow:0 0 18px #eab94433}.rarity-殿堂{border-color:#ff8cce;background:linear-gradient(145deg,#873c78,#24203b 72%);box-shadow:0 0 24px #ff83ce44}
+.tag{display:inline-block;font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;background:#ffffff20}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed #405572;border-radius:16px}
+.pack{max-width:300px;margin:20px auto;padding:25px;border-radius:22px;text-align:center;background:linear-gradient(150deg,#253e62,#111b30);border:1px solid #58759b;box-shadow:0 15px 45px #0008}.pack-art{font-size:86px;animation:float 2s ease-in-out infinite}.pack h3{margin:8px}.pack p{color:#b7c7dc;font-size:13px}@keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
+.overlay{display:none;position:fixed;inset:0;z-index:18;background:#020611ed;align-items:center;justify-content:center;padding:18px;overflow:auto}.overlay.show{display:flex}.detail-box{width:min(680px,100%);max-height:92vh;overflow:auto;background:#101d31;border:1px solid #3b5678;border-radius:20px;padding:18px}.close-detail{float:right}.detail-layout{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:18px;clear:both;padding-top:12px}.detail-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.detail-stat{padding:10px;background:#1a2c47;border:1px solid #304969;border-radius:10px}.detail-stat b{display:block;font-size:20px}.detail-note{font-size:11px;color:#91a6c4;line-height:1.5}@media(max-width:520px){.detail-layout{grid-template-columns:1fr}.detail-layout .card{max-width:230px;margin:auto}}
+#reveal{display:none;position:fixed;inset:0;z-index:20;background:#020611f5;align-items:center;justify-content:center;padding:18px;overflow:auto}#reveal.show{display:flex;align-items:flex-start;justify-content:center}.reveal-inner{width:min(1100px,100%);text-align:center;margin:0 auto;padding:14px 0 28px;flex:0 0 auto}.reveal-inner .grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}.reveal-title{font-size:clamp(24px,5vw,40px);font-weight:1000;margin:5px}.reveal-sub{color:#b9c9df;margin-bottom:16px}.reveal-card{width:min(300px,85vw);margin:16px auto;animation:pop .55s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{transform:scale(.2) rotateY(90deg);opacity:0}to{transform:scale(1);opacity:1}}
+.door{animation:door 1.5s ease both}@keyframes door{0%{transform:perspective(700px) rotateY(90deg) scale(.5);opacity:0;filter:brightness(4)}55%{transform:perspective(700px) rotateY(-12deg) scale(1.05);opacity:1}100%{transform:perspective(700px) rotateY(0) scale(1);filter:brightness(1)}}
+.reveal-stats{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:10px}.reveal-stats span{background:#1a2b46;border:1px solid #3a5578;padding:7px 10px;border-radius:9px;font-size:12px}
+.lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.slot{min-height:145px;text-align:center;border:1px dashed #47617f;border-radius:14px;padding:10px;background:#101d31}.slot .avatar{font-size:34px}.slot strong{display:block;font-size:12px}.slot small{color:var(--muted)}.slot select{width:100%;margin-top:8px;background:#1c304e;color:white;border:1px solid #496486;border-radius:8px;padding:6px;font-size:11px}
+.task{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;padding:13px;background:#14243b;border:1px solid #2d4667;border-radius:13px}.task p{margin:3px 0;color:var(--muted);font-size:12px}
+.market-item{display:flex;align-items:center;gap:12px}.market-item .card{width:100px;min-height:130px;flex-shrink:0}.market-item .card .avatar{font-size:32px}.market-item .card .rating{font-size:18px}
+footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
+@media(max-width:600px){.reveal-inner{padding:8px 0 24px}.reveal-inner .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reveal-inner .card{min-height:178px;padding:9px}.reveal-inner .card .portrait.real-photo{height:92px}.reveal-inner .card .portrait{height:86px}.reveal-inner .card .rating{font-size:23px}.reveal-inner .card .name{font-size:14px}.reveal-inner .serial{font-size:8px}header{padding:10px 12px}.brand{font-size:14px}.wallet{gap:5px}.pill{font-size:11px;padding:6px 8px}main{padding:12px 10px 90px}.hero{padding:19px}.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}.slot:last-child{grid-column:span 2}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:205px}}
+
+.arena-hero{background:linear-gradient(120deg,#183d54,#17213d 55%,#432b55);border:1px solid #47708b;border-radius:18px;padding:18px;margin:12px 0}
+.arena-score{font-size:34px;font-weight:1000;color:#ffe08a}.arena-stat{background:#0c192b;border:1px solid #304968;border-radius:14px;padding:13px}.arena-result{padding:16px;border-radius:14px;background:#101d31;border:1px solid #385477;margin-top:12px;line-height:1.7}.synergy{color:#7de4c1;font-weight:900}.lineup-bonus{color:#f5d27a;font-size:13px;margin:8px 0}
+
+.card .serial{position:absolute;right:9px;bottom:7px;z-index:2;font-size:8px;letter-spacing:1px;color:#ffffffb8;background:#07101dcc;padding:3px 5px;border-radius:4px}
+.card .series{position:absolute;left:9px;top:47px;z-index:2;font-size:8px;letter-spacing:1px;color:#fff;background:#07101dbb;border:1px solid #ffffff44;padding:3px 5px;border-radius:4px}
+.achievement{background:linear-gradient(135deg,#172943,#101a2c);border:1px solid #344d6d;border-radius:14px;padding:14px}.achievement .progress{height:7px;background:#263b57;border-radius:8px;overflow:hidden;margin:9px 0}.achievement .progress span{display:block;height:100%;background:linear-gradient(90deg,#54d6dc,#f3ca68)}
+
+/* V2.1 action-photo card update + V2.0 cinematic FIFA-style door reveal */
+#doorStage{display:none;position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 42%,#263b61 0,#080d1b 48%,#02040b 100%);align-items:center;justify-content:center;padding:18px;overflow:hidden;text-align:center}
+#doorStage.show{display:flex;animation:stageFade .35s ease both}
+.door-scene{width:min(560px,94vw);position:relative;perspective:1300px}
+.door-kicker{color:#f6d57b;font-size:12px;font-weight:1000;letter-spacing:3px;margin-bottom:14px;text-shadow:0 0 18px #ffda75}
+.door-frame{height:min(54vh,430px);min-height:290px;position:relative;margin:auto;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.door-glow{position:absolute;inset:5% 12%;background:radial-gradient(ellipse,#fff8cf 0,#ffd45b88 24%,#d48c2944 48%,transparent 72%);opacity:0;transform:scale(.35);filter:blur(14px);transition:all 1s ease;z-index:-1}
+.door-frame.open .door-glow{opacity:1;transform:scale(1.2)}
+.door-player{width:min(270px,65vw);max-height:95%;opacity:0;transform:translateY(25px) scale(.8);transition:all .8s cubic-bezier(.2,1.3,.3,1);filter:drop-shadow(0 0 25px #ffd66d99);display:flex;justify-content:center}
+.door-player .card{width:100%;min-height:310px;pointer-events:none}.door-player.show-player{animation:doorPhotoFinal .9s cubic-bezier(.2,1.25,.3,1) both}@keyframes doorPhotoFinal{0%{transform:translateY(38px) scale(.68);filter:brightness(3) drop-shadow(0 0 35px #ffe18a);opacity:0}65%{transform:translateY(-5px) scale(1.06);opacity:1}100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 25px #ffd66d99);opacity:1}}
+.door-frame.open .door-player{opacity:1;transform:translateY(0) scale(1)}
+.door-wing{position:absolute;top:0;bottom:0;width:50%;z-index:3;border:2px solid #e4bd64;background:linear-gradient(135deg,#172b49,#050a16 60%,#49351c);box-shadow:inset 0 0 35px #e5b84b55,0 0 28px #000;transition:transform 1.25s cubic-bezier(.65,0,.25,1);backface-visibility:hidden}
+.door-wing:before{content:'★';position:absolute;inset:12%;display:grid;place-items:center;font-size:clamp(54px,15vw,110px);color:#f6d47c88;text-shadow:0 0 28px #f4c75a}
+.door-wing.left{left:0;transform-origin:left center;border-radius:18px 0 0 18px}.door-wing.right{right:0;transform-origin:right center;border-radius:0 18px 18px 0}
+.door-frame.open .door-wing.left{transform:rotateY(-112deg)}.door-frame.open .door-wing.right{transform:rotateY(112deg)}
+.door-step{min-height:48px;margin:14px 0;color:#f4d98e;font-size:clamp(17px,4vw,24px);font-weight:1000;letter-spacing:1px;text-shadow:0 0 18px #f4c85d88}
+.door-step small{display:block;color:#c3d0e4;font-size:12px;letter-spacing:2px;margin-bottom:5px}
+.door-skip{background:#263a59;color:#eaf2ff;border:1px solid #526b8c;margin-top:4px}
+@keyframes stageFade{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.door-frame{height:46vh;min-height:260px}.door-player .card{min-height:270px}.door-player .card .portrait.real-photo{height:115px}.door-scene{width:96vw}}
+
+ .portrait.action-photo{background-size:cover;background-position:center 35%;filter:saturate(1.08) contrast(1.04)} .portrait.action-photo .photo-credit{background:#07101de8;border-color:#f4d16b;color:#ffe7a1}</style>
+
+<style id="photo-only-update">.portrait.photo-missing{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#182334,#080d17);border:1px dashed #738096;color:#aeb8c8;text-align:center;font-size:10px;font-weight:900;letter-spacing:1.4px}.portrait.real-photo{background-size:cover;background-position:center 22%;position:relative}.photo-credit{position:absolute;right:6px;bottom:6px;font-size:8px;letter-spacing:1px;color:#fff;background:#07101dcc;border:1px solid #ffffff55;border-radius:4px;padding:3px 5px}</style>
+
+<style id="v25-photo-clear-layout">
+/* V2.5: keep all labels outside the image area; show the complete, unobstructed photo */
+.card .portrait.real-photo{box-shadow:0 0 12px var(--glow,transparent)!important;overflow:hidden}
+.card .portrait.real-photo:before,.card .portrait.real-photo:after{content:none!important;display:none!important}
+.card .portrait.real-photo .photo-credit{display:none!important}
+.photo-caption{position:relative;z-index:1;text-align:center;font-size:8px;line-height:1.2;letter-spacing:1px;color:#d5e3f5;opacity:.82;margin:-2px 0 5px}
+.card .portrait.real-photo{background-blend-mode:normal}
+.card .portrait.real-photo .photo-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#101b2c;color:#d5e3f5}
+</style>
+<style id="v24-card-collection-system">
+/* V2.4 unified premium trading-card frame: same geometry, rarity-specific materials */
+.card{border-width:2px;border-radius:18px;padding:11px;isolation:isolate;min-height:238px;}
+.card:before{inset:5px;border:1px solid #ffffff38;border-radius:13px;background:linear-gradient(135deg,#ffffff18,transparent 30%,transparent 70%,#ffffff12);z-index:0}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 18px,#ffffff08 19px,transparent 20px 38px);}
+.card .top,.card .bottom,.card .portrait,.card .edition-tag,.card .serial,.card .series{z-index:1}
+.card .portrait,.card .portrait.real-photo{height:150px!important;border-radius:10px;border-width:2px;background-position:center 24%;}
+.rarity-普通{--edge:#9aa9ba;--shine:#d9e2ec;--glow:#9aa9ba55;border-color:var(--edge);background:linear-gradient(145deg,#536477,#1a2635 70%,#101824);box-shadow:0 7px 20px #0006,inset 0 0 0 1px #ffffff22}
+.rarity-稀有{--edge:#56c8f2;--shine:#b9efff;--glow:#39bdf477;border-color:var(--edge);background:linear-gradient(145deg,#17688a,#15344c 65%,#101824);box-shadow:0 7px 22px #0007,0 0 13px var(--glow)}
+.rarity-史诗{--edge:#b58aff;--shine:#e2d0ff;--glow:#a66aff88;border-color:var(--edge);background:linear-gradient(145deg,#673ba1,#30204f 65%,#101824);box-shadow:0 7px 24px #0007,0 0 17px var(--glow)}
+.rarity-传奇{--edge:#f2bd52;--shine:#fff0b8;--glow:#e7a92d99;border-color:var(--edge);background:linear-gradient(145deg,#9a671d,#49331c 58%,#171b27);box-shadow:0 7px 26px #0008,0 0 20px var(--glow)}
+.rarity-殿堂{--edge:#c9efff;--shine:#ffffff;--glow:#82d9ffcc;border:2px solid var(--edge);background:linear-gradient(145deg,#f0fbff 0%,#7ebbd9 10%,#244d75 33%,#101c36 68%,#080f20 100%);box-shadow:0 8px 28px #0009,0 0 25px var(--glow),inset 0 0 16px #d8f5ff55}
+.card[class*="rarity-"] .edition-tag{color:var(--shine);text-shadow:0 1px 5px #000;letter-spacing:1.7px}
+.card[class*="rarity-"] .portrait{border-color:var(--edge);box-shadow:0 0 12px var(--glow),inset 0 -45px 35px #050914aa}
+.rarity-殿堂:before{border:1px solid #e9fbffbb;background:linear-gradient(120deg,#ffffff55,transparent 22%,transparent 65%,#b9eaff33),repeating-linear-gradient(45deg,transparent 0 13px,#dff7ff12 14px 15px);}
+.rarity-殿堂:after{opacity:.8;background:radial-gradient(circle at 12% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 22%,#dff8ff 0 1px,transparent 2px),radial-gradient(circle at 78% 78%,#fff 0 1px,transparent 2px),linear-gradient(135deg,transparent 30%,#d9f5ff22 50%,transparent 70%)}
+.rarity-殿堂 .edition-tag:after{content:" ✦ GOAT EDITION ✦";display:block;font-size:8px;margin-top:2px;letter-spacing:2px;color:#e7f9ff}
+.rarity-殿堂 .rating{color:#f1fbff;text-shadow:0 0 12px #8bdcff}
+.rarity-殿堂 .name{color:#f4fbff;text-shadow:0 1px 8px #7acfff88}
+@media(max-width:600px){.card{min-height:205px}.card .portrait,.card .portrait.real-photo{height:112px!important}.reveal-inner .card .portrait.real-photo{height:92px!important}}
+</style>
+
+</head>
+<body>
+<header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><div class="pill" style="color:#7df0c2">测试模式</div><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">FANTASY COLLECTOR · SEASON 01</div><h1>打造你的传奇阵容</h1><p>收集篮球巨星，组建梦幻五人组。开启球员卡包，解锁稀有卡面，挑战每日任务，成为终极收藏家。</p><div class="action-row"><button onclick="switchTab('recruit')">立即招募</button><button class="secondary" onclick="switchTab('lineup')">组建阵容</button></div></section>
+<nav>
+<button class="tab active" data-tab="home" onclick="switchTab('home')">🏠 大厅</button><button class="tab" data-tab="recruit" onclick="switchTab('recruit')">🎁 球员招募</button><button class="tab" data-tab="collection" onclick="switchTab('collection')">📚 收藏图鉴</button><button class="tab" data-tab="lineup" onclick="switchTab('lineup')">🏆 梦幻阵容</button><button class="tab" data-tab="tasks" onclick="switchTab('tasks')">📅 每日任务</button><button class="tab" data-tab="market" onclick="switchTab('market')">🛒 球员市场</button><button class="tab" data-tab="club" onclick="switchTab('club')">💠 收藏中心</button><button class="tab" data-tab="arena" onclick="switchTab('arena')">⚔️ 竞技挑战</button>
+</nav>
+<section id="home" class="view active">
+<div class="section-head"><h2>收藏家数据</h2><span class="muted">你的赛季进度</span></div><div class="panel" style="margin-bottom:12px"><b>🏀 NBA 全明星数据库</b><div class="muted" id="playerDatabaseCount">正在载入历史球员资料…</div><small class="muted">覆盖退役与现役球员；扩展名单评分为游戏测试估值，不冒充官方 NBA 2K 评分。</small></div>
+<div class="grid"><div class="panel"><div class="muted">已收藏球员</div><div class="stat" id="ownedCount">0</div></div><div class="panel"><div class="muted">最高稀有度</div><div class="stat" id="bestRarity">—</div></div><div class="panel"><div class="muted">阵容总评分</div><div class="stat" id="teamPower">0</div></div><div class="panel"><div class="muted">累计招募</div><div class="stat" id="pullCount">0</div></div></div>
+<div class="section-head"><h2>快速入口</h2></div><div class="grid"><div class="panel"><div style="font-size:30px">🎁</div><b>每日免费福利</b><p class="muted">完成任务领取金币与钻石。</p><button class="secondary" onclick="switchTab('tasks')">查看任务</button></div><div class="panel"><div style="font-size:30px">🌟</div><b>稀有球员等你发现</b><p class="muted">传奇与殿堂球员拥有专属开门演出。</p><button onclick="switchTab('recruit')">进入招募</button></div></div>
+<div class="section-head"><h2>最近获得</h2></div><div id="recent" class="grid"></div>
+</section>
+<section id="recruit" class="view">
+<div class="section-head"><h2>球员招募</h2><span class="muted">招募次数计入保底</span></div>
+<div class="grid"><div class="panel"><div class="muted">普通招募</div><div class="stat">🪙 100</div><p class="muted">单抽消耗 100 金币</p><button onclick="pull(1,'coin')">招募一次</button></div><div class="panel"><div class="muted">高级招募</div><div class="stat">💎 10</div><p class="muted">单抽消耗 10 钻石</p><button onclick="pull(1,'gem')">招募一次</button></div><div class="panel"><div class="muted">十连招募</div><div class="stat">💎 90</div><p class="muted">十连优惠，至少获得一张稀有或以上卡</p><button onclick="pull(10,'ten')">十连招募</button></div></div>
+<div class="pack"><div class="pack-art">🎴</div><h3>ALL-STAR PLAYER PACK</h3><p>每一次开启，都有机会遇见传奇。连续 30 抽未获得传奇及以上，下一抽必出传奇或殿堂。</p><div class="muted" id="pityText">当前传奇保底进度：0 / 30</div></div>
+<div class="section-head"><h2>稀有度概率</h2></div><div class="panel"><p>普通 55%　稀有 27%　史诗 12%　传奇 5%　殿堂 1%</p><div class="muted">十连招募至少一张稀有或以上。概率为本游戏内设定。</div></div>
+</section>
+<section id="collection" class="view">
+<div class="section-head"><h2>收藏图鉴</h2><span class="muted" id="collectionCount">0 张</span></div><div class="action-row"><button class="secondary" onclick="renderCollection('全部')">全部</button><button class="secondary" onclick="renderCollection('普通')">普通</button><button class="secondary" onclick="renderCollection('稀有')">稀有</button><button class="secondary" onclick="renderCollection('史诗')">史诗</button><button class="secondary" onclick="renderCollection('传奇')">传奇</button><button class="secondary" onclick="renderCollection('殿堂')">殿堂</button></div><div id="collectionGrid" class="grid" style="margin-top:14px"></div>
+</section>
+<section id="lineup" class="view">
+<div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员可以跨位置使用。</p><div id="lineupGrid" class="lineup"></div></div>
+</section>
+<section id="tasks" class="view">
+<div class="section-head"><h2>每日挑战</h2><span class="muted">奖励每日重置（本地日期）</span></div><div id="taskList"></div><button class="secondary" onclick="claimAll()">领取所有可领取奖励</button>
+</section>
+<section id="market" class="view">
+<div class="section-head"><h2>球员市场</h2><span class="muted">每日刷新精选球员</span></div><div class="panel"><p class="muted">使用金币购买市场球员。市场为游戏内模拟交易，不涉及真实货币。</p></div><div id="marketGrid" class="grid" style="margin-top:12px"></div>
+</section>
+
+<section id="club" class="view">
+ <div class="section-head"><h2>收藏中心</h2><span class="muted">重复卡转化 · 里程碑 · 每日签到</span></div>
+ <div class="grid"><div class="panel"><div class="muted">球员碎片</div><div class="stat" id="shards">0</div><p class="muted">重复获得的球员仍会加入收藏，同时转化为碎片。</p></div><div class="panel"><div class="muted">连续签到</div><div class="stat" id="streak">0 天</div><p class="muted">每日签到可获得金币、钻石和碎片。</p><button id="checkinBtn" onclick="dailyCheckin()">领取今日签到</button></div></div>
+ <div class="section-head"><h3>碎片兑换</h3><span class="muted">随机获得对应稀有度球员</span></div>
+ <div class="grid"><div class="panel"><b>稀有球员兑换</b><p class="muted">80 碎片 · 随机稀有球员</p><button onclick="exchangePlayer('稀有',80)">兑换</button></div><div class="panel"><b>史诗球员兑换</b><p class="muted">220 碎片 · 随机史诗球员</p><button onclick="exchangePlayer('史诗',220)">兑换</button></div><div class="panel"><b>传奇球员兑换</b><p class="muted">650 碎片 · 随机传奇球员</p><button onclick="exchangePlayer('传奇',650)">兑换</button></div></div>
+ <div class="section-head"><h3>收藏成就</h3></div><div id="achievementList" class="grid"></div>
+ <div class="panel"><p class="muted">照片来源说明：带有真实球员照片的卡牌会在球员详情中提供摄影者、来源页面与许可标注。每张图片许可需以其原始文件页面为准。</p></div>
+</section>
+<section id="arena" class="view">
+ <div class="section-head"><h2>梦幻竞技场</h2><span class="muted">每日最多挑战 3 场</span></div>
+ <div class="arena-hero"><div class="eyebrow">FANTASY LEAGUE · ARENA</div><h2 style="margin:7px 0">用你的五人阵容挑战 AI 球队</h2><p class="muted">阵容评分越高、球队默契越好，获胜机会越大。比赛为游戏内模拟，不对应真实 NBA 赛果。</p><div class="grid"><div class="arena-stat"><div class="muted">今日挑战</div><div class="arena-score" id="arenaPlayed">0 / 3</div></div><div class="arena-stat"><div class="muted">累计胜场</div><div class="arena-score" id="arenaWins">0</div></div><div class="arena-stat"><div class="muted">当前阵容战力</div><div class="arena-score" id="arenaPower">0</div></div></div></div>
+ <div class="panel"><div class="section-head"><h3 style="margin:0">今日对手</h3><span class="tag">随机匹配</span></div><div class="grid"><div><div class="muted">对手球队</div><div class="stat" id="opponentName">城市挑战者</div></div><div><div class="muted">预计战力</div><div class="stat" id="opponentPower">—</div></div><div><div class="muted">胜利奖励</div><div class="stat">🪙 250</div></div></div><div class="action-row"><button onclick="playArena()" id="arenaButton">开始比赛</button><button class="secondary" onclick="refreshOpponent()">更换对手</button></div><div class="arena-result" id="arenaResult">完成五个位置的阵容配置后，即可进入竞技场。</div></div>
+ <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
+</section>
+<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V2.5 · 传奇顺序揭晓 · 球员头像保障 · 无限钻石测试模式</footer>
+</main>
+<div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
+<div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
+<div id="reveal"><div class="reveal-inner"><div class="eyebrow">PLAYER DISCOVERED</div><div class="reveal-title" id="revealTitle">新球员加入</div><div class="reveal-sub" id="revealSub">你的收藏又添新成员</div><div id="revealCards"></div><button onclick="closeReveal()">收下球员</button></div></div>
+<script>
+const DB=[
+["Stephen Curry","勇士","PG",97,"传奇","🎯","Stephen Curry","现役/经典基础卡"],
+["LeBron James","湖人","SF",98,"殿堂","👑","LeBron James","现役/经典基础卡"],
+["Michael Jordan","公牛","SG",99,"殿堂","🐐","Michael Jordan","现役/经典基础卡"],
+["Kobe Bryant","湖人","SG",98,"殿堂","🐍","Kobe Bryant","现役/经典基础卡"],
+["Shaquille O’Neal","湖人","C",97,"传奇","💪","Shaquille O’Neal","现役/经典基础卡"],
+["Kevin Durant","太阳","SF",96,"传奇","☄️","Kevin Durant","现役/经典基础卡"],
+["Giannis Antetokounmpo","雄鹿","PF",96,"传奇","🦌","Giannis Antetokounmpo","现役/经典基础卡"],
+["Nikola Jokic","掘金","C",97,"传奇","🃏","Nikola Jokic","现役/经典基础卡"],
+["Luka Doncic","独行侠","PG",95,"史诗","✨","Luka Doncic","现役/经典基础卡"],
+["Jayson Tatum","凯尔特人","SF",94,"史诗","🍀","Jayson Tatum","现役/经典基础卡"],
+["Joel Embiid","76人","C",94,"史诗","🛡️","Joel Embiid","现役/经典基础卡"],
+["Damian Lillard","雄鹿","PG",93,"史诗","⌚","Damian Lillard","现役/经典基础卡"],
+["Anthony Edwards","森林狼","SG",91,"稀有","🐺","Anthony Edwards","现役/经典基础卡"],
+["Shai Gilgeous-Alexander","雷霆","PG",93,"史诗","⚡","Shai Gilgeous-Alexander","现役/经典基础卡"],
+["Victor Wembanyama","马刺","C",92,"史诗","👽","Victor Wembanyama","现役/经典基础卡"],
+["Jimmy Butler","热火","SF",90,"稀有","🔥","Jimmy Butler","现役/经典基础卡"],
+["Kyrie Irving","独行侠","PG",91,"稀有","🪄","Kyrie Irving","现役/经典基础卡"],
+["Jaylen Brown","凯尔特人","SG",89,"稀有","☘️","Jaylen Brown","现役/经典基础卡"],
+["Chris Paul","勇士","PG",88,"稀有","🎩","Chris Paul","现役/经典基础卡"],
+["Klay Thompson","勇士","SG",87,"稀有","🏹","Klay Thompson","现役/经典基础卡"],
+["Draymond Green","勇士","PF",84,"普通","🧱","Draymond Green","现役/经典基础卡"],
+["Jrue Holiday","凯尔特人","PG",85,"普通","🔒","Jrue Holiday","现役/经典基础卡"],
+["Brook Lopez","雄鹿","C",83,"普通","🗼","Brook Lopez","现役/经典基础卡"],
+["Austin Reaves","湖人","SG",82,"普通","🧢","Austin Reaves","现役/经典基础卡"],
+["Rudy Gobert","森林狼","C",84,"普通","🛡️","Rudy Gobert","现役/经典基础卡"],
+["Pau Gasol","湖人","C",91,"史诗","🇪🇸","Pau Gasol","现役/经典基础卡"],
+["Dirk Nowitzki","独行侠","PF",95,"传奇","🌈","Dirk Nowitzki","现役/经典基础卡"],
+["Tim Duncan","马刺","PF",96,"传奇","🏆","Tim Duncan","现役/经典基础卡"],
+["Allen Iverson","76人","PG",94,"传奇","⚡","Allen Iverson","现役/经典基础卡"],
+["Dwyane Wade","热火","SG",94,"传奇","🌴","Dwyane Wade","现役/经典基础卡"],
+["Magic Johnson","湖人","PG",97,"传奇","✨","Magic Johnson","现役/经典基础卡"],
+["Larry Bird","凯尔特人","SF",96,"传奇","🪽","Larry Bird","现役/经典基础卡"],
+["Hakeem Olajuwon","火箭","C",96,"传奇","🌀","Hakeem Olajuwon","现役/经典基础卡"],
+["Kareem Abdul-Jabbar","湖人","C",98,"殿堂","👑","Kareem Abdul-Jabbar","现役/经典基础卡"],
+["Bill Russell","凯尔特人","C",96,"传奇","🏆","Bill Russell","现役/经典基础卡"],
+["Wilt Chamberlain","勇士","C",98,"殿堂","💪","Wilt Chamberlain","现役/经典基础卡"],
+["Oscar Robertson","雄鹿","PG",94,"传奇","👑","Oscar Robertson","现役/经典基础卡"],
+["Julius Erving","76人","SF",94,"传奇","🚀","Julius Erving","现役/经典基础卡"],
+["Charles Barkley","太阳","PF",93,"传奇","🐂","Charles Barkley","现役/经典基础卡"],
+["Karl Malone","爵士","PF",94,"传奇","💪","Karl Malone","现役/经典基础卡"],
+["John Stockton","爵士","PG",92,"史诗","🎯","John Stockton","现役/经典基础卡"],
+["Scottie Pippen","公牛","SF",93,"传奇","🛡️","Scottie Pippen","现役/经典基础卡"],
+["Dennis Rodman","公牛","PF",89,"史诗","🦋","Dennis Rodman","现役/经典基础卡"],
+["David Robinson","马刺","C",93,"传奇","⚓","David Robinson","现役/经典基础卡"],
+["Patrick Ewing","尼克斯","C",91,"史诗","🗽","Patrick Ewing","现役/经典基础卡"],
+["Reggie Miller","步行者","SG",91,"史诗","🎯","Reggie Miller","现役/经典基础卡"],
+["Ray Allen","凯尔特人","SG",92,"史诗","🏹","Ray Allen","现役/经典基础卡"],
+["Paul Pierce","凯尔特人","SF",91,"史诗","☘️","Paul Pierce","现役/经典基础卡"],
+["Kevin Garnett","凯尔特人","PF",94,"传奇","🐺","Kevin Garnett","现役/经典基础卡"],
+["Steve Nash","太阳","PG",92,"史诗","☀️","Steve Nash","现役/经典基础卡"],
+["Tracy McGrady","火箭","SG",93,"传奇","🌠","Tracy McGrady","现役/经典基础卡"],
+["Vince Carter","猛龙","SG",91,"史诗","🛫","Vince Carter","现役/经典基础卡"],
+["Yao Ming","火箭","C",92,"史诗","🇨🇳","Yao Ming","现役/经典基础卡"],
+["Manu Ginobili","马刺","SG",90,"史诗","🦇","Manu Ginobili","现役/经典基础卡"],
+["Tony Parker","马刺","PG",90,"史诗","⚡","Tony Parker","现役/经典基础卡"],
+["Penny Hardaway","魔术","PG",90,"史诗","🎩","Penny Hardaway","现役/经典基础卡"],
+["Grant Hill","活塞","SF",89,"稀有","⭐","Grant Hill","现役/经典基础卡"],
+["Carmelo Anthony","尼克斯","SF",92,"史诗","🍎","Carmelo Anthony","现役/经典基础卡"],
+["Russell Westbrook","快船","PG",91,"史诗","⚡","Russell Westbrook","现役/经典基础卡"],
+["James Harden","快船","SG",93,"传奇","🧔","James Harden","现役/经典基础卡"],
+["Kawhi Leonard","快船","SF",94,"传奇","🤖","Kawhi Leonard","现役/经典基础卡"],
+["Paul George","快船","SF",91,"史诗","🎯","Paul George","现役/经典基础卡"],
+["Devin Booker","太阳","SG",92,"史诗","☀️","Devin Booker","现役/经典基础卡"],
+["Donovan Mitchell","骑士","SG",92,"史诗","🕷️","Donovan Mitchell","现役/经典基础卡"],
+["Ja Morant","灰熊","PG",91,"史诗","🚀","Ja Morant","现役/经典基础卡"],
+["Trae Young","老鹰","PG",91,"史诗","🧊","Trae Young","现役/经典基础卡"],
+["Tyrese Haliburton","步行者","PG",90,"史诗","🎯","Tyrese Haliburton","现役/经典基础卡"],
+["Paolo Banchero","魔术","PF",88,"稀有","🪄","Paolo Banchero","现役/经典基础卡"],
+["Chet Holmgren","雷霆","C",88,"稀有","🦒","Chet Holmgren","现役/经典基础卡"],
+["Jalen Brunson","尼克斯","PG",91,"史诗","🗽","Jalen Brunson","现役/经典基础卡"],
+["DeAaron Fox","国王","PG",90,"史诗","🦊","DeAaron Fox","现役/经典基础卡"],
+["Bam Adebayo","热火","C",89,"稀有","🔥","Bam Adebayo","现役/经典基础卡"],
+["Zion Williamson","鹈鹕","PF",90,"史诗","⚡","Zion Williamson","现役/经典基础卡"],
+["Franz Wagner","魔术","SF",87,"稀有","🪄","Franz Wagner","现役/经典基础卡"],
+["LaMelo Ball","黄蜂","PG",89,"稀有","🎈","LaMelo Ball","现役/经典基础卡"],
+["Derrick Rose","公牛","PG",91,"史诗","🌹","Derrick Rose","现役/经典基础卡"],
+["Dwight Howard","湖人","C",91,"史诗","🦸","Dwight Howard","现役/经典基础卡"],
+["Chauncey Billups","活塞","PG",89,"稀有","🎯","Chauncey Billups","现役/经典基础卡"],
+["Ben Wallace","活塞","C",89,"稀有","🛡️","Ben Wallace","现役/经典基础卡"],
+["Moses Malone","76人","C",94,"传奇","💪","Moses Malone","现役/经典基础卡"],
+["George Gervin","马刺","SG",93,"传奇","❄️","George Gervin","现役/经典基础卡"],
+["Elgin Baylor","湖人","SF",93,"传奇","🌟","Elgin Baylor","现役/经典基础卡"],
+["Jerry West","湖人","SG",95,"传奇","〽️","Jerry West","现役/经典基础卡"],
+["Dominique Wilkins","老鹰","SF",92,"史诗","🦅","Dominique Wilkins","现役/经典基础卡"],
+["Chris Bosh","热火","PF",90,"史诗","🦖","Chris Bosh","现役/经典基础卡"],
+["Dikembe Mutombo","掘金","C",89,"稀有","🚫","Dikembe Mutombo","现役/经典基础卡"],
+["Shawn Kemp","超音速","PF",91,"史诗","⚡","Shawn Kemp","现役/经典基础卡"],
+["Gary Payton","超音速","PG",91,"史诗","🧤","Gary Payton","现役/经典基础卡"],
+["Jason Kidd","篮网","PG",93,"传奇","🧠","Jason Kidd","现役/经典基础卡"],
+["Peja Stojakovic","国王","SF",89,"稀有","🎯","Peja Stojakovic","现役/经典基础卡"],
+["Kemba Walker","黄蜂","PG",86,"稀有","🐝","Kemba Walker","现役/经典基础卡"],
+["Brandon Roy","开拓者","SG",90,"史诗","🌹","Brandon Roy","现役/经典基础卡"],
+["Amare Stoudemire","太阳","PF",89,"稀有","☀️","Amare Stoudemire","现役/经典基础卡"],
+["Stephen Curry · 2K06","勇士","PG",94,"传奇","🎯","Stephen Curry","2K06"],
+["Stephen Curry · 2K12","勇士","PG",96,"传奇","🎯","Stephen Curry","2K12"],
+["Stephen Curry · 2K16","勇士","PG",98,"殿堂","🎯","Stephen Curry","2K16"],
+["Stephen Curry · 2K20","勇士","PG",99,"殿堂","🎯","Stephen Curry","2K20"],
+["Stephen Curry · 2K24","勇士","PG",97,"传奇","🎯","Stephen Curry","2K24"],
+["LeBron James · 2K11","湖人","SF",97,"传奇","👑","LeBron James","2K11"],
+["LeBron James · 2K15","湖人","SF",98,"殿堂","👑","LeBron James","2K15"],
+["LeBron James · 2K19","湖人","SF",98,"殿堂","👑","LeBron James","2K19"],
+["LeBron James · 2K23","湖人","SF",96,"传奇","👑","LeBron James","2K23"],
+["LeBron James · 2K06","湖人","SF",97,"传奇","👑","LeBron James","2K06"],
+["Michael Jordan · 2K14","公牛","SG",96,"传奇","🐐","Michael Jordan","2K14"],
+["Michael Jordan · 2K18","公牛","SG",98,"殿堂","🐐","Michael Jordan","2K18"],
+["Michael Jordan · 2K22","公牛","SG",99,"殿堂","🐐","Michael Jordan","2K22"],
+["Michael Jordan · 2K26","公牛","SG",99,"殿堂","🐐","Michael Jordan","2K26"],
+["Michael Jordan · 2K11","公牛","SG",99,"殿堂","🐐","Michael Jordan","2K11"],
+["Kobe Bryant · 2K17","湖人","SG",95,"传奇","🐍","Kobe Bryant","2K17"],
+["Kobe Bryant · 2K21","湖人","SG",97,"传奇","🐍","Kobe Bryant","2K21"],
+["Kobe Bryant · 2K25","湖人","SG",99,"殿堂","🐍","Kobe Bryant","2K25"],
+["Kobe Bryant · 2K10","湖人","SG",99,"殿堂","🐍","Kobe Bryant","2K10"],
+["Kobe Bryant · 2K14","湖人","SG",98,"殿堂","🐍","Kobe Bryant","2K14"],
+["Shaquille O’Neal · 2K20","湖人","C",94,"传奇","💪","Shaquille O’Neal","2K20"],
+["Shaquille O’Neal · 2K24","湖人","C",96,"传奇","💪","Shaquille O’Neal","2K24"],
+["Shaquille O’Neal · 2K08","湖人","C",98,"殿堂","💪","Shaquille O’Neal","2K08"],
+["Shaquille O’Neal · 2K13","湖人","C",99,"殿堂","💪","Shaquille O’Neal","2K13"],
+["Shaquille O’Neal · 2K17","湖人","C",97,"传奇","💪","Shaquille O’Neal","2K17"],
+["Kevin Durant · 2K23","太阳","SF",93,"史诗","☄️","Kevin Durant","2K23"],
+["Kevin Durant · 2K06","太阳","SF",95,"传奇","☄️","Kevin Durant","2K06"],
+["Kevin Durant · 2K12","太阳","SF",97,"传奇","☄️","Kevin Durant","2K12"],
+["Kevin Durant · 2K16","太阳","SF",98,"殿堂","☄️","Kevin Durant","2K16"],
+["Kevin Durant · 2K20","太阳","SF",96,"传奇","☄️","Kevin Durant","2K20"],
+["Giannis Antetokounmpo · 2K26","雄鹿","PF",93,"史诗","🦌","Giannis Antetokounmpo","2K26"],
+["Giannis Antetokounmpo · 2K11","雄鹿","PF",95,"传奇","🦌","Giannis Antetokounmpo","2K11"],
+["Giannis Antetokounmpo · 2K15","雄鹿","PF",97,"传奇","🦌","Giannis Antetokounmpo","2K15"],
+["Giannis Antetokounmpo · 2K19","雄鹿","PF",98,"殿堂","🦌","Giannis Antetokounmpo","2K19"],
+["Giannis Antetokounmpo · 2K23","雄鹿","PF",96,"传奇","🦌","Giannis Antetokounmpo","2K23"],
+["Nikola Jokic · 2K10","掘金","C",94,"传奇","🃏","Nikola Jokic","2K10"],
+["Nikola Jokic · 2K14","掘金","C",96,"传奇","🃏","Nikola Jokic","2K14"],
+["Nikola Jokic · 2K18","掘金","C",98,"殿堂","🃏","Nikola Jokic","2K18"],
+["Nikola Jokic · 2K22","掘金","C",99,"殿堂","🃏","Nikola Jokic","2K22"],
+["Nikola Jokic · 2K26","掘金","C",97,"传奇","🃏","Nikola Jokic","2K26"],
+["Luka Doncic · 2K13","独行侠","PG",92,"史诗","✨","Luka Doncic","2K13"],
+["Luka Doncic · 2K17","独行侠","PG",94,"传奇","✨","Luka Doncic","2K17"],
+["Luka Doncic · 2K21","独行侠","PG",96,"传奇","✨","Luka Doncic","2K21"],
+["Luka Doncic · 2K25","独行侠","PG",97,"传奇","✨","Luka Doncic","2K25"],
+["Luka Doncic · 2K10","独行侠","PG",95,"传奇","✨","Luka Doncic","2K10"],
+["Jayson Tatum · 2K16","凯尔特人","SF",91,"史诗","🍀","Jayson Tatum","2K16"],
+["Jayson Tatum · 2K20","凯尔特人","SF",93,"史诗","🍀","Jayson Tatum","2K20"],
+["Jayson Tatum · 2K24","凯尔特人","SF",95,"传奇","🍀","Jayson Tatum","2K24"],
+["Jayson Tatum · 2K08","凯尔特人","SF",96,"传奇","🍀","Jayson Tatum","2K08"],
+["Jayson Tatum · 2K13","凯尔特人","SF",94,"传奇","🍀","Jayson Tatum","2K13"],
+["Joel Embiid · 2K19","76人","C",91,"史诗","🛡️","Joel Embiid","2K19"],
+["Joel Embiid · 2K23","76人","C",93,"史诗","🛡️","Joel Embiid","2K23"],
+["Joel Embiid · 2K06","76人","C",95,"传奇","🛡️","Joel Embiid","2K06"],
+["Joel Embiid · 2K12","76人","C",96,"传奇","🛡️","Joel Embiid","2K12"],
+["Joel Embiid · 2K16","76人","C",94,"传奇","🛡️","Joel Embiid","2K16"],
+["Damian Lillard · 2K22","雄鹿","PG",90,"史诗","⌚","Damian Lillard","2K22"],
+["Damian Lillard · 2K26","雄鹿","PG",92,"史诗","⌚","Damian Lillard","2K26"],
+["Damian Lillard · 2K11","雄鹿","PG",94,"传奇","⌚","Damian Lillard","2K11"],
+["Damian Lillard · 2K15","雄鹿","PG",95,"传奇","⌚","Damian Lillard","2K15"],
+["Damian Lillard · 2K19","雄鹿","PG",93,"史诗","⌚","Damian Lillard","2K19"],
+["Anthony Edwards · 2K25","森林狼","SG",88,"稀有","🐺","Anthony Edwards","2K25"],
+["Anthony Edwards · 2K10","森林狼","SG",90,"史诗","🐺","Anthony Edwards","2K10"],
+["Anthony Edwards · 2K14","森林狼","SG",92,"史诗","🐺","Anthony Edwards","2K14"],
+["Anthony Edwards · 2K18","森林狼","SG",93,"史诗","🐺","Anthony Edwards","2K18"],
+["Anthony Edwards · 2K22","森林狼","SG",91,"史诗","🐺","Anthony Edwards","2K22"],
+["Shai Gilgeous-Alexander · 2K08","雷霆","PG",90,"史诗","⚡","Shai Gilgeous-Alexander","2K08"],
+["Shai Gilgeous-Alexander · 2K13","雷霆","PG",92,"史诗","⚡","Shai Gilgeous-Alexander","2K13"],
+["Shai Gilgeous-Alexander · 2K17","雷霆","PG",94,"传奇","⚡","Shai Gilgeous-Alexander","2K17"],
+["Shai Gilgeous-Alexander · 2K21","雷霆","PG",95,"传奇","⚡","Shai Gilgeous-Alexander","2K21"],
+["Shai Gilgeous-Alexander · 2K25","雷霆","PG",93,"史诗","⚡","Shai Gilgeous-Alexander","2K25"],
+["Victor Wembanyama · 2K12","马刺","C",89,"史诗","👽","Victor Wembanyama","2K12"],
+["Victor Wembanyama · 2K16","马刺","C",91,"史诗","👽","Victor Wembanyama","2K16"],
+["Victor Wembanyama · 2K20","马刺","C",93,"史诗","👽","Victor Wembanyama","2K20"],
+["Victor Wembanyama · 2K24","马刺","C",94,"传奇","👽","Victor Wembanyama","2K24"],
+["Victor Wembanyama · 2K08","马刺","C",92,"史诗","👽","Victor Wembanyama","2K08"],
+["Jimmy Butler · 2K15","热火","SF",87,"稀有","🔥","Jimmy Butler","2K15"],
+["Jimmy Butler · 2K19","热火","SF",89,"史诗","🔥","Jimmy Butler","2K19"],
+["Jimmy Butler · 2K23","热火","SF",91,"史诗","🔥","Jimmy Butler","2K23"],
+["Jimmy Butler · 2K06","热火","SF",92,"史诗","🔥","Jimmy Butler","2K06"],
+["Jimmy Butler · 2K12","热火","SF",90,"史诗","🔥","Jimmy Butler","2K12"],
+["Kyrie Irving · 2K18","独行侠","PG",88,"稀有","🪄","Kyrie Irving","2K18"],
+["Kyrie Irving · 2K22","独行侠","PG",90,"史诗","🪄","Kyrie Irving","2K22"],
+["Kyrie Irving · 2K26","独行侠","PG",92,"史诗","🪄","Kyrie Irving","2K26"],
+["Kyrie Irving · 2K11","独行侠","PG",93,"史诗","🪄","Kyrie Irving","2K11"],
+["Kyrie Irving · 2K15","独行侠","PG",91,"史诗","🪄","Kyrie Irving","2K15"],
+["Jaylen Brown · 2K21","凯尔特人","SG",86,"稀有","☘️","Jaylen Brown","2K21"],
+["Jaylen Brown · 2K25","凯尔特人","SG",88,"稀有","☘️","Jaylen Brown","2K25"],
+["Jaylen Brown · 2K10","凯尔特人","SG",90,"史诗","☘️","Jaylen Brown","2K10"],
+["Jaylen Brown · 2K14","凯尔特人","SG",91,"史诗","☘️","Jaylen Brown","2K14"],
+["Jaylen Brown · 2K18","凯尔特人","SG",89,"史诗","☘️","Jaylen Brown","2K18"],
+["Chris Paul · 2K24","勇士","PG",85,"稀有","🎩","Chris Paul","2K24"],
+["Chris Paul · 2K08","勇士","PG",87,"稀有","🎩","Chris Paul","2K08"],
+["Chris Paul · 2K13","勇士","PG",89,"史诗","🎩","Chris Paul","2K13"],
+["Chris Paul · 2K17","勇士","PG",90,"史诗","🎩","Chris Paul","2K17"],
+["Chris Paul · 2K21","勇士","PG",88,"稀有","🎩","Chris Paul","2K21"],
+["Klay Thompson · 2K06","勇士","SG",84,"稀有","🏹","Klay Thompson","2K06"],
+["Klay Thompson · 2K12","勇士","SG",86,"稀有","🏹","Klay Thompson","2K12"],
+["Klay Thompson · 2K16","勇士","SG",88,"稀有","🏹","Klay Thompson","2K16"],
+["Klay Thompson · 2K20","勇士","SG",89,"史诗","🏹","Klay Thompson","2K20"],
+["Klay Thompson · 2K24","勇士","SG",87,"稀有","🏹","Klay Thompson","2K24"],
+["Draymond Green · 2K11","勇士","PF",81,"普通","🧱","Draymond Green","2K11"],
+["Draymond Green · 2K15","勇士","PF",83,"稀有","🧱","Draymond Green","2K15"],
+["Draymond Green · 2K19","勇士","PF",85,"稀有","🧱","Draymond Green","2K19"],
+["Draymond Green · 2K23","勇士","PF",86,"稀有","🧱","Draymond Green","2K23"],
+["Draymond Green · 2K06","勇士","PF",84,"稀有","🧱","Draymond Green","2K06"],
+["Jrue Holiday · 2K14","凯尔特人","PG",82,"普通","🔒","Jrue Holiday","2K14"],
+["Jrue Holiday · 2K18","凯尔特人","PG",84,"稀有","🔒","Jrue Holiday","2K18"],
+["Jrue Holiday · 2K22","凯尔特人","PG",86,"稀有","🔒","Jrue Holiday","2K22"],
+["Jrue Holiday · 2K26","凯尔特人","PG",87,"稀有","🔒","Jrue Holiday","2K26"],
+["Jrue Holiday · 2K11","凯尔特人","PG",85,"稀有","🔒","Jrue Holiday","2K11"],
+["Brook Lopez · 2K17","雄鹿","C",80,"普通","🗼","Brook Lopez","2K17"],
+["Brook Lopez · 2K21","雄鹿","C",82,"普通","🗼","Brook Lopez","2K21"],
+["Brook Lopez · 2K25","雄鹿","C",84,"稀有","🗼","Brook Lopez","2K25"],
+["Brook Lopez · 2K10","雄鹿","C",85,"稀有","🗼","Brook Lopez","2K10"],
+["Brook Lopez · 2K14","雄鹿","C",83,"稀有","🗼","Brook Lopez","2K14"],
+["Austin Reaves · 2K20","湖人","SG",79,"普通","🧢","Austin Reaves","2K20"],
+["Austin Reaves · 2K24","湖人","SG",81,"普通","🧢","Austin Reaves","2K24"],
+["Austin Reaves · 2K08","湖人","SG",83,"稀有","🧢","Austin Reaves","2K08"],
+["Austin Reaves · 2K13","湖人","SG",84,"稀有","🧢","Austin Reaves","2K13"],
+["Austin Reaves · 2K17","湖人","SG",82,"普通","🧢","Austin Reaves","2K17"],
+["Rudy Gobert · 2K23","森林狼","C",81,"普通","🛡️","Rudy Gobert","2K23"],
+["Rudy Gobert · 2K06","森林狼","C",83,"稀有","🛡️","Rudy Gobert","2K06"],
+["Rudy Gobert · 2K12","森林狼","C",85,"稀有","🛡️","Rudy Gobert","2K12"],
+["Rudy Gobert · 2K16","森林狼","C",86,"稀有","🛡️","Rudy Gobert","2K16"],
+["Rudy Gobert · 2K20","森林狼","C",84,"稀有","🛡️","Rudy Gobert","2K20"],
+["Pau Gasol · 2K26","湖人","C",88,"稀有","🇪🇸","Pau Gasol","2K26"],
+["Pau Gasol · 2K11","湖人","C",90,"史诗","🇪🇸","Pau Gasol","2K11"],
+["Pau Gasol · 2K15","湖人","C",92,"史诗","🇪🇸","Pau Gasol","2K15"],
+["Pau Gasol · 2K19","湖人","C",93,"史诗","🇪🇸","Pau Gasol","2K19"],
+["Pau Gasol · 2K23","湖人","C",91,"史诗","🇪🇸","Pau Gasol","2K23"],
+["Dirk Nowitzki · 2K10","独行侠","PF",92,"史诗","🌈","Dirk Nowitzki","2K10"],
+["Dirk Nowitzki · 2K14","独行侠","PF",94,"传奇","🌈","Dirk Nowitzki","2K14"],
+["Dirk Nowitzki · 2K18","独行侠","PF",96,"传奇","🌈","Dirk Nowitzki","2K18"],
+["Dirk Nowitzki · 2K22","独行侠","PF",97,"传奇","🌈","Dirk Nowitzki","2K22"],
+["Dirk Nowitzki · 2K26","独行侠","PF",95,"传奇","🌈","Dirk Nowitzki","2K26"],
+["Tim Duncan · 2K13","马刺","PF",93,"史诗","🏆","Tim Duncan","2K13"],
+["Tim Duncan · 2K17","马刺","PF",95,"传奇","🏆","Tim Duncan","2K17"],
+["Tim Duncan · 2K21","马刺","PF",97,"传奇","🏆","Tim Duncan","2K21"],
+["Tim Duncan · 2K25","马刺","PF",98,"殿堂","🏆","Tim Duncan","2K25"],
+["Tim Duncan · 2K10","马刺","PF",96,"传奇","🏆","Tim Duncan","2K10"],
+["Allen Iverson · 2K16","76人","PG",91,"史诗","⚡","Allen Iverson","2K16"],
+["Allen Iverson · 2K20","76人","PG",93,"史诗","⚡","Allen Iverson","2K20"],
+["Allen Iverson · 2K24","76人","PG",95,"传奇","⚡","Allen Iverson","2K24"],
+["Allen Iverson · 2K08","76人","PG",96,"传奇","⚡","Allen Iverson","2K08"],
+["Allen Iverson · 2K13","76人","PG",94,"传奇","⚡","Allen Iverson","2K13"],
+["Dwyane Wade · 2K19","热火","SG",91,"史诗","🌴","Dwyane Wade","2K19"],
+["Dwyane Wade · 2K23","热火","SG",93,"史诗","🌴","Dwyane Wade","2K23"],
+["Dwyane Wade · 2K06","热火","SG",95,"传奇","🌴","Dwyane Wade","2K06"],
+["Dwyane Wade · 2K12","热火","SG",96,"传奇","🌴","Dwyane Wade","2K12"],
+["Dwyane Wade · 2K16","热火","SG",94,"传奇","🌴","Dwyane Wade","2K16"],
+["Magic Johnson · 2K22","湖人","PG",94,"传奇","✨","Magic Johnson","2K22"],
+["Magic Johnson · 2K26","湖人","PG",96,"传奇","✨","Magic Johnson","2K26"],
+["Magic Johnson · 2K11","湖人","PG",98,"殿堂","✨","Magic Johnson","2K11"],
+["Magic Johnson · 2K15","湖人","PG",99,"殿堂","✨","Magic Johnson","2K15"],
+["Magic Johnson · 2K19","湖人","PG",97,"传奇","✨","Magic Johnson","2K19"],
+["Larry Bird · 2K25","凯尔特人","SF",93,"史诗","🪽","Larry Bird","2K25"],
+["Larry Bird · 2K10","凯尔特人","SF",95,"传奇","🪽","Larry Bird","2K10"],
+["Larry Bird · 2K14","凯尔特人","SF",97,"传奇","🪽","Larry Bird","2K14"],
+["Larry Bird · 2K18","凯尔特人","SF",98,"殿堂","🪽","Larry Bird","2K18"],
+["Larry Bird · 2K22","凯尔特人","SF",96,"传奇","🪽","Larry Bird","2K22"],
+["Hakeem Olajuwon · 2K08","火箭","C",93,"史诗","🌀","Hakeem Olajuwon","2K08"],
+["Hakeem Olajuwon · 2K13","火箭","C",95,"传奇","🌀","Hakeem Olajuwon","2K13"],
+["Hakeem Olajuwon · 2K17","火箭","C",97,"传奇","🌀","Hakeem Olajuwon","2K17"],
+["Hakeem Olajuwon · 2K21","火箭","C",98,"殿堂","🌀","Hakeem Olajuwon","2K21"],
+["Hakeem Olajuwon · 2K25","火箭","C",96,"传奇","🌀","Hakeem Olajuwon","2K25"],
+["Kareem Abdul-Jabbar · 2K12","湖人","C",95,"传奇","👑","Kareem Abdul-Jabbar","2K12"],
+["Kareem Abdul-Jabbar · 2K16","湖人","C",97,"传奇","👑","Kareem Abdul-Jabbar","2K16"],
+["Kareem Abdul-Jabbar · 2K20","湖人","C",99,"殿堂","👑","Kareem Abdul-Jabbar","2K20"],
+["Kareem Abdul-Jabbar · 2K24","湖人","C",99,"殿堂","👑","Kareem Abdul-Jabbar","2K24"],
+["Kareem Abdul-Jabbar · 2K08","湖人","C",98,"殿堂","👑","Kareem Abdul-Jabbar","2K08"],
+["Bill Russell · 2K15","凯尔特人","C",93,"史诗","🏆","Bill Russell","2K15"],
+["Bill Russell · 2K19","凯尔特人","C",95,"传奇","🏆","Bill Russell","2K19"],
+["Bill Russell · 2K23","凯尔特人","C",97,"传奇","🏆","Bill Russell","2K23"],
+["Bill Russell · 2K06","凯尔特人","C",98,"殿堂","🏆","Bill Russell","2K06"],
+["Bill Russell · 2K12","凯尔特人","C",96,"传奇","🏆","Bill Russell","2K12"],
+["Wilt Chamberlain · 2K18","勇士","C",95,"传奇","💪","Wilt Chamberlain","2K18"],
+["Wilt Chamberlain · 2K22","勇士","C",97,"传奇","💪","Wilt Chamberlain","2K22"],
+["Wilt Chamberlain · 2K26","勇士","C",99,"殿堂","💪","Wilt Chamberlain","2K26"],
+["Wilt Chamberlain · 2K11","勇士","C",99,"殿堂","💪","Wilt Chamberlain","2K11"],
+["Wilt Chamberlain · 2K15","勇士","C",98,"殿堂","💪","Wilt Chamberlain","2K15"],
+["Oscar Robertson · 2K21","雄鹿","PG",91,"史诗","👑","Oscar Robertson","2K21"],
+["Oscar Robertson · 2K25","雄鹿","PG",93,"史诗","👑","Oscar Robertson","2K25"],
+["Oscar Robertson · 2K10","雄鹿","PG",95,"传奇","👑","Oscar Robertson","2K10"],
+["Oscar Robertson · 2K14","雄鹿","PG",96,"传奇","👑","Oscar Robertson","2K14"],
+["Oscar Robertson · 2K18","雄鹿","PG",94,"传奇","👑","Oscar Robertson","2K18"],
+["Julius Erving · 2K24","76人","SF",91,"史诗","🚀","Julius Erving","2K24"],
+["Julius Erving · 2K08","76人","SF",93,"史诗","🚀","Julius Erving","2K08"],
+["Julius Erving · 2K13","76人","SF",95,"传奇","🚀","Julius Erving","2K13"],
+["Julius Erving · 2K17","76人","SF",96,"传奇","🚀","Julius Erving","2K17"],
+["Julius Erving · 2K21","76人","SF",94,"传奇","🚀","Julius Erving","2K21"],
+["Charles Barkley · 2K06","太阳","PF",90,"史诗","🐂","Charles Barkley","2K06"],
+["Charles Barkley · 2K12","太阳","PF",92,"史诗","🐂","Charles Barkley","2K12"],
+["Charles Barkley · 2K16","太阳","PF",94,"传奇","🐂","Charles Barkley","2K16"],
+["Charles Barkley · 2K20","太阳","PF",95,"传奇","🐂","Charles Barkley","2K20"],
+["Charles Barkley · 2K24","太阳","PF",93,"史诗","🐂","Charles Barkley","2K24"],
+["Karl Malone · 2K11","爵士","PF",91,"史诗","💪","Karl Malone","2K11"],
+["Karl Malone · 2K15","爵士","PF",93,"史诗","💪","Karl Malone","2K15"],
+["Karl Malone · 2K19","爵士","PF",95,"传奇","💪","Karl Malone","2K19"],
+["Karl Malone · 2K23","爵士","PF",96,"传奇","💪","Karl Malone","2K23"],
+["Karl Malone · 2K06","爵士","PF",94,"传奇","💪","Karl Malone","2K06"],
+["John Stockton · 2K14","爵士","PG",89,"史诗","🎯","John Stockton","2K14"],
+["John Stockton · 2K18","爵士","PG",91,"史诗","🎯","John Stockton","2K18"],
+["John Stockton · 2K22","爵士","PG",93,"史诗","🎯","John Stockton","2K22"],
+["John Stockton · 2K26","爵士","PG",94,"传奇","🎯","John Stockton","2K26"],
+["John Stockton · 2K11","爵士","PG",92,"史诗","🎯","John Stockton","2K11"],
+["Scottie Pippen · 2K17","公牛","SF",90,"史诗","🛡️","Scottie Pippen","2K17"],
+["Scottie Pippen · 2K21","公牛","SF",92,"史诗","🛡️","Scottie Pippen","2K21"],
+["Scottie Pippen · 2K25","公牛","SF",94,"传奇","🛡️","Scottie Pippen","2K25"],
+["Scottie Pippen · 2K10","公牛","SF",95,"传奇","🛡️","Scottie Pippen","2K10"],
+["Scottie Pippen · 2K14","公牛","SF",93,"史诗","🛡️","Scottie Pippen","2K14"],
+["Dennis Rodman · 2K20","公牛","PF",86,"稀有","🦋","Dennis Rodman","2K20"],
+["Dennis Rodman · 2K24","公牛","PF",88,"稀有","🦋","Dennis Rodman","2K24"],
+["Dennis Rodman · 2K08","公牛","PF",90,"史诗","🦋","Dennis Rodman","2K08"],
+["Dennis Rodman · 2K13","公牛","PF",91,"史诗","🦋","Dennis Rodman","2K13"],
+["Dennis Rodman · 2K17","公牛","PF",89,"史诗","🦋","Dennis Rodman","2K17"],
+["David Robinson · 2K23","马刺","C",90,"史诗","⚓","David Robinson","2K23"],
+["David Robinson · 2K06","马刺","C",92,"史诗","⚓","David Robinson","2K06"],
+["David Robinson · 2K12","马刺","C",94,"传奇","⚓","David Robinson","2K12"],
+["David Robinson · 2K16","马刺","C",95,"传奇","⚓","David Robinson","2K16"],
+["David Robinson · 2K20","马刺","C",93,"史诗","⚓","David Robinson","2K20"],
+["Patrick Ewing · 2K26","尼克斯","C",88,"稀有","🗽","Patrick Ewing","2K26"],
+["Patrick Ewing · 2K11","尼克斯","C",90,"史诗","🗽","Patrick Ewing","2K11"],
+["Patrick Ewing · 2K15","尼克斯","C",92,"史诗","🗽","Patrick Ewing","2K15"],
+["Patrick Ewing · 2K19","尼克斯","C",93,"史诗","🗽","Patrick Ewing","2K19"],
+["Patrick Ewing · 2K23","尼克斯","C",91,"史诗","🗽","Patrick Ewing","2K23"],
+["Reggie Miller · 2K10","步行者","SG",88,"稀有","🎯","Reggie Miller","2K10"],
+["Reggie Miller · 2K14","步行者","SG",90,"史诗","🎯","Reggie Miller","2K14"],
+["Reggie Miller · 2K18","步行者","SG",92,"史诗","🎯","Reggie Miller","2K18"],
+["Reggie Miller · 2K22","步行者","SG",93,"史诗","🎯","Reggie Miller","2K22"],
+["Reggie Miller · 2K26","步行者","SG",91,"史诗","🎯","Reggie Miller","2K26"],
+["Ray Allen · 2K13","凯尔特人","SG",89,"史诗","🏹","Ray Allen","2K13"],
+["Ray Allen · 2K17","凯尔特人","SG",91,"史诗","🏹","Ray Allen","2K17"],
+["Ray Allen · 2K21","凯尔特人","SG",93,"史诗","🏹","Ray Allen","2K21"],
+["Ray Allen · 2K25","凯尔特人","SG",94,"传奇","🏹","Ray Allen","2K25"],
+["Ray Allen · 2K10","凯尔特人","SG",92,"史诗","🏹","Ray Allen","2K10"],
+["Paul Pierce · 2K16","凯尔特人","SF",88,"稀有","☘️","Paul Pierce","2K16"],
+["Paul Pierce · 2K20","凯尔特人","SF",90,"史诗","☘️","Paul Pierce","2K20"],
+["Paul Pierce · 2K24","凯尔特人","SF",92,"史诗","☘️","Paul Pierce","2K24"],
+["Paul Pierce · 2K08","凯尔特人","SF",93,"史诗","☘️","Paul Pierce","2K08"],
+["Paul Pierce · 2K13","凯尔特人","SF",91,"史诗","☘️","Paul Pierce","2K13"],
+["Kevin Garnett · 2K19","凯尔特人","PF",91,"史诗","🐺","Kevin Garnett","2K19"],
+["Kevin Garnett · 2K23","凯尔特人","PF",93,"史诗","🐺","Kevin Garnett","2K23"],
+["Kevin Garnett · 2K06","凯尔特人","PF",95,"传奇","🐺","Kevin Garnett","2K06"],
+["Kevin Garnett · 2K12","凯尔特人","PF",96,"传奇","🐺","Kevin Garnett","2K12"],
+["Kevin Garnett · 2K16","凯尔特人","PF",94,"传奇","🐺","Kevin Garnett","2K16"],
+["Steve Nash · 2K22","太阳","PG",89,"史诗","☀️","Steve Nash","2K22"],
+["Steve Nash · 2K26","太阳","PG",91,"史诗","☀️","Steve Nash","2K26"],
+["Steve Nash · 2K11","太阳","PG",93,"史诗","☀️","Steve Nash","2K11"],
+["Steve Nash · 2K15","太阳","PG",94,"传奇","☀️","Steve Nash","2K15"],
+["Steve Nash · 2K19","太阳","PG",92,"史诗","☀️","Steve Nash","2K19"],
+["Tracy McGrady · 2K25","火箭","SG",90,"史诗","🌠","Tracy McGrady","2K25"],
+["Tracy McGrady · 2K10","火箭","SG",92,"史诗","🌠","Tracy McGrady","2K10"],
+["Tracy McGrady · 2K14","火箭","SG",94,"传奇","🌠","Tracy McGrady","2K14"],
+["Tracy McGrady · 2K18","火箭","SG",95,"传奇","🌠","Tracy McGrady","2K18"],
+["Tracy McGrady · 2K22","火箭","SG",93,"史诗","🌠","Tracy McGrady","2K22"],
+["Vince Carter · 2K08","猛龙","SG",88,"稀有","🛫","Vince Carter","2K08"],
+["Vince Carter · 2K13","猛龙","SG",90,"史诗","🛫","Vince Carter","2K13"],
+["Vince Carter · 2K17","猛龙","SG",92,"史诗","🛫","Vince Carter","2K17"],
+["Vince Carter · 2K21","猛龙","SG",93,"史诗","🛫","Vince Carter","2K21"],
+["Vince Carter · 2K25","猛龙","SG",91,"史诗","🛫","Vince Carter","2K25"],
+["Yao Ming · 2K12","火箭","C",89,"史诗","🇨🇳","Yao Ming","2K12"],
+["Yao Ming · 2K16","火箭","C",91,"史诗","🇨🇳","Yao Ming","2K16"],
+["Yao Ming · 2K20","火箭","C",93,"史诗","🇨🇳","Yao Ming","2K20"],
+["Yao Ming · 2K24","火箭","C",94,"传奇","🇨🇳","Yao Ming","2K24"],
+["Yao Ming · 2K08","火箭","C",92,"史诗","🇨🇳","Yao Ming","2K08"],
+["Manu Ginobili · 2K15","马刺","SG",87,"稀有","🦇","Manu Ginobili","2K15"],
+["Manu Ginobili · 2K19","马刺","SG",89,"史诗","🦇","Manu Ginobili","2K19"],
+["Manu Ginobili · 2K23","马刺","SG",91,"史诗","🦇","Manu Ginobili","2K23"],
+["Manu Ginobili · 2K06","马刺","SG",92,"史诗","🦇","Manu Ginobili","2K06"],
+["Manu Ginobili · 2K12","马刺","SG",90,"史诗","🦇","Manu Ginobili","2K12"],
+["Tony Parker · 2K18","马刺","PG",87,"稀有","⚡","Tony Parker","2K18"],
+["Tony Parker · 2K22","马刺","PG",89,"史诗","⚡","Tony Parker","2K22"],
+["Tony Parker · 2K26","马刺","PG",91,"史诗","⚡","Tony Parker","2K26"],
+["Tony Parker · 2K11","马刺","PG",92,"史诗","⚡","Tony Parker","2K11"],
+["Tony Parker · 2K15","马刺","PG",90,"史诗","⚡","Tony Parker","2K15"],
+["Penny Hardaway · 2K21","魔术","PG",87,"稀有","🎩","Penny Hardaway","2K21"],
+["Penny Hardaway · 2K25","魔术","PG",89,"史诗","🎩","Penny Hardaway","2K25"],
+["Penny Hardaway · 2K10","魔术","PG",91,"史诗","🎩","Penny Hardaway","2K10"],
+["Penny Hardaway · 2K14","魔术","PG",92,"史诗","🎩","Penny Hardaway","2K14"],
+["Penny Hardaway · 2K18","魔术","PG",90,"史诗","🎩","Penny Hardaway","2K18"],
+["Grant Hill · 2K24","活塞","SF",86,"稀有","⭐","Grant Hill","2K24"],
+["Grant Hill · 2K08","活塞","SF",88,"稀有","⭐","Grant Hill","2K08"],
+["Grant Hill · 2K13","活塞","SF",90,"史诗","⭐","Grant Hill","2K13"],
+["Grant Hill · 2K17","活塞","SF",91,"史诗","⭐","Grant Hill","2K17"],
+["Grant Hill · 2K21","活塞","SF",89,"史诗","⭐","Grant Hill","2K21"],
+["Carmelo Anthony · 2K06","尼克斯","SF",89,"史诗","🍎","Carmelo Anthony","2K06"],
+["Carmelo Anthony · 2K12","尼克斯","SF",91,"史诗","🍎","Carmelo Anthony","2K12"],
+["Carmelo Anthony · 2K16","尼克斯","SF",93,"史诗","🍎","Carmelo Anthony","2K16"],
+["Carmelo Anthony · 2K20","尼克斯","SF",94,"传奇","🍎","Carmelo Anthony","2K20"],
+["Carmelo Anthony · 2K24","尼克斯","SF",92,"史诗","🍎","Carmelo Anthony","2K24"],
+["Russell Westbrook · 2K11","快船","PG",88,"稀有","⚡","Russell Westbrook","2K11"],
+["Russell Westbrook · 2K15","快船","PG",90,"史诗","⚡","Russell Westbrook","2K15"],
+["Russell Westbrook · 2K19","快船","PG",92,"史诗","⚡","Russell Westbrook","2K19"],
+["Russell Westbrook · 2K23","快船","PG",93,"史诗","⚡","Russell Westbrook","2K23"],
+["Russell Westbrook · 2K06","快船","PG",91,"史诗","⚡","Russell Westbrook","2K06"],
+["James Harden · 2K14","快船","SG",90,"史诗","🧔","James Harden","2K14"],
+["James Harden · 2K18","快船","SG",92,"史诗","🧔","James Harden","2K18"],
+["James Harden · 2K22","快船","SG",94,"传奇","🧔","James Harden","2K22"],
+["James Harden · 2K26","快船","SG",95,"传奇","🧔","James Harden","2K26"],
+["James Harden · 2K11","快船","SG",93,"史诗","🧔","James Harden","2K11"],
+["Kawhi Leonard · 2K17","快船","SF",91,"史诗","🤖","Kawhi Leonard","2K17"],
+["Kawhi Leonard · 2K21","快船","SF",93,"史诗","🤖","Kawhi Leonard","2K21"],
+["Kawhi Leonard · 2K25","快船","SF",95,"传奇","🤖","Kawhi Leonard","2K25"],
+["Kawhi Leonard · 2K10","快船","SF",96,"传奇","🤖","Kawhi Leonard","2K10"],
+["Kawhi Leonard · 2K14","快船","SF",94,"传奇","🤖","Kawhi Leonard","2K14"],
+["Paul George · 2K20","快船","SF",88,"稀有","🎯","Paul George","2K20"],
+["Paul George · 2K24","快船","SF",90,"史诗","🎯","Paul George","2K24"],
+["Paul George · 2K08","快船","SF",92,"史诗","🎯","Paul George","2K08"],
+["Paul George · 2K13","快船","SF",93,"史诗","🎯","Paul George","2K13"],
+["Paul George · 2K17","快船","SF",91,"史诗","🎯","Paul George","2K17"],
+["Devin Booker · 2K23","太阳","SG",89,"史诗","☀️","Devin Booker","2K23"],
+["Devin Booker · 2K06","太阳","SG",91,"史诗","☀️","Devin Booker","2K06"],
+["Devin Booker · 2K12","太阳","SG",93,"史诗","☀️","Devin Booker","2K12"],
+["Devin Booker · 2K16","太阳","SG",94,"传奇","☀️","Devin Booker","2K16"],
+["Devin Booker · 2K20","太阳","SG",92,"史诗","☀️","Devin Booker","2K20"],
+["Donovan Mitchell · 2K26","骑士","SG",89,"史诗","🕷️","Donovan Mitchell","2K26"],
+["Donovan Mitchell · 2K11","骑士","SG",91,"史诗","🕷️","Donovan Mitchell","2K11"],
+["Donovan Mitchell · 2K15","骑士","SG",93,"史诗","🕷️","Donovan Mitchell","2K15"],
+["Donovan Mitchell · 2K19","骑士","SG",94,"传奇","🕷️","Donovan Mitchell","2K19"],
+["Donovan Mitchell · 2K23","骑士","SG",92,"史诗","🕷️","Donovan Mitchell","2K23"],
+["Ja Morant · 2K10","灰熊","PG",88,"稀有","🚀","Ja Morant","2K10"],
+["Ja Morant · 2K14","灰熊","PG",90,"史诗","🚀","Ja Morant","2K14"],
+["Ja Morant · 2K18","灰熊","PG",92,"史诗","🚀","Ja Morant","2K18"],
+["Ja Morant · 2K22","灰熊","PG",93,"史诗","🚀","Ja Morant","2K22"],
+["Ja Morant · 2K26","灰熊","PG",91,"史诗","🚀","Ja Morant","2K26"],
+["Trae Young · 2K13","老鹰","PG",88,"稀有","🧊","Trae Young","2K13"],
+["Trae Young · 2K17","老鹰","PG",90,"史诗","🧊","Trae Young","2K17"],
+["Trae Young · 2K21","老鹰","PG",92,"史诗","🧊","Trae Young","2K21"],
+["Trae Young · 2K25","老鹰","PG",93,"史诗","🧊","Trae Young","2K25"],
+["Trae Young · 2K10","老鹰","PG",91,"史诗","🧊","Trae Young","2K10"],
+["Tyrese Haliburton · 2K16","步行者","PG",87,"稀有","🎯","Tyrese Haliburton","2K16"],
+["Tyrese Haliburton · 2K20","步行者","PG",89,"史诗","🎯","Tyrese Haliburton","2K20"],
+["Tyrese Haliburton · 2K24","步行者","PG",91,"史诗","🎯","Tyrese Haliburton","2K24"],
+["Tyrese Haliburton · 2K08","步行者","PG",92,"史诗","🎯","Tyrese Haliburton","2K08"],
+["Tyrese Haliburton · 2K13","步行者","PG",90,"史诗","🎯","Tyrese Haliburton","2K13"],
+["Paolo Banchero · 2K19","魔术","PF",85,"稀有","🪄","Paolo Banchero","2K19"],
+["Paolo Banchero · 2K23","魔术","PF",87,"稀有","🪄","Paolo Banchero","2K23"],
+["Paolo Banchero · 2K06","魔术","PF",89,"史诗","🪄","Paolo Banchero","2K06"],
+["Paolo Banchero · 2K12","魔术","PF",90,"史诗","🪄","Paolo Banchero","2K12"],
+["Paolo Banchero · 2K16","魔术","PF",88,"稀有","🪄","Paolo Banchero","2K16"],
+["Chet Holmgren · 2K22","雷霆","C",85,"稀有","🦒","Chet Holmgren","2K22"],
+["Chet Holmgren · 2K26","雷霆","C",87,"稀有","🦒","Chet Holmgren","2K26"],
+["Chet Holmgren · 2K11","雷霆","C",89,"史诗","🦒","Chet Holmgren","2K11"],
+["Chet Holmgren · 2K15","雷霆","C",90,"史诗","🦒","Chet Holmgren","2K15"],
+["Chet Holmgren · 2K19","雷霆","C",88,"稀有","🦒","Chet Holmgren","2K19"],
+["Jalen Brunson · 2K25","尼克斯","PG",88,"稀有","🗽","Jalen Brunson","2K25"],
+["Jalen Brunson · 2K10","尼克斯","PG",90,"史诗","🗽","Jalen Brunson","2K10"],
+["Jalen Brunson · 2K14","尼克斯","PG",92,"史诗","🗽","Jalen Brunson","2K14"],
+["Jalen Brunson · 2K18","尼克斯","PG",93,"史诗","🗽","Jalen Brunson","2K18"],
+["Jalen Brunson · 2K22","尼克斯","PG",91,"史诗","🗽","Jalen Brunson","2K22"],
+["DeAaron Fox · 2K08","国王","PG",87,"稀有","🦊","DeAaron Fox","2K08"],
+["DeAaron Fox · 2K13","国王","PG",89,"史诗","🦊","DeAaron Fox","2K13"],
+["DeAaron Fox · 2K17","国王","PG",91,"史诗","🦊","DeAaron Fox","2K17"],
+["DeAaron Fox · 2K21","国王","PG",92,"史诗","🦊","DeAaron Fox","2K21"],
+["DeAaron Fox · 2K25","国王","PG",90,"史诗","🦊","DeAaron Fox","2K25"],
+["Bam Adebayo · 2K12","热火","C",86,"稀有","🔥","Bam Adebayo","2K12"],
+["Bam Adebayo · 2K16","热火","C",88,"稀有","🔥","Bam Adebayo","2K16"],
+["Bam Adebayo · 2K20","热火","C",90,"史诗","🔥","Bam Adebayo","2K20"],
+["Bam Adebayo · 2K24","热火","C",91,"史诗","🔥","Bam Adebayo","2K24"],
+["Bam Adebayo · 2K08","热火","C",89,"史诗","🔥","Bam Adebayo","2K08"],
+["Zion Williamson · 2K15","鹈鹕","PF",87,"稀有","⚡","Zion Williamson","2K15"],
+["Zion Williamson · 2K19","鹈鹕","PF",89,"史诗","⚡","Zion Williamson","2K19"],
+["Zion Williamson · 2K23","鹈鹕","PF",91,"史诗","⚡","Zion Williamson","2K23"],
+["Zion Williamson · 2K06","鹈鹕","PF",92,"史诗","⚡","Zion Williamson","2K06"],
+["Zion Williamson · 2K12","鹈鹕","PF",90,"史诗","⚡","Zion Williamson","2K12"],
+["Franz Wagner · 2K18","魔术","SF",84,"稀有","🪄","Franz Wagner","2K18"],
+["Franz Wagner · 2K22","魔术","SF",86,"稀有","🪄","Franz Wagner","2K22"],
+["Franz Wagner · 2K26","魔术","SF",88,"稀有","🪄","Franz Wagner","2K26"],
+["Franz Wagner · 2K11","魔术","SF",89,"史诗","🪄","Franz Wagner","2K11"],
+["Franz Wagner · 2K15","魔术","SF",87,"稀有","🪄","Franz Wagner","2K15"],
+["LaMelo Ball · 2K21","黄蜂","PG",86,"稀有","🎈","LaMelo Ball","2K21"],
+["LaMelo Ball · 2K25","黄蜂","PG",88,"稀有","🎈","LaMelo Ball","2K25"],
+["LaMelo Ball · 2K10","黄蜂","PG",90,"史诗","🎈","LaMelo Ball","2K10"],
+["LaMelo Ball · 2K14","黄蜂","PG",91,"史诗","🎈","LaMelo Ball","2K14"],
+["LaMelo Ball · 2K18","黄蜂","PG",89,"史诗","🎈","LaMelo Ball","2K18"],
+["Derrick Rose · 2K24","公牛","PG",88,"稀有","🌹","Derrick Rose","2K24"],
+["Derrick Rose · 2K08","公牛","PG",90,"史诗","🌹","Derrick Rose","2K08"],
+["Derrick Rose · 2K13","公牛","PG",92,"史诗","🌹","Derrick Rose","2K13"],
+["Derrick Rose · 2K17","公牛","PG",93,"史诗","🌹","Derrick Rose","2K17"],
+["Derrick Rose · 2K21","公牛","PG",91,"史诗","🌹","Derrick Rose","2K21"],
+["Dwight Howard · 2K06","湖人","C",88,"稀有","🦸","Dwight Howard","2K06"],
+["Dwight Howard · 2K12","湖人","C",90,"史诗","🦸","Dwight Howard","2K12"],
+["Dwight Howard · 2K16","湖人","C",92,"史诗","🦸","Dwight Howard","2K16"],
+["Dwight Howard · 2K20","湖人","C",93,"史诗","🦸","Dwight Howard","2K20"],
+["Dwight Howard · 2K24","湖人","C",91,"史诗","🦸","Dwight Howard","2K24"],
+["Chauncey Billups · 2K11","活塞","PG",86,"稀有","🎯","Chauncey Billups","2K11"],
+["Chauncey Billups · 2K15","活塞","PG",88,"稀有","🎯","Chauncey Billups","2K15"],
+["Chauncey Billups · 2K19","活塞","PG",90,"史诗","🎯","Chauncey Billups","2K19"],
+["Chauncey Billups · 2K23","活塞","PG",91,"史诗","🎯","Chauncey Billups","2K23"],
+["Chauncey Billups · 2K06","活塞","PG",89,"史诗","🎯","Chauncey Billups","2K06"],
+["Ben Wallace · 2K14","活塞","C",86,"稀有","🛡️","Ben Wallace","2K14"],
+["Ben Wallace · 2K18","活塞","C",88,"稀有","🛡️","Ben Wallace","2K18"],
+["Ben Wallace · 2K22","活塞","C",90,"史诗","🛡️","Ben Wallace","2K22"],
+["Ben Wallace · 2K26","活塞","C",91,"史诗","🛡️","Ben Wallace","2K26"],
+["Ben Wallace · 2K11","活塞","C",89,"史诗","🛡️","Ben Wallace","2K11"],
+["Moses Malone · 2K17","76人","C",91,"史诗","💪","Moses Malone","2K17"],
+["Moses Malone · 2K21","76人","C",93,"史诗","💪","Moses Malone","2K21"],
+["Moses Malone · 2K25","76人","C",95,"传奇","💪","Moses Malone","2K25"],
+["Moses Malone · 2K10","76人","C",96,"传奇","💪","Moses Malone","2K10"],
+["Moses Malone · 2K14","76人","C",94,"传奇","💪","Moses Malone","2K14"],
+["George Gervin · 2K20","马刺","SG",90,"史诗","❄️","George Gervin","2K20"],
+["George Gervin · 2K24","马刺","SG",92,"史诗","❄️","George Gervin","2K24"],
+["George Gervin · 2K08","马刺","SG",94,"传奇","❄️","George Gervin","2K08"],
+["George Gervin · 2K13","马刺","SG",95,"传奇","❄️","George Gervin","2K13"],
+["George Gervin · 2K17","马刺","SG",93,"史诗","❄️","George Gervin","2K17"],
+["Elgin Baylor · 2K23","湖人","SF",90,"史诗","🌟","Elgin Baylor","2K23"],
+["Elgin Baylor · 2K06","湖人","SF",92,"史诗","🌟","Elgin Baylor","2K06"]
+
+];
+
+const PLAYER_PHOTOS={
+'Stephen Curry':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'LeBron James':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Michael Jordan':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/893.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kobe Bryant':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/977.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Shaquille O’Neal':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/406.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kevin Durant':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Giannis Antetokounmpo':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Nikola Jokic':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203999.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Luka Doncic':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jayson Tatum':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Joel Embiid':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203954.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Damian Lillard':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203081.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Anthony Edwards':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1630162.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Shai Gilgeous-Alexander':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Victor Wembanyama':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1641705.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jimmy Butler':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202710.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kyrie Irving':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202681.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jaylen Brown':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1627759.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Chris Paul':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/101108.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Klay Thompson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202691.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Draymond Green':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203110.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jrue Holiday':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201950.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Brook Lopez':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201572.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Austin Reaves':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1630559.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Rudy Gobert':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/203497.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Pau Gasol':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/200752.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dirk Nowitzki':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1717.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Tim Duncan':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1495.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Allen Iverson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/947.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dwyane Wade':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2548.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Magic Johnson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/77142.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Larry Bird':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1449.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Hakeem Olajuwon':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/165.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kareem Abdul-Jabbar':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/76003.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Bill Russell':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/78049.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Wilt Chamberlain':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/76375.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Oscar Robertson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/600015.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Julius Erving':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/76681.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Charles Barkley':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/787.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Karl Malone':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/252.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'John Stockton':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/304.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Scottie Pippen':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/937.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dennis Rodman':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/23.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'David Robinson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/764.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Patrick Ewing':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/121.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Reggie Miller':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/397.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Ray Allen':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/951.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Paul Pierce':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1718.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kevin Garnett':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/708.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Steve Nash':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/959.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Tracy McGrady':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1503.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Vince Carter':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1713.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Yao Ming':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2397.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Manu Ginobili':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1938.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Tony Parker':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2225.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Penny Hardaway':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/914.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Grant Hill':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/255.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Carmelo Anthony':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2546.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Russell Westbrook':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201566.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'James Harden':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201935.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kawhi Leonard':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202695.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Paul George':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202331.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Devin Booker':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1626164.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Donovan Mitchell':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628378.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Ja Morant':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1629630.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Trae Young':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1629027.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Tyrese Haliburton':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1630169.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Paolo Banchero':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1631094.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Chet Holmgren':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1631096.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jalen Brunson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628973.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'DeAaron Fox':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628368.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Bam Adebayo':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1628389.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Zion Williamson':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1629627.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Franz Wagner':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1630532.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'LaMelo Ball':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1630163.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Derrick Rose':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/201565.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dwight Howard':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2730.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Chauncey Billups':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1497.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Ben Wallace':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1112.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Moses Malone':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/77449.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'George Gervin':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/76803.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Elgin Baylor':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/76127.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jerry West':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/78497.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dominique Wilkins':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/1122.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Chris Bosh':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2547.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Dikembe Mutombo':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/87.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Shawn Kemp':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/431.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Gary Payton':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/56.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Jason Kidd':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/467.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Peja Stojakovic':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/978.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Kemba Walker':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/202689.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Brandon Roy':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/200748.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'},
+'Amare Stoudemire':{url:'https://cdn.nba.com/headshots/nba/latest/1040x760/2405.png',credit:'NBA.com official player headshot',source:'https://www.nba.com/players'}
+};
+// 高稀有度卡优先使用球员真实比赛/场上照片；普通卡继续使用标准球员照。
+// 场上照片来自 Wikimedia Commons，保留来源页以便核对作者与许可。
+const ACTION_PHOTOS={
+'Stephen Curry':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Stephen_Curry_close_up.jpg/960px-Stephen_Curry_close_up.jpg',credit:'Stephen Curry · Warriors game photo · Noah Salzman',source:'https://commons.wikimedia.org/wiki/File:Stephen_Curry_close_up.jpg',position:'center 28%'},
+'LeBron James':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/LeBron_James_%2831944491583%29.jpg/960px-LeBron_James_%2831944491583%29.jpg',credit:'LeBron James · Cavaliers game action · Keith Allison (CC BY-SA 2.0)',source:'https://commons.wikimedia.org/wiki/File:LeBron_James_(31944491583).jpg',position:'center 42%'},
+'Shaquille O’Neal':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Shaquille_O%27Neal1.jpg/500px-Shaquille_O%27Neal1.jpg',credit:'Shaquille O’Neal · Miami Heat game photo · Keith Allison (CC BY-SA 2.0)',source:'https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal1.jpg',position:'center 35%'},
+'Kobe Bryant':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kobe_B_Bryant.jpg/500px-Kobe_B_Bryant.jpg',credit:'Kobe Bryant · Lakers game photo',source:'https://commons.wikimedia.org/wiki/File:Kobe_B_Bryant.jpg',position:'center 28%'},
+'Michael Jordan':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jordan_northcarolina_1983.jpg/960px-Jordan_northcarolina_1983.jpg',credit:'Michael Jordan · North Carolina game action · AP Photo (public domain in US)',source:'https://commons.wikimedia.org/wiki/File:Jordan_northcarolina_1983.jpg',position:'center 35%'},
+'Kevin Durant':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Durant.jpg/960px-Durant.jpg',credit:'Kevin Durant · Texas basketball game photo · Corpx (CC BY 2.5)',source:'https://commons.wikimedia.org/wiki/File:Durant.jpg',position:'center 42%'},
+'Allen Iverson':{url:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Allen_Iverson.jpg/960px-Allen_Iverson.jpg',credit:'Allen Iverson · game photo · Keith Allison (CC BY-SA 2.0)',source:'https://commons.wikimedia.org/wiki/File:Allen_Iverson.jpg',position:'center 38%'},
+'Giannis Antetokounmpo':{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Giannis_Antetokounmpo_vs_Golden_State_Warriors_2025.jpg?width=700',credit:'Giannis Antetokounmpo · Bucks vs Warriors 2025 · Nowoco (CC0)',source:'https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_vs_Golden_State_Warriors_2025.jpg',position:'center 38%'},
+'Jayson Tatum':{url:'https://commons.wikimedia.org/wiki/Special:FilePath/20160330_MCDAAG_Jayson_Tatum_attacking.jpg?width=700',credit:'Jayson Tatum · attacking the basket · Wikimedia Commons',source:'https://commons.wikimedia.org/wiki/File:20160330_MCDAAG_Jayson_Tatum_attacking.jpg',position:'center 35%'},
+'Luka Doncic':{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Don%C4%8Di%C4%87_2021.jpg?width=700',credit:'Luka Dončić · Mavericks game photo · Erik Drost',source:'https://commons.wikimedia.org/wiki/File:Luka_Don%C4%8Di%C4%87_2021.jpg',position:'center 38%'}
+};
+function portraitHTML(p){const name=p[6]||p[0],base=PLAYER_PHOTOS[name],action=ACTION_PHOTOS[name],useAction=!!action&&(['稀有','史诗','传奇','殿堂'].includes(p[4])||Number(p[3])>=90),photo=useAction?action:base;const initials=String(p[0]||'NBA').split(/[\s’'-]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();if(!photo)return `<div class="portrait photo-missing avatar-fallback" title="${p[0]} · 球员头像占位"><span class="fallback-silhouette">🏀</span><b>${initials}</b></div>`;return `<div class="portrait real-photo ${useAction?'action-photo':''}" title="${photo.credit}" style="background-image:url('${photo.url}');background-position:${photo.position||'center 22%'}"><span class="photo-fallback" aria-label="${p[0]} 头像加载失败">🏀 ${initials}</span></div>`}
+
+
+function checkPortraitImages(root=document){root.querySelectorAll('.portrait.real-photo').forEach(el=>{if(el.dataset.probed)return;el.dataset.probed='1';let m=(el.getAttribute('style')||'').match(/background-image:\s*url\(['\"]?(.*?)['\"]?\)/);if(!m)return;let probe=new Image();probe.onload=()=>{};probe.onerror=()=>{let f=document.createElement('span');f.className='photo-fallback';f.innerHTML='🏀<b>PLAYER</b>';el.appendChild(f);f.style.display='flex';};probe.src=m[1];});}
+
+const RANK={'普通':1,'稀有':2,'史诗':3,'传奇':4,'殿堂':5}, POS=['PG','SG','SF','PF','C'];
+let state=load();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>checkPortraitImages());else checkPortraitImages();
+new MutationObserver(()=>checkPortraitImages()).observe(document.body,{childList:true,subtree:true});
+function fresh(){return {coins:1200,gems:120,unlimitedGems:true,owned:[],pulls:0,pity:0,lineup:{},tasks:{},marketDay:'',market:[],shards:0,checkinDay:'',checkinStreak:0,achievements:{}}}
+function load(){try{let s=JSON.parse(localStorage.getItem('nbaFCsave'));let v=s?Object.assign(fresh(),s):fresh();v.unlimitedGems=true;return v}catch(e){return fresh()}}
+function save(){localStorage.setItem('nbaFCsave',JSON.stringify(state));renderAll()}
+function player(id){return DB.find(p=>p[0]===id)}
+function ownedPlayers(){return state.owned.map(x=>({...x,data:player(x.id)})).filter(x=>x.data)}
+function rarityRoll(){let r=Math.random()*100;if(r<1)return'殿堂';if(r<6)return'传奇';if(r<18)return'史诗';if(r<45)return'稀有';return'普通'}
+function getPlayer(rarity){let pool=DB.filter(p=>p[4]===rarity);if(!pool.length)pool=DB.filter(p=>RANK[p[4]]<=RANK[rarity]);let p=pool[Math.floor(Math.random()*pool.length)];return {id:p[0],uid:Date.now()+Math.random(),rarity:p[4],acquired:Date.now()}}
+function addPlayer(c){let duplicate=state.owned.some(x=>x.id===c.id);if(duplicate){let reward={普通:5,稀有:12,史诗:30,传奇:90,殿堂:220}[c.rarity]||5;state.shards=(state.shards||0)+reward;c.duplicate=true;c.shardReward=reward;}state.owned.push(c);return c}
+function pull(n,kind){let cost=kind==='coin'?100:kind==='gem'?10:90;if(kind==='coin'&&state.coins<cost)return alert('金币不足！');if(kind!=='coin'&&!state.unlimitedGems&&state.gems<cost)return alert('钻石不足！');if(kind==='coin')state.coins-=cost;else if(!state.unlimitedGems)state.gems-=cost;
+let got=[];for(let i=0;i<n;i++){let r=rarityRoll();if(state.pity>=29&&RANK[r]<4)r=Math.random()<.2?'殿堂':'传奇';let c=getPlayer(r);if(n===10&&i===9&&!got.some(x=>RANK[x.rarity]>=2)&&RANK[c.rarity]<2)c=getPlayer('稀有');addPlayer(c);got.push(c);state.pulls++;if(RANK[c.rarity]>=4)state.pity=0;else state.pity++}
+save();showReveal(got)}
+function getOVR(c){let p=player(c.id);return p?p[3]+(c.level||0):0}
+function cardHTML(c,extra=''){let p=c.data||player(c.id);if(!p)return'';let rarity=c.rarity||p[4],serial=String(Math.abs(Math.floor((c.uid||0)*1000))%99999).padStart(5,'0'),series=rarity==='殿堂'?'HALL OF FAME':rarity==='传奇'?'LEGENDS':rarity==='史诗'?'ALL-STAR':rarity==='稀有'?'SPOTLIGHT':'ROOKIE';return `<div class="card rarity-${rarity} ${extra}" onclick="showPlayerDetail('${encodeURIComponent(c.id)}','${c.uid||''}')" style="cursor:pointer"><div class="series">${series}</div><div class="edition-tag">${p[7]||'CLASSIC'}</div><div class="top"><div style="display:flex;justify-content:space-between"><span class="tag">${rarity}</span><span class="pos">${p[2]}</span></div><div class="rating">${getOVR(c)}</div></div>${portraitHTML(p)}<div class="photo-caption">${(ACTION_PHOTOS[p[6]||p[0]]&&(['稀有','史诗','传奇','殿堂'].includes(rarity)||Number(p[3])>=90))?'比赛照片 · IN-GAME PHOTO':'球员照片 · PLAYER PHOTO'}</div><div class="bottom"><div class="name">${p[0]}</div><div class="team">${p[1]} · ${p[2]}</div></div><div class="serial">NO. ${serial} · ${series}</div></div>`}
+let doorTimer=null,doorResolve=null;
+function waitDoor(ms){return new Promise(resolve=>{doorTimer=setTimeout(resolve,ms)})}
+async function startDoorReveal(c){
+ let p=player(c.id),stage=document.getElementById('doorStage'),frame=document.getElementById('doorFrame'),step=document.getElementById('doorStep'),hero=document.getElementById('doorPlayer');
+ // 先清空球员卡：开门和属性公布阶段绝不提前露出球员照片。
+ hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open');
+ step.innerHTML='<small>PLAYER DISCOVERED</small>传奇球员即将登场';
+ await waitDoor(550);frame.classList.add('open');await waitDoor(1050);
+ step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(1150);
+ step.innerHTML=`<small>TOP ATTRIBUTE</small>最高数据 · 综合评分 ${getOVR(c)}`;await waitDoor(1150);
+ step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(1350);
+ // 最后一步才展示完整球员卡与照片。
+ hero.innerHTML=cardHTML(c);hero.classList.add('show-player');
+ step.innerHTML='<small>PLAYER REVEALED</small>巨星登场！';
+ await waitDoor(1750);stage.classList.remove('show');
+}
+function skipDoorReveal(){if(doorTimer){clearTimeout(doorTimer);doorTimer=null;}document.getElementById('doorStage').classList.remove('show');if(doorResolve){doorResolve();doorResolve=null;}}
+function showReveal(got){
+ let best=Math.max(...got.map(x=>RANK[x.rarity])),high=best>=4;
+ document.getElementById('revealTitle').textContent=high?'✨ 传奇时刻！':'新球员加入';
+ document.getElementById('revealSub').textContent=high?'发现高稀有度球员！准备迎接你的新巨星。':`本次招募获得 ${got.length} 名球员 · 可上下滑动查看全部卡片`;
+ let wrap=document.getElementById('revealCards');wrap.innerHTML='';
+ document.getElementById('reveal').classList.add('show');
+ const renderCards=()=>{
+  if(got.length===1){let c=got[0],p=player(c.id);wrap.innerHTML=`<div class="reveal-card">${cardHTML(c)}</div><div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(c)}</span><span>球队：${p[1]}</span></div>`}
+  else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;let highCard=got.find(c=>RANK[c.rarity]>=4);if(highCard){let p=player(highCard.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(highCard)}</span><span>球队：${p[1]}</span></div>`}}
+ };
+ if(high){let star=got.find(c=>RANK[c.rarity]===5)||got.find(c=>RANK[c.rarity]===4);doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
+ else renderCards();
+}
+function closeReveal(){document.getElementById('reveal').classList.remove('show')}
+function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='collection')renderCollection('全部');if(id==='lineup')renderLineup();if(id==='tasks')renderTasks();if(id==='market')renderMarket();if(id==='arena')renderArena();if(id==='club')renderClub();window.scrollTo({top:0,behavior:'smooth'})}
+
+function closeDetail(){document.getElementById('detail').classList.remove('show')}
+function showPlayerDetail(encoded,uid){
+ let id=decodeURIComponent(encoded),p=player(id);if(!p)return;
+ let c=state.owned.find(x=>String(x.uid)===String(uid))||{id,rarity:p[4],level:0};
+ let lv=c.level||0,ovr=getOVR(c),seed=p[0].split('').reduce((a,ch)=>a+ch.charCodeAt(0),0);
+ let vals=[ovr+((seed*3)%5),Math.max(55,ovr-4+((seed*7)%9)),Math.max(50,ovr-8+((seed*11)%12)),Math.max(50,ovr-6+((seed*13)%10)),Math.max(50,ovr-5+((seed*17)%11))];
+ let labels=['得分','篮板','助攻','防守','三分'];
+ document.getElementById('detailContent').innerHTML=`<div class="detail-layout"><div>${cardHTML(c)}</div><div><div class="eyebrow">${p[1]} · ${p[2]}</div><h2 style="margin:5px 0">${p[0]}</h2><p class="muted">${c.rarity||p[4]} · 等级 ${lv+1} · 综合评分 ${ovr}</p><div class="detail-stats">${labels.map((x,i)=>`<div class="detail-stat"><span class="muted">${x}</span><b>${vals[i]}</b></div>`).join('')}</div><p class="detail-note">综合评分以历代 NBA 2K 公开评分资料为参考；已核实版本采用对应版本评分，其余版本为游戏平衡估算，不冒充官方原始评分。球员照片按本人匹配，历史时期专属照片将逐步补齐。训练等级会提升综合评分。</p>${PLAYER_PHOTOS[p[6]||p[0]]?`<p class="detail-note">照片署名：${PLAYER_PHOTOS[p[6]||p[0]].credit} · <a href="${PLAYER_PHOTOS[p[6]||p[0]].source}" target="_blank" rel="noopener" style="color:#8edcff">查看原始图片与许可</a></p>`:''}<div class="action-row"><button onclick="trainPlayer('${c.uid||''}')">训练升级 · 🪙 ${250*(lv+1)}</button></div><p class="detail-note">最高训练等级 +5。升级消耗金币。</p></div></div>`;
+ document.getElementById('detail').classList.add('show');
+}
+function trainPlayer(uid){
+ let c=state.owned.find(x=>String(x.uid)===String(uid));if(!c)return alert('这名球员不在你的收藏中。');
+ let lv=c.level||0;if(lv>=5)return alert('已达到最高训练等级！');
+ let cost=250*(lv+1);if(state.coins<cost)return alert('金币不足！');
+ state.coins-=cost;c.level=lv+1;save();showPlayerDetail(encodeURIComponent(c.id),c.uid);
+}
+
+function renderCollection(filter){let list=ownedPlayers().slice().reverse().filter(c=>filter==='全部'||c.rarity===filter);document.getElementById('collectionCount').textContent=`${list.length} 张`;document.getElementById('collectionGrid').innerHTML=list.length?list.map(c=>cardHTML(c)).join(''):'<div class="empty">还没有符合条件的球员，去招募中心试试手气吧！</div>'}
+function lineupMetrics(){let list=ownedPlayers(),chosen=POS.map(pos=>list.find(x=>String(x.uid)===String(state.lineup[pos]))).filter(Boolean);let raw=chosen.reduce((a,p)=>a+getOVR(p),0),teams={};chosen.forEach(p=>teams[p.data[1]]=(teams[p.data[1]]||0)+1);let pairs=Object.values(teams).reduce((a,n)=>a+n*(n-1)/2,0);return {chosen,raw,chemistry:Math.min(40,pairs*8),total:raw+Math.min(40,pairs*8),teams}}
+function renderLineup(){let box=document.getElementById('lineupGrid'),list=ownedPlayers();box.innerHTML=POS.map(pos=>{let chosen=state.lineup[pos],p=chosen&&list.find(x=>String(x.uid)===String(chosen));return `<div class="slot"><div class="muted">${pos}</div>${p?portraitHTML(p.data):'<div class="avatar">🏀</div>'}<strong>${p?p.data[0]:'空缺位置'}</strong><small>${p?getOVR(p)+' OVR':'选择球员'}</small><select onchange="setLineup('${pos}',this.value)"><option value="">— 选择球员 —</option>${list.map(x=>`<option value="${x.uid}" ${String(chosen)===String(x.uid)?'selected':''}>${x.data[0]} · ${x.rarity}</option>`).join('')}</select></div>`}).join('');let m=lineupMetrics();document.getElementById('lineupScore').innerHTML=`球队评分：${m.total} <span class="lineup-bonus">基础 ${m.raw} + 默契 ${m.chemistry}</span>`;document.getElementById('teamPower').textContent=m.total}
+
+function setLineup(pos,uid){state.lineup[pos]=uid;save();renderLineup()}
+const TASKS=[['pull1','完成一次招募','进行任意一次招募',100,0],['collect3','收藏三名球员','累计拥有至少三名球员',200,10],['epic','获得一名史诗或以上球员','收藏一名史诗、传奇或殿堂球员',300,15]];
+function renderTasks(){let today=new Date().toLocaleDateString();if(state.taskDay!==today){state.tasks={};state.taskDay=today;save()}let owned=ownedPlayers();document.getElementById('taskList').innerHTML=TASKS.map(t=>{let done=t[0]==='pull1'?state.pulls>0:t[0]==='collect3'?owned.length>=3:owned.some(x=>RANK[x.rarity]>=3);let claimed=state.tasks[t[0]];return `<div class="task"><div><b>${t[1]}</b><p>${t[2]} · 奖励 ${t[3]} 金币 ${t[4]?'+ '+t[4]+' 钻石':''}</p></div><button ${!done||claimed?'disabled':''} onclick="claimTask('${t[0]}',${t[3]},${t[4]})">${claimed?'已领取':done?'领取奖励':'未完成'}</button></div>`}).join('')}
+function claimTask(id,coin,gem){if(state.tasks[id])return;state.tasks[id]=true;state.coins+=coin;state.gems+=gem;save();renderTasks()}
+function claimAll(){TASKS.forEach(t=>{let done=t[0]==='pull1'?state.pulls>0:t[0]==='collect3'?ownedPlayers().length>=3:ownedPlayers().some(x=>RANK[x.rarity]>=3);if(done&&!state.tasks[t[0]]){state.tasks[t[0]]=true;state.coins+=t[3];state.gems+=t[4]}});save();renderTasks()}
+function makeMarket(){let day=new Date().toLocaleDateString();if(state.marketDay!==day||!state.market.length){state.marketDay=day;state.market=DB.filter(p=>['稀有','史诗','传奇'].includes(p[4])).sort(()=>Math.random()-.5).slice(0,4).map(p=>({id:p[0],price:p[4]==='传奇'?1600:p[4]==='史诗'?850:450}))}}
+function renderMarket(){makeMarket();document.getElementById('marketGrid').innerHTML=state.market.map(m=>{let p=player(m.id);return `<div class="panel market-item">${cardHTML({id:m.id,rarity:p[4]})}<div style="flex:1"><b>${p[0]}</b><p class="muted">${p[1]} · ${p[2]} · OVR ${p[3]}</p><p>🪙 ${m.price}</p><button onclick="buyMarket('${m.id}')">购买</button></div></div>`}).join('')}
+function buyMarket(id){let m=state.market.find(x=>x.id===id);if(!m||state.coins<m.price)return alert('金币不足！');state.coins-=m.price;state.owned.push({id,uid:Date.now()+Math.random(),rarity:player(id)[4],acquired:Date.now(),level:0});save();renderMarket();alert('购买成功！球员已加入收藏图鉴。')}
+function exportSave(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NBA_Fantasy_Collector_Save.json';a.click();URL.revokeObjectURL(a.href)}
+function resetGame(){if(confirm('确定删除本地存档并重新开始吗？')){localStorage.removeItem('nbaFCsave');state=fresh();save();location.reload()}}
+
+const ARENA_TEAMS=['洛杉矶烈焰','纽约风暴','波士顿铁壁','芝加哥公牛团','金州先锋','迈阿密热浪','达拉斯星舰','凤凰城烈日','费城巨塔','丹佛高原'];
+function arenaReset(){let day=new Date().toLocaleDateString();if(state.arenaDay!==day){state.arenaDay=day;state.arenaPlayed=0;state.opponentPower=360+Math.floor(Math.random()*111);state.opponentName=ARENA_TEAMS[Math.floor(Math.random()*ARENA_TEAMS.length)];}}
+function refreshOpponent(){arenaReset();state.opponentPower=350+Math.floor(Math.random()*131);state.opponentName=ARENA_TEAMS[Math.floor(Math.random()*ARENA_TEAMS.length)];save();renderArena()}
+function renderArena(){arenaReset();let m=lineupMetrics();document.getElementById('arenaPlayed').textContent=(state.arenaPlayed||0)+' / 3';document.getElementById('arenaWins').textContent=state.arenaWins||0;document.getElementById('arenaPower').textContent=m.total;document.getElementById('opponentName').textContent=state.opponentName||'城市挑战者';document.getElementById('opponentPower').textContent=state.opponentPower||400;document.getElementById('arenaButton').disabled=(state.arenaPlayed||0)>=3||m.chosen.length!==5;let last=state.lastArena&&state.lastArena.date===state.arenaDay?state.lastArena:null;document.getElementById('arenaResult').textContent=last?`上场结果：${last.win?'胜利':'失败'} · ${last.score} : ${last.opponent}。${m.chosen.length===5?'可以继续挑战！':'请补齐阵容。'}`:m.chosen.length===5?`阵容已就绪：基础战力 ${m.raw}，球队默契 +${m.chemistry}。准备迎战！`:`还差 ${5-m.chosen.length} 个位置未配置。请先前往梦幻阵容安排完整首发。`;}
+function playArena(){arenaReset();let m=lineupMetrics();if(m.chosen.length!==5)return alert('请先配置完整的五人阵容！');if((state.arenaPlayed||0)>=3)return alert('今日挑战次数已用完，请明天再来！');let opponent=state.opponentPower||400;let swing=Math.floor(Math.random()*81)-40;let score=m.total+swing;let win=score>=opponent;state.arenaPlayed=(state.arenaPlayed||0)+1;if(win){state.arenaWins=(state.arenaWins||0)+1;state.coins+=250;state.gems+=5}else state.coins+=60;let margin=score-opponent;let msg=win?`🏆 胜利！你的球队以 ${score} : ${opponent} 击败了 ${state.opponentName}。获得 250 金币 + 5 钻石！`:`惜败！你的球队以 ${score} : ${opponent} 不敌 ${state.opponentName}。获得 60 金币参与奖。`;state.lastArena={date:state.arenaDay,win,score,opponent,margin};save();renderArena();document.getElementById('arenaResult').innerHTML=`<b>${win?'🏆 比赛胜利':'比赛结束'}</b><br>${msg}<br><span class="muted">阵容基础战力 ${m.raw} · 默契加成 ${m.chemistry} · 临场发挥 ${swing>=0?'+':''}${swing}</span>`;if((state.arenaPlayed||0)<3){state.opponentPower=350+Math.floor(Math.random()*131);state.opponentName=ARENA_TEAMS[Math.floor(Math.random()*ARENA_TEAMS.length)];localStorage.setItem('nbaFCsave',JSON.stringify(state));document.getElementById('opponentName').textContent=state.opponentName;document.getElementById('opponentPower').textContent=state.opponentPower;}}
+const ACHIEVEMENTS=[['collector5','初露锋芒','累计收藏 5 张球员卡',()=>state.owned.length,5,120],['collector20','收藏达人','累计收藏 20 张球员卡',()=>state.owned.length,20,350],['pull30','卡包爱好者','累计招募 30 次',()=>state.pulls,30,250],['legend1','传奇降临','拥有至少 1 张传奇或殿堂卡',()=>state.owned.filter(x=>(RANK[x.rarity]||0)>=4).length,1,500],['arena5','竞技新星','累计赢得 5 场竞技挑战',()=>state.arenaWins||0,5,300]];
+function dailyCheckin(){let day=new Date().toLocaleDateString();if(state.checkinDay===day)return alert('今天已经签到过啦！');let yesterday=new Date(Date.now()-86400000).toLocaleDateString();state.checkinStreak=state.checkinDay===yesterday?(state.checkinStreak||0)+1:1;state.checkinDay=day;let d=state.checkinStreak;let coin=150+Math.min(d,7)*25,gem=d%7===0?10:2,shard=10+Math.min(d,7)*2;state.coins+=coin;state.gems+=gem;state.shards=(state.shards||0)+shard;save();renderClub();alert(`签到成功！连续 ${d} 天，获得 ${coin} 金币、${gem} 钻石、${shard} 碎片。`)}
+function exchangePlayer(rarity,cost){if((state.shards||0)<cost)return alert('球员碎片不足！');let pool=DB.filter(p=>p[4]===rarity);if(!pool.length)return alert('当前没有可兑换球员。');state.shards-=cost;let p=pool[Math.floor(Math.random()*pool.length)];let c={id:p[0],uid:Date.now()+Math.random(),rarity:p[4],acquired:Date.now(),level:0};addPlayer(c);save();renderClub();showReveal([c]);}
+function renderClub(){document.getElementById('shards').textContent=state.shards||0;document.getElementById('streak').textContent=(state.checkinStreak||0)+' 天';let today=new Date().toLocaleDateString(),btn=document.getElementById('checkinBtn');btn.disabled=state.checkinDay===today;btn.textContent=state.checkinDay===today?'今日已签到':'领取今日签到';document.getElementById('achievementList').innerHTML=ACHIEVEMENTS.map(a=>{let v=a[3](),done=v>=a[4],claimed=!!state.achievements[a[0]];return `<div class="achievement"><b>🏅 ${a[1]}</b><p class="muted">${a[2]}</p><div class="progress"><span style="width:${Math.min(100,v/a[4]*100)}%"></span></div><div class="row" style="display:flex;justify-content:space-between;align-items:center"><small>${Math.min(v,a[4])} / ${a[4]} · 奖励 ${a[5]} 金币</small><button ${!done||claimed?'disabled':''} onclick="claimAchievement('${a[0]}',${a[5]})">${claimed?'已领取':done?'领取':'未完成'}</button></div></div>`}).join('')}
+function claimAchievement(id,reward){if(state.achievements[id])return;let a=ACHIEVEMENTS.find(x=>x[0]===id);if(!a||a[3]()<a[4])return;state.achievements[id]=true;state.coins+=reward;save();renderClub()}
+function renderAll(){document.getElementById('coins').textContent=state.coins;document.getElementById('gems').textContent=state.unlimitedGems?'∞':state.gems;document.getElementById('level').textContent=1+Math.floor(state.owned.length/10);document.getElementById('ownedCount').textContent=state.owned.length;document.getElementById('pullCount').textContent=state.pulls;document.getElementById('pityText').textContent=`当前传奇保底进度：${state.pity} / 30`;let best=state.owned.reduce((a,x)=>Math.max(a,RANK[x.rarity]||0),0);document.getElementById('bestRarity').textContent=Object.keys(RANK).find(k=>RANK[k]===best)||'—';let recent=ownedPlayers().slice(-4).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(c=>cardHTML(c)).join(''):'<div class="empty">你的第一张球员卡正在等待开启。</div>';renderLineup();if(document.getElementById('arena')?.classList.contains('active'))renderArena();if(document.getElementById('club')?.classList.contains('active'))renderClub()}
+function resetGame(){if(confirm('确定删除本地存档并重新开始吗？')){localStorage.removeItem('nbaFCsave');state=fresh();save();location.reload()}}
+// 扩展至 2000 名真实 NBA 球员：数据来源为公开的 Basketball-Reference 球员索引整理 CSV。
+// 扩展球员只使用可确认的姓名、NBA 生涯年份和位置；缺少 2K 历史评分时采用明确标注的游戏估值。
+const ACTIVE_CANDIDATES=new Set(['Stephen Curry','LeBron James','Kevin Durant','Giannis Antetokounmpo','Nikola Jokic','Luka Doncic','Jayson Tatum','Joel Embiid','Damian Lillard','Anthony Edwards','Shai Gilgeous-Alexander','Victor Wembanyama','Kyrie Irving','Jaylen Brown','Devin Booker','Donovan Mitchell','Ja Morant','Trae Young','Tyrese Haliburton','Paolo Banchero','Chet Holmgren','Jalen Brunson','DeAaron Fox','Bam Adebayo','Zion Williamson','Franz Wagner','LaMelo Ball','Scottie Barnes','Desmond Bane','Jarrett Allen','Evan Mobley','Cade Cunningham','Tyrese Maxey','Jamal Murray','Jrue Holiday','Jalen Williams','Alperen Sengun','Domantas Sabonis','Karl-Anthony Towns','Anthony Davis','Kawhi Leonard','Paul George','James Harden','Russell Westbrook','Jimmy Butler','Rudy Gobert','Draymond Green','Klay Thompson','Chris Paul','Derrick Rose','Deandre Ayton','Mikal Bridges','Brandon Ingram','Jaren Jackson Jr.','Darius Garland','LaMelo Ball']);
+function parseCSVLine(line){let out=[],cur='',q=false;for(let i=0;i<line.length;i++){let ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out}
+function stableRating(name,from,to){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;let longevity=Math.min(5,Math.max(0,(Number(to)-Number(from))/5));return Math.max(70,Math.min(88,72+(h%12)+Math.floor(longevity/2)))}
+async function loadExpandedPlayers(){const status=document.getElementById('playerDatabaseCount');try{const urls=['https://raw.githubusercontent.com/ricky1435/NBA-Reference-Scraper/main/nba_players.csv','https://cdn.jsdelivr.net/gh/ricky1435/NBA-Reference-Scraper@main/nba_players.csv'];let response=null;for(const u of urls){try{response=await fetch(u,{cache:'force-cache'});if(response.ok)break}catch(e){response=null}}if(!response||!response.ok)throw new Error('球员名单暂时无法连接');const csv=await response.text();const lines=csv.split(/\r?\n/);const seen=new Set(DB.map(p=>String(p[0]).toLowerCase().replace(/\s+/g,' ').trim()));const additions=[];const now=2026;for(let i=1;i<lines.length&&seen.size<2000;i++){if(!lines[i].trim())continue;const c=parseCSVLine(lines[i]);const name=(c[1]||'').replace(/\s*\*+$/,'').trim();if(!name)continue;const key=name.toLowerCase().replace(/\s+/g,' ').trim();if(seen.has(key))continue;const from=Number(c[2])||0,to=Number(c[3])||from;const posRaw=(c[4]||'').toUpperCase();let pos=posRaw.includes('C')?'C':posRaw.includes('F')?'SF':'PG';if(posRaw.includes('G')&&posRaw.includes('F'))pos='SF';else if(posRaw.includes('G'))pos='SG';const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=ovr>=86?'史诗':ovr>=82?'稀有':'普通';const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`]);seen.add(key)}DB.push(...additions);status.textContent=`已载入 ${seen.size.toLocaleString()} 名不同球员（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 03 · PLAYER DATABASE '+seen.size.toLocaleString();makeMarket();renderAll()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 名；联网扩展名单未能载入。请联网后刷新以载入 2000 人数据库。`;}}
+async function loadPhotoCoverage(){
+ const status=document.getElementById('playerDatabaseCount');
+ const unique=[...new Map(DB.map(p=>[String(p[6]||p[0]).trim(),p])).values()];
+ const candidates=unique.filter(p=>!PLAYER_PHOTOS[p[6]||p[0]]).slice(0,Math.max(0,500-Object.keys(PLAYER_PHOTOS).length));
+ let found=0,done=0,index=0;const total=candidates.length;
+ async function worker(){while(index<total){const p=candidates[index++],name=p[6]||p[0];try{const url='https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replace(/ /g,'_'));const res=await fetch(url,{headers:{'accept':'application/json'},cache:'force-cache'});if(res.ok){const data=await res.json();const img=data.originalimage?.source||data.thumbnail?.source;if(img&&/^https:\/\//.test(img)){PLAYER_PHOTOS[name]={url:img,credit:'Wikipedia · '+(data.title||name),source:data.content_urls?.desktop?.page||('https://en.wikipedia.org/wiki/'+encodeURIComponent(name.replace(/ /g,'_')))};found++}}}catch(e){}done++;if(done%20===0||done===total){status.textContent=`真实照片链接补充中：已检查 ${done}/${total} 位新增球员，成功匹配 ${found} 张；不匹配者保留中性占位，不使用 AI 头像。`}}}
+ await Promise.all(Array.from({length:8},()=>worker()));
+ const totalPhotos=Object.keys(PLAYER_PHOTOS).length;
+ status.textContent=`球员数据库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 人；当前有 ${totalPhotos.toLocaleString()} 位不同球员配置真实照片链接。本轮检查 ${done} 人，新增匹配 ${found} 张。部分图片需联网加载，未匹配球员不会显示虚构头像。`;
+ renderAll();
+}
+document.title='NBA 梦幻收藏家 V2.5';document.querySelector('footer').innerHTML=document.querySelector('footer').innerHTML.replaceAll('V2.4','V2.5');
+document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 03 · PLAYER DATABASE '+new Set(DB.map(p=>p[0])).size;arenaReset();renderAll();loadExpandedPlayers().then(()=>loadPhotoCoverage());
+</script>
+</body></html>
