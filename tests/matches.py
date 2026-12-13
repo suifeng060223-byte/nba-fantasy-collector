@@ -140,7 +140,7 @@ with sync_playwright() as pw:
     fixed_win(1,0)
     assert js('[state.coins,state.gems,state.matches.wins[5]]')==[4300,81,1004]
     js("""() => {
-      localStorage.setItem(GAME_MODE_KEY,'test');
+      sessionStorage.setItem(SESSION_KEY,ACCESS_HASH);
       localStorage.setItem('nbaFCsave_test_v34',JSON.stringify({...fresh(),owned:state.owned,lineup:state.lineup}))
     }""")
     reload()
@@ -148,7 +148,7 @@ with sync_playwright() as pw:
     click('go:0')
     fixed_win(10,20)
     assert js('state.coins===1900&&state.gems===126')
-    js("localStorage.setItem(GAME_MODE_KEY,'normal')")
+    js("sessionStorage.removeItem(SESSION_KEY)")
     reload()
     assert js('state.coins===4300&&state.gems===81&&state.matches.stars[0]===3&&state.pulls===32')
     # Recreate pre-bonus history and a week one win short of the chest.

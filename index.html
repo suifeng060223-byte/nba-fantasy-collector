@@ -158,7 +158,12 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 .lineup .slot{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:10px;overflow:hidden}.slot-position{font-weight:900;color:#bcd4ef}.lineup-photo{width:100%;height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:#0b1829}.lineup-photo .portrait,.lineup-photo .portrait.real-photo{width:100%;height:100%!important;margin:0;background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important;border:0;box-shadow:none!important}.lineup-photo .portrait.action-photo{background-size:contain!important}.lineup-empty{font-size:45px}.lineup .slot strong{font-size:13px;line-height:1.3;overflow-wrap:anywhere}.lineup .slot select{min-width:0;font-size:12px;white-space:nowrap}
 @media(max-width:600px){#marketGrid,.sell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market-product{padding:9px;gap:9px}.market-card-art .card{min-height:215px;padding:8px}.market-card-art .card .portrait,.market-card-art .card .portrait.real-photo{height:98px!important}.market-card-art .card .name{font-size:13px;overflow-wrap:anywhere}.market-card-art .card .edition-tag{font-size:8px}.market-card-art .card .series{display:none}.market-product-info b{font-size:13px}.market-product-info span{font-size:11px}.market-price{font-size:16px}.sell-item{grid-template-columns:minmax(0,1fr);padding:9px}.sell-select{grid-column:auto}.sell-card{width:100%;max-width:180px;margin:auto}.sell-info{text-align:center;gap:7px}.lineup-photo{height:125px}.lineup .slot:last-child .lineup-photo{height:170px}}
 @media(max-width:360px){#marketGrid,.sell-grid{grid-template-columns:1fr}.market-card-art{max-width:210px}}
-</style><style>.mode-switch{display:flex;align-items:center;gap:6px}.mode-switch select{background:#14243a;color:#fff;border:1px solid #557092;border-radius:9px;padding:7px;font-weight:700;max-width:125px}.mode-notice{padding:7px 18px;text-align:center;font-size:12px;background:#11233b;color:#c9d7ed}.mode-notice.test{background:#3a244d;color:#f5d5ff;border-bottom:1px solid #a778cf}@media(max-width:420px){.mode-switch label{display:none}.mode-switch select{max-width:105px;padding:5px}}</style><style>
+</style><style>#codeDialog{width:min(340px,90vw);background:#101d33;color:#fff;border:1px solid #425573;border-radius:18px;padding:22px}
+#codeDialog::backdrop{background:#020815cc}
+#codeDialog input{display:block;width:100%;box-sizing:border-box;margin:16px 0 6px;padding:12px;font-size:16px;background:#081426;color:white;border:1px solid #557092;border-radius:10px}
+#codeError{color:#ffbf91;min-height:1.6em;font-size:14px}
+#codeButton{color:#ffda77;cursor:pointer}
+.mode-notice{padding:7px 18px;text-align:center;font-size:12px;background:#11233b;color:#c9d7ed}.mode-notice.test{background:#3a244d;color:#f5d5ff;border-bottom:1px solid #a778cf}</style><style>
 .portrait.real-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 .detail-layout .photo-source{overflow-wrap:anywhere}
 #doorStage .door-frame{height:min(62dvh,430px);min-height:0}
@@ -328,7 +333,15 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 <link rel="stylesheet" href="matches/matches.css?v=4.1">
 </head>
 <body>
-<header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><div class="pill mode-switch"><label for="gameModeSelect">🎮 模式</label><select id="gameModeSelect" onchange="switchGameMode(this.value)"><option value="normal">正常模式</option><option value="test">测试模式</option></select></div><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header><div id="modeNotice" class="mode-notice"></div>
+<header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><button class="pill" id="codeButton" onclick="openCodeEntry()">输入代码</button><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header>
+<dialog id="codeDialog" aria-labelledby="codeTitle">
+ <form id="codeForm" autocomplete="off">
+  <label for="codeInput" id="codeTitle">输入代码</label>
+  <input id="codeInput" type="password" required maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+  <div id="codeError" role="alert"></div>
+  <div class="action-row"><button type="button" class="secondary" onclick="document.getElementById('codeDialog').close()">取消</button><button id="codeSubmit">确认</button></div>
+ </form>
+</dialog><div id="modeNotice" class="mode-notice"></div>
 <main>
 <section class="hero"><div class="eyebrow">FANTASY COLLECTOR · SEASON 01</div><h1>打造你的传奇阵容</h1><p>收集篮球巨星，组建梦幻五人组。开启球员卡包，解锁稀有卡面，挑战每日任务，成为终极收藏家。</p><div class="action-row"><button onclick="switchTab('recruit')">立即招募</button><button class="secondary" onclick="switchTab('lineup')">组建阵容</button></div></section>
 <nav>
@@ -342,7 +355,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 </section>
 <section id="recruit" class="view">
 <div class="section-head"><h2>球员招募</h2><span class="muted">每抽独立随机 · 无保底</span></div>
-<div class="grid"><div class="panel"><div class="muted">普通招募</div><div class="stat">🪙 100</div><p class="muted">单抽消耗 100 金币</p><button onclick="pull(1,'coin')">招募一次</button></div><div class="panel"><div class="muted">高级招募</div><div class="stat">💎 10</div><p class="muted">单抽消耗 10 钻石</p><button onclick="pull(1,'gem')">招募一次</button></div><div class="panel"><div class="muted">十连招募</div><div class="stat">💎 90</div><p class="muted">十连优惠，十张卡分别独立随机，不设保底。正常：55/25/15/3/1.8/0.2%；测试：10/15/20/25/20/10%（普通至GOAT）</p><button onclick="pull(10,'ten')">十连招募</button></div></div>
+<div class="grid"><div class="panel"><div class="muted">普通招募</div><div class="stat">🪙 100</div><p class="muted">单抽消耗 100 金币</p><button onclick="pull(1,'coin')">招募一次</button></div><div class="panel"><div class="muted">高级招募</div><div class="stat">💎 10</div><p class="muted">单抽消耗 10 钻石</p><button onclick="pull(1,'gem')">招募一次</button></div><div class="panel"><div class="muted">十连招募</div><div class="stat">💎 90</div><p class="muted">十连优惠，十张卡分别独立随机，不设保底。<span id="packRates">55/25/15/3/1.8/0.2%</span>（普通至GOAT）</p><button onclick="pull(10,'ten')">十连招募</button></div></div>
 <div class="pack"><div class="pack-art">🎴</div><h3>ALL-STAR PLAYER PACK</h3><p>六档稀有度独立随机，每次抽卡概率固定，不设累计抽数保底。想稳定升级收藏，可使用阵容交换。</p></div>
 <div class="section-head"><h2>稀有度概率</h2></div><div class="panel"><p>普通 55%　稀有 25%　史诗 15%　传奇 3%　殿堂 1.8%　GOAT 0.2%</p><div class="muted">所有卡包统一概率。每抽独立随机；单抽、十连均无保底。</div></div>
 </section>
@@ -1205,12 +1218,58 @@ function cleanLineup(){
   notice.textContent='已根据球员和位置调整旧阵容。'+(removed.length?'已下阵：'+removed.join('、')+'。卡牌仍在收藏中。':'');
  }
 }
-const GAME_MODE_KEY='nbaFC_gameMode_v34';
-let gameMode=localStorage.getItem(GAME_MODE_KEY)==='test'?'test':'normal';
+// A local UI gate only. Never trust the legacy persistent mode flag.
+const ACCESS_HASH='36367f4018b763081aef552b414765bf123c1ef2c32b3a9901da95d9c526a47f';
+const SESSION_KEY='nbaFC_session_v4';
+const gameMode=sessionStorage.getItem(SESSION_KEY)===ACCESS_HASH?'test':'normal';
 const isTestMode=()=>gameMode==='test';
 const saveKey=()=>isTestMode()?'nbaFCsave_test_v34':'nbaFCsave';
-function switchGameMode(next){if(next===gameMode)return;const message=next==='test'?'进入测试模式？测试卡牌和资源与正常模式完全隔离，不会进入正式存档。':'返回正常模式？测试模式获得的球员不会带入正常模式。';if(!confirm(message)){document.getElementById('gameModeSelect').value=gameMode;return;}localStorage.setItem(GAME_MODE_KEY,next);location.reload();}
-function renderModeUI(){const sel=document.getElementById('gameModeSelect'),notice=document.getElementById('modeNotice');if(sel)sel.value=gameMode;if(notice){notice.classList.toggle('test',isTestMode());notice.textContent=isTestMode()?'🧪 测试模式 · 金币和钻石无限 · 高稀有爆率提升 · 独立测试存档':'🏆 正常模式 · 原始爆率 · 正常消耗资源 · 独立正式存档';}}
+const codeDialog=document.getElementById('codeDialog');
+const codeInput=document.getElementById('codeInput');
+const codeError=document.getElementById('codeError');
+function openCodeEntry(){
+ if(isTestMode()){
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+  return;
+ }
+ codeError.textContent='';
+ codeInput.value='';
+ codeDialog.showModal();
+}
+codeDialog.onclose=()=>{codeInput.value=''};
+document.getElementById('codeForm').onsubmit=async event=>{
+ event.preventDefault();
+ const button=document.getElementById('codeSubmit');
+ if(button.disabled)return;
+ button.disabled=true;
+ codeError.textContent='';
+ const input=codeInput.value;
+ try{
+  const bytes=new TextEncoder().encode(input.trim().toUpperCase());
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  if(!codeDialog.open||input!==codeInput.value)return;
+  const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hash!==ACCESS_HASH){
+   codeError.textContent='代码无效，请重新输入';
+   codeInput.value='';
+   codeInput.focus();
+   return;
+  }
+  sessionStorage.setItem(SESSION_KEY,hash);
+  codeDialog.close();
+  location.reload();
+ }catch{
+  codeError.textContent='验证失败，请使用 HTTPS 打开并允许网站存储';
+ }finally{button.disabled=false}
+};
+function renderModeUI(){
+ document.getElementById('codeButton').textContent=isTestMode()?'退出测试':'输入代码';
+ document.getElementById('packRates').textContent=isTestMode()?'10/15/20/25/20/10%':'55/25/15/3/1.8/0.2%';
+ const notice=document.getElementById('modeNotice');
+ notice.classList.toggle('test',isTestMode());
+ notice.textContent=isTestMode()?'🧪 测试模式 · 金币和钻石无限 · 高稀有爆率提升 · 独立测试存档':'🏆 正常模式 · 原始爆率 · 正常消耗资源 · 独立正式存档';
+}
 let state=load();
 state.owned.forEach(normalizeCard);state.market=(state.market||[]).filter(m=>{const p=player(m.id);return p&&rarityByOVR(p[3])===m.rarity});cleanLineup();
 new MutationObserver(observePortraits).observe(document.body,{childList:true,subtree:true});
