@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080f1e">
-<title>NBA 梦幻收藏家 V4.3</title>
+<title>NBA 梦幻收藏家 V4.4</title>
 <style>
 :root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -331,7 +331,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 }
 </style>
 <link rel="stylesheet" href="matches/matches.css?v=4.1">
-<link rel="stylesheet" href="features/game.css?v=43">
+<link rel="stylesheet" href="features/game.css?v=44">
 </head>
 <body>
 <header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><button class="pill" id="codeButton" onclick="openCodeEntry()">输入代码</button><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header>
@@ -367,7 +367,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 <section id="album" class="view"></section>
 <section id="matches" class="view"></section>
 <section id="lineup" class="view">
-<div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员只能出任主位置或允许的备选位置，每名球员只能上阵一次，不同赛季、球队及重复卡不能同时上阵。换位置请先下阵。默认按评分从低到高排列。</p><div class="action-row"><button onclick="recommend()">一键推荐首发</button><button class="secondary" onclick="firstGame()">历史征服首战</button></div><div id="lineupNotice" role="status"></div><div id="lineupFilters" class="panel" style="margin:10px 0"></div><div id="lineupGrid" class="lineup"></div><div id="pairings"></div></div>
+<div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员只能出任主位置或允许的备选位置，每名球员只能上阵一次，不同赛季、球队及重复卡不能同时上阵。换位置请先下阵。默认按评分从低到高排列。</p><div class="action-row"><button onclick="recommend()">一键推荐首发</button><button class="secondary" onclick="firstGame()">历史征服首战</button></div><div class="action-row"><input maxlength="18" id="teamName" placeholder="输入球队名称" aria-label="球队名称"><button id="shareLineup" onclick="Posters.lineup()">生成阵容海报</button></div><div id="lineupNotice" role="status"></div><div id="lineupFilters" class="panel" style="margin:10px 0"></div><div id="lineupGrid" class="lineup"></div><div id="pairings"></div></div>
 </section>
 <section id="tasks" class="view">
 <div class="section-head"><h2>每日挑战</h2><span class="muted">奖励每日重置（本地日期）</span></div><div id="taskList"></div><button class="secondary" onclick="claimAll()">领取所有可领取奖励</button>
@@ -393,7 +393,10 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
 </section>
 <div id="saveWarning" role="alert" hidden></div>
-<footer><button class="secondary" id="lite" onclick="toggleLite()">低性能模式</button> <input type="file" id="backup" accept=".json,application/json" hidden><button class="secondary" onclick="document.getElementById('backup').click()">导入存档</button> <button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V4.3 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
+<dialog id="posterDialog"><div class="action-row"><button class="secondary" onclick="document.getElementById('posterDialog').close()">关闭</button>
+<label><input id="withQR" type="checkbox" checked> 游戏二维码</label><a id="savePNG" download="NBA-FC.png" hidden>保存 PNG</a></div>
+<p class="muted" id="posterStatus" role="status"></p><img hidden alt="海报预览" id="posterImage"></dialog>
+<footer><a class="secondary" href="images/players/manifest.json" target="_blank" rel="noopener">图片署名</a> <button class="secondary" id="lite" onclick="toggleLite()">低性能模式</button> <input type="file" id="backup" accept=".json,application/json" hidden><button class="secondary" onclick="document.getElementById('backup').click()">导入存档</button> <button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V4.4 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
 </main>
 <div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
 <div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-sparks" aria-hidden="true"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
@@ -1410,6 +1413,11 @@ function showPlayerDetail(encoded,uid){
   row.textContent=[f.draft&&f.draft+' 届',f.country,f.teams.join(' / '),f.mvp?'常规赛 MVP':'',f.champ.map(t=>t.year+' 冠军').join(' · ')].filter(Boolean).join(' · ');
   document.querySelector('#detailContent .detail-stats').after(row);
  }
+ if(c.uid&&typeof Posters!=='undefined'){
+  const button=document.createElement('button');
+  button.id='shareCard';button.textContent='生成球星卡海报';button.onclick=()=>Posters.card(c);
+  document.querySelector('#detailContent .action-row').append(button);
+ }
  document.getElementById('detail').classList.add('show');
 }
 function trainPlayer(uid){
@@ -1587,6 +1595,7 @@ setInterval(()=>{if(state.marketRefreshAt&&Date.now()>=state.marketRefreshAt){st
 </script>
 <script src="features/report.js?v=42"></script>
 <script src="matches/engine.js?v=42"></script>
-<script src="matches/ui.js?v=42"></script>
+<script src="matches/ui.js?v=44"></script>
 <script src="features/start.js?v=43"></script>
+<script src="features/posters.js?v=44"></script>
 </body></html>

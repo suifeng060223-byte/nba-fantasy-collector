@@ -7,6 +7,9 @@ from playwright.sync_api import sync_playwright
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
+    def copyfile(self,source,outputfile):
+        try:super().copyfile(source,outputfile)
+        except (BrokenPipeError,ConnectionResetError):pass
 
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -27,6 +30,14 @@ with sync_playwright() as pw:
             page.locator(selector).first.click()
         def ready():
             page.wait_for_function("DB.length>=2028&&localPhotos.size>=951")
+        def poster(button,kind):
+            click(button)
+            page.wait_for_function("!posterImage.hidden&&posterImage.naturalWidth===1080&&posterImage.naturalHeight===1440")
+            fits()
+            if not webkit and width==360:
+                with page.expect_download() as dl:click('#savePNG')
+                dl.value.save_as('/tmp/'+kind+'.png')
+            click('#posterDialog button')
         start=monotonic()
         page.goto(url)
         ready()
@@ -46,6 +57,7 @@ with sync_playwright() as pw:
         print(width,'first game seconds',round(monotonic()-start,2),flush=True)
         fits()
         assert js('state.matches.daily.count===1')
+        poster('[data-op=report]','report')
         assert page.locator('.review').count()==10
         assert page.locator('.review select').first.select_option('9')==['9']
         assert js("state.matches.ballot[0][1]===9")
@@ -63,6 +75,11 @@ with sync_playwright() as pw:
         js('starterGift()')
         assert js('state.owned.length===10&&state.matches.ballot[0][1]===9&&state.matches.daily.count===1&&!document.querySelector("#guideNext")')
         js("switchTab('lineup')")
+        page.fill('#teamName','洛城追梦队')
+        poster('#shareLineup','lineup')
+        js("showPlayerDetail(encodeURIComponent(state.owned[0].id),state.owned[0].uid)")
+        poster('#shareCard','card')
+        js("closeDetail()")
         fits()
         assert js("""() => {
           const c=state.owned.find(c=>!lineupUidSet().has(String(c.uid)));

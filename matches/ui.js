@@ -236,7 +236,7 @@ const Matches=(()=>{
   return `<div class="scoreboard"><div class="eyebrow">${g.done?'FINAL':'● LIVE'}　${clockText(g)}</div>
    <div class="scoreRow"><div><strong>FC</strong>梦幻首发</div><b>${a.points} : ${b.points}</b><div>${logo(t)}${t.name}</div></div>
    <small>${season(t)} · 对手战术 / ${tactics[b.tactic]}</small></div>
-   ${g.done?`<div class="matchNote">${g.result}<p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${!weekly&&a.points>b.points&&index<11?btn('下一关','go:'+(index+1)):''} ${btn('返回赛程','back','secondary')} ${btn('再战一场','again','secondary')}</div>`:
+   ${g.done?`<div class="matchNote">${g.result}<p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${!weekly&&a.points>b.points&&index<11?btn('下一关','go:'+(index+1)):''} ${btn('返回赛程','back','secondary')} ${btn('再战一场','again','secondary')} ${btn('生成战报','report')}</div>`:
    `<div id="matchTactics" class="action-row">${choices()}${btn('快速结束','quick')}${btn(g.paused?'继续':'暂停','pause','secondary')}</div>`}
    <div class="commentary">${g.log.slice(0,g.done?g.log.length:5).map(e=>`<div>${e.side==null?'◆':e.side?t.name:'我方'}　${esc(e.text)}</div>`).join('')||'双方就位，等待开球'}</div>
    ${g.done?reviews(g,t.name,pct):''}
@@ -259,6 +259,15 @@ const Matches=(()=>{
   const op=e.target.closest('[data-op]')?.dataset.op;
   if(!op)return;
   const [cmd,num]=op.split(':');
+  if(cmd==='report'&&game?.done){
+   const [a,b]=game.teams;
+   const margin=a.points-b.points;
+   const n=starsFor(margin,a.players.reduce((sum,p)=>sum+p.ast,0));
+   const t=opponent();
+   const verdict=weekly?rules[index][0]+' · '+(game.result.includes('本周已结束')?'已过期':margin>0?'挑战成功':'挑战未完成'):'历史征服 · 第 '+(index+1)+' 关    '+stars(n);
+   Posters.report(game,season(t)+' '+t.name,verdict);
+   return;
+  }
   if(cmd==='tactic'){
    tactic=Number(num);
    if(game)game.teams[0].tactic=tactic;

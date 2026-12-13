@@ -56,3 +56,10 @@ footer button{margin:4px 0}
 .card.decorated .serial{border-bottom:2px solid #ffcf68}
 .lite *,.lite *:before,.lite *:after{animation:none!important;transition:none!important}
 .lite .door-sparks,.lite .card .foil{display:none}
+#teamName{min-width:0;max-width:100%;padding:10px 12px;background:#081526;color:white;border-radius:9px;border:1px solid #526780;font-size:16px}
+#posterDialog{padding:14px;background:#101a2b;color:#fff;width:min(92vw,515px);border-radius:16px;border:1px solid #41668c;max-height:94dvh}
+#posterDialog::backdrop{background:#020712e6}
+#posterDialog label{display:inline-flex;align-items:center;gap:5px}
+#posterDialog .action-row{align-items:center}
+#posterImage{width:100%;height:auto;border-radius:8px}
+#savePNG,footer a{color:#ffdb7d;text-decoration:underline;font-weight:bold;padding:7px}
