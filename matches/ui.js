@@ -58,10 +58,12 @@ const Matches=(()=>{
   const count=ids.filter(i=>m.wins[i]===shownWeek).length;
   return `<div class="section-head"><h2>比赛中心</h2><span class="muted">${isTestMode()?'测试':'正常'}模式</span></div>
    <div class="action-row">${btn('历史征服','history',weekly?'secondary':'')}${btn('限制阵容挑战','weekly',weekly?'':'secondary')}</div>`+
+  dailyTrack(m)+
   (weekly?`<div class="matchNote">每周一 00:00 UTC 轮换 · 本周 ${count}/3<br>距离轮换 <b id="matchClock">${countdown()}</b></div>
+   ${track('本周全胜宝箱',count,sweep[0],m.sweep===shownWeek?'✓ 已到账':'三项首胜额外获得 '+money(sweep[1],sweep[2]))}
    <div class="chapters">${ids.map(i=>`<article class="panel"><span class="eyebrow">WEEKLY / 0${i+1}</span><h3>${rules[i][0]}</h3><p>${rules[i][1]}</p><p>${m.wins[i]===shownWeek?'✓ 已获首胜奖励':'本周首胜 · 500 金币 + 5 钻石'}</p>${btn('配置挑战阵容','go:'+i)}</article>`).join('')}</div>`:
    `<div class="matchNote">总星数 ${m.stars.reduce((a,b)=>a+(b||0),0)} / 36 · 每颗新星 200 金币 + 2 钻石<br>★ 获胜　★★ 净胜 10 分　★★★ 净胜 10 分且助攻 20 次</div>`+
-   ['王朝序章','世纪交锋','现代巅峰'].map((chapter,k)=>`<h3>第 ${k+1} 章 · ${chapter}</h3><div class="chapters">${classicTeams.slice(k*4,k*4+4).map((t,j)=>{
+   ['王朝序章','世纪交锋','现代巅峰'].map((chapter,k)=>`<h3>第 ${k+1} 章 · ${chapter}</h3>${chapterTrack(m,k)}<div class="chapters">${classicTeams.slice(k*4,k*4+4).map((t,j)=>{
     const i=k*4+j,locked=i>0&&!m.stars[i-1],n=m.stars[i]||0;
     return `<article class="panel ${locked?'locked':''}">${logo(t)}<div class="eyebrow">${season(t)}</div><h3>${t.name}</h3>难度 ${i+1}/12 · <b class="stars">${stars(n)}</b><p>${n===3?'奖励已领完':'剩余 '+(3-n)*200+' 金币 · '+(3-n)*2+' 钻石'}</p>${btn(locked?'🔒 先赢上一关':n?'再次挑战':'查看对阵','go:'+i,'',locked)}</article>`;
    }).join('')}</div>`).join(''));
@@ -95,6 +97,7 @@ const Matches=(()=>{
    <div class="action-row">${btn('动态比赛','live','',!!v.errors.length)}${btn('快速模拟','quick','secondary',!!v.errors.length)}</div>`;
  }
  function render(){
+  root.dataset.day=today();
   root.innerHTML=game?broadcast():index<0?map():preview();
  }
  function start(quick){
@@ -119,24 +122,84 @@ const Matches=(()=>{
   if(quick)finishFast();
   else{render();timer=setInterval(tick,480)}
  }
+ const dailyCount=m=>m.daily?.day===today()?m.daily.count:0;
+ const today=()=>new Date().toISOString().slice(0,10);
+ const prizes=[[6,300,5],[12,600,10]];
+ const sweep=[3,500,10];
+ const money=(coins,gems)=>coins+' 金币'+(gems?' · '+gems+' 钻石':'');
+ const chapterStars=(m,k)=>m.stars.slice(k*4,k*4+4).reduce((sum,n)=>sum+(n||0),0);
+ function track(label,value,max,detail){
+  return `<div class="prizeTrack"><strong>${label}</strong><b>${value} / ${max}</b>
+   <progress value="${value}" max="${max}" aria-label="${label}"></progress><small>${detail}</small></div>`;
+ }
+ function dailyTrack(m){
+  const n=dailyCount(m);
+  return track('每日出赛',n,3,n===3?'✓ 今日 300 金币已到账':'两种模式共享 · 前 3 场每场 100 金币，胜负均可 · UTC 零点刷新');
+ }
+ function chapterTrack(m,k){
+  const n=chapterStars(m,k);
+  return track(n===12?'🏆 章节满星':'章节星奖',n,12,prizes.map(([target,c,g])=>
+   target+' 星 '+(m.bonuses?.[k+':'+target]?'✓ 已领':money(c,g)+(n>=target?'（下场结算）':''))).join('　'));
+ }
  function settle(){
   const g=game;
   if(!g.done||g.result)return;
   const [home,away]=g.teams,margin=home.points-away.points;
-  const earned=starsFor(margin,home.players.reduce((n,p)=>n+p.ast,0));
-  let coins=0;
-  const m=progress();
+  const assists=home.players.reduce((n,p)=>n+p.ast,0);
+  const earned=starsFor(margin,assists),m=progress();
+  const lines=[];
+  let coins=0,gems=0,hint='';
+  function add(label,c,d){
+   lines.push(`<li>${label}<strong>+${money(c,d)}</strong></li>`);
+   coins+=c;gems+=d;
+  }
+  if(weekly&&shownWeek!==weekNumber()){g.result='本周已结束，未发放奖励';return}
+  const count=dailyCount(m);
+  if(count<3){
+   m.daily={day:today(),count:count+1};
+   add('今日出赛 '+(count+1)+'/3',100,0);
+  }
   if(weekly){
-   if(shownWeek!==weekNumber()){g.result='本周已结束，未发放奖励';return}
-   if(earned&&m.wins[index]!==shownWeek){m.wins[index]=shownWeek;coins=500}
+   if(earned&&m.wins[index]!==shownWeek){
+    m.wins[index]=shownWeek;
+    add('挑战首胜',500,5);
+   }
+   const left=weekIds(shownWeek).filter(i=>m.wins[i]!==shownWeek);
+   if(!left.length&&m.sweep!==shownWeek){
+    m.sweep=shownWeek;
+    add('本周全胜宝箱',sweep[1],sweep[2]);
+   }
+   hint=left.length?'再拿 '+left.length+' 项首胜，解锁全胜宝箱':'🏆 本周三项挑战全部完成';
   }else{
    const best=m.stars[index]||0;
-   if(earned>best){m.stars[index]=earned;coins=(earned-best)*200}
+   if(earned>best){
+    const delta=earned-best;
+    m.stars[index]=earned;
+    add('新增 '+delta+' 星',delta*200,delta*2);
+   }
+   m.bonuses??={};
+   for(let k=0;k<3;k++)for(const [target,c,d] of prizes){
+    const key=k+':'+target;
+    if(chapterStars(m,k)>=target&&!m.bonuses[key]){
+     m.bonuses[key]=true;
+     add('第 '+(k+1)+' 章 '+target+' 星',c,d);
+    }
+   }
+   const goal=Math.max(best,earned);
+   const needs=[];
+   if(margin<=0)needs.push('拿下胜利');
+   if(goal>=1&&margin<10)needs.push('净胜 10 分');
+   if(goal>=2&&assists<20)needs.push('送出 20 次助攻');
+   hint='本场净胜 '+margin+' 分 · '+assists+' 助攻<br>'+
+    (goal===3?'🏆 本关已满星':'下一颗星目标 · '+needs.join('、'));
+   if(!best&&earned&&index<11)hint+=' <br>已解锁 '+season(classicTeams[index+1])+' '+classicTeams[index+1].name;
   }
-  g.result=(margin>0?'胜利':'惜败')+(weekly?'':' · '+stars(earned))+
-   (coins?' · +'+coins+' 金币 / +'+coins/100+' 钻石':' · 无新增奖励');
+  const leader=home.players.reduce((a,b)=>a.pts>=b.pts?a:b);
+  g.result=`<div class="prizeResult" role="status"><strong>${earned?'胜利':'再接再厉'} ${weekly?'':stars(earned)}</strong>
+   ${coins?`<div class="payout">已到账　+${money(coins,gems)}</div><ul>${lines.join('')}</ul>`:''}
+   ${!earned?'队内得分王 · '+esc(leader.name)+' '+leader.pts+' 分<br>':''}${hint}</div>`;
   if(coins){
-   state.coins+=coins;state.gems+=coins/100;
+   state.coins+=coins;state.gems+=gems;
    save();
   }
  }
@@ -169,7 +232,7 @@ const Matches=(()=>{
   return `<div class="scoreboard"><div class="eyebrow">${g.done?'FINAL':'● LIVE'}　${clockText(g)}</div>
    <div class="scoreRow"><div><strong>FC</strong>梦幻首发</div><b>${a.points} : ${b.points}</b><div>${logo(t)}${t.name}</div></div>
    <small>${season(t)} · 对手战术 / ${tactics[b.tactic]}</small></div>
-   ${g.done?`<div class="matchNote"><b>${g.result}</b><p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${btn('返回赛程','back')} ${btn('再战一场','again','secondary')}</div>`:
+   ${g.done?`<div class="matchNote">${g.result}<p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${!weekly&&a.points>b.points&&index<11?btn('下一关','go:'+(index+1)):''} ${btn('返回赛程','back','secondary')} ${btn('再战一场','again','secondary')}</div>`:
    `<div id="matchTactics" class="action-row">${choices()}${btn('快速结束','quick')}${btn(g.paused?'继续':'暂停','pause','secondary')}</div>`}
    <div class="commentary">${g.log.slice(0,g.done?g.log.length:5).map(e=>`<div>${e.side==null?'◆':e.side?t.name:'我方'}　${esc(e.text)}</div>`).join('')||'双方就位，等待开球'}</div>
    ${box(a,'梦幻首发')+box(b,t.name)}`;
@@ -195,7 +258,7 @@ const Matches=(()=>{
    clearInterval(timer);if(!game.paused)timer=setInterval(tick,480);
   }
   if(cmd==='history'||cmd==='weekly'){weekly=cmd==='weekly';index=-1}
-  if(cmd==='go')index=Number(num);
+  if(cmd==='go'){game=null;index=Number(num)}
   if(cmd==='back'||cmd==='again'){
    game=null;
    if(cmd==='back'||weekly&&weekNumber()!==shownWeek)index=-1;
@@ -208,7 +271,8 @@ const Matches=(()=>{
  };
  setInterval(()=>{
   const el=document.getElementById('matchClock');
-  if(el){if(weekNumber()!==shownWeek)render();else el.textContent=countdown()}
+  if(index<0&&root.classList.contains('active')&&(weekNumber()!==shownWeek||root.dataset.day!==today()))render();
+  else if(el)el.textContent=countdown()
  },1000);
  return {render,check};
 })();

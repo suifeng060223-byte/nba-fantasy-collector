@@ -42,3 +42,15 @@
  #matches .chapters :is(p,button) {font-size:12px}
  #matches .chapters button {padding:8px 2px}
 }
+#matches .prizeTrack {display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0;padding:12px 15px;border-radius:14px;background:linear-gradient(105deg,#193248,#101a30);font-size:14px}
+#matches .prizeTrack b,#matches .prizeResult strong {color:var(--gold)}
+#matches .prizeTrack progress,#matches .prizeTrack small {grid-column:1/-1;width:100%;accent-color:var(--gold);color:#d2e1f7;line-height:1.6}
+#matches .prizeTrack progress {height:9px}
+#matches .prizeResult>strong {font-size:22px}
+#matches .payout {color:var(--ice);font-weight:bold;font-size:17px}
+#matches .prizeResult ul {padding:8px 0;margin:8px 0;border-block:1px solid #ffffff25}
+#matches .prizeResult li {display:flex;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ #matches .payout {animation:rewardIn .45s ease-out}
+ @keyframes rewardIn {from {transform:translateY(8px);opacity:.2} to {transform:translateY(0);opacity:1}}
+}

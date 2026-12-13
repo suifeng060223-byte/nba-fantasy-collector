@@ -94,7 +94,7 @@ with sync_playwright() as pw:
         reload()
         click('go:0')
         fixed_win(margin,ast)
-        assert js('[state.coins,state.gems,state.matches.stars[0]]') == [2400+200*expected,65+2*expected,expected]
+        assert js('[state.coins,state.gems,state.matches.stars[0]]') == [2400+300*expected,65+2*expected,expected]
     reload()
     assert page.locator('#matches article.locked').count()==10
     assert js("""() => {
@@ -131,14 +131,14 @@ with sync_playwright() as pw:
             assert page.input_value('#matches [data-slot="PG"]')==''
             page.select_option('#matches [data-slot="PG"]','1')
         fixed_win(10,20)
-        assert js('[state.coins,state.gems,state.matches.wins[5]]')==[3500,76,1001]
+        assert js('[state.coins,state.gems,state.matches.wins[5]]')==[3800,76,1001]
     click('back')
     js('window.weekNumber=()=>1004')
     click('weekly')
     click('go:5')
     assert page.input_value('#matches [data-slot="PG"]')=='1'
     fixed_win(1,0)
-    assert js('[state.coins,state.gems,state.matches.wins[5]]')==[4000,81,1004]
+    assert js('[state.coins,state.gems,state.matches.wins[5]]')==[4300,81,1004]
     js("""() => {
       localStorage.setItem(GAME_MODE_KEY,'test');
       localStorage.setItem('nbaFCsave_test_v34',JSON.stringify({...fresh(),owned:state.owned,lineup:state.lineup}))
@@ -147,10 +147,44 @@ with sync_playwright() as pw:
     assert js('isTestMode()&&state.matches.stars.length===0&&!state.matches.wins[5]')
     click('go:0')
     fixed_win(10,20)
-    assert js('state.coins===1800&&state.gems===126')
+    assert js('state.coins===1900&&state.gems===126')
     js("localStorage.setItem(GAME_MODE_KEY,'normal')")
     reload()
-    assert js('state.coins===4000&&state.gems===81&&state.matches.stars[0]===3&&state.pulls===32')
+    assert js('state.coins===4300&&state.gems===81&&state.matches.stars[0]===3&&state.pulls===32')
+    # Recreate pre-bonus history and a week one win short of the chest.
+    js("""() => {
+      state.matches.stars=[3,3,3,2];
+      delete state.matches.bonuses;
+      state.matches.wins={4:1004,6:1004};
+      save();
+    }""")
+    for attempt in range(2):
+        reload()
+        js('window.weekNumber=()=>1004')
+        click('weekly')
+        click('go:5')
+        fixed_win(1,0)
+        fits()
+        assert js('[state.coins,state.gems,state.matches.sweep]')==[5300,96,1004]
+        assert ('本周全胜宝箱' in page.inner_text('.prizeResult')) == (attempt==0)
+    reload()
+    click('go:3')
+    fixed_win(10,20)
+    assert js('[state.coins,state.gems]')==[6400,113]
+    assert '第 1 章 6 星' in page.inner_text('.prizeResult')
+    assert '第 1 章 12 星' in page.inner_text('.prizeResult')
+    fits()
+    click('go:4')
+    js("state.matches.daily.day='2000-01-01'")
+    fixed_win(-4,10)
+    assert '今日出赛 1/3' in page.inner_text('.prizeResult')
+    assert js('[state.coins,state.gems]')==[6500,113]
+    for n in [2,3,3]:
+        reload()
+        click('go:4')
+        fixed_win(-4,10)
+        assert js('[state.coins,state.gems,state.matches.daily.count]')==[6400+100*n,113,n]
     assert not errors, errors
+    print('Reward checks passed')
     print('PASS: 100 games, OT, tactics, rules, saves, rewards, mode isolation, 320/375/1280 layouts')
     browser.close()
