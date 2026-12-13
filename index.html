@@ -161,6 +161,26 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 </style><style>.mode-switch{display:flex;align-items:center;gap:6px}.mode-switch select{background:#14243a;color:#fff;border:1px solid #557092;border-radius:9px;padding:7px;font-weight:700;max-width:125px}.mode-notice{padding:7px 18px;text-align:center;font-size:12px;background:#11233b;color:#c9d7ed}.mode-notice.test{background:#3a244d;color:#f5d5ff;border-bottom:1px solid #a778cf}@media(max-width:420px){.mode-switch label{display:none}.mode-switch select{max-width:105px;padding:5px}}</style><style>
 .portrait.real-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
 .detail-layout .photo-source{overflow-wrap:anywhere}
+#doorStage .door-frame{height:min(62dvh,430px);min-height:0}
+.door-kicker,.door-skip,.door-step{position:absolute;left:50%;transform:translateX(-50%);margin:0;z-index:5}
+.door-kicker{bottom:calc(100% + 12px);width:100%}
+.door-skip{top:calc(100% + 12px);white-space:nowrap}
+#doorStage .door-step{top:50%;transform:translate(-50%,-50%);width:100%;padding:18px 6px;font-size:clamp(21px,5vw,34px);background:linear-gradient(90deg,transparent,#050b19f5 18% 82%,transparent)}
+.door-step small{letter-spacing:3px;margin-bottom:8px}
+#doorStage.goat{background:radial-gradient(ellipse,#245a88,#09182e 55%,#020612)}
+.goat .door-wing{border-color:#b9faff;background:linear-gradient(125deg,#245586,#06152c 45%,#286b92);box-shadow:inset 0 0 40px #72dfff55}
+.goat .door-wing:before{content:'◆';color:#affaff88;text-shadow:0 0 24px #38cfff}
+.goat .door-step,.goat .door-kicker{color:white;text-shadow:0 0 16px #52dfff}
+.goat .door-glow{background:radial-gradient(ellipse,#fff,#40e3ff99 40%,transparent 70%)}
+.goat .door-player{filter:drop-shadow(0 0 26px #6ceaff)}
+.goat .door-frame.open:before{content:'';position:absolute;z-index:-2;width:140vmax;aspect-ratio:1;background:repeating-conic-gradient(transparent 0deg 10deg,#76ddff38 12deg,transparent 15deg);animation:iceRays 25s linear infinite}
+@keyframes iceRays{to{transform:rotate(360deg)}}
+.goat .door-frame.revealed:after{content:'';position:absolute;pointer-events:none;width:68%;aspect-ratio:1;border:3px solid #c2faff;box-shadow:0 0 28px #39beff,inset 0 0 22px #39beff;animation:iceBurst 1.3s ease-out both}
+@keyframes iceBurst{from{transform:rotate(45deg) scale(.4)}to{transform:rotate(45deg) scale(2.4);opacity:0}}
+.goat .door-player .card:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffffaa 50%,transparent 60%);background-size:300% 100%;animation:iceShine 1.3s .4s both}
+@keyframes iceShine{from{background-position:100% 0}to{background-position:0 0}}
+@media(max-height:560px){#doorStage .door-frame{height:56dvh}.door-player{scale:.62}.door-kicker{font-size:10px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){#doorStage *:before,#doorStage *:after{animation:none!important}.goat .door-frame.revealed:after,.goat .door-player .card:after{display:none}}
 </style>
 </head>
 <body>
@@ -977,29 +997,36 @@ function waitDoor(ms){return new Promise(resolve=>{doorTimer=setTimeout(resolve,
 async function startDoorReveal(c){
  let p=player(c.id),stage=document.getElementById('doorStage'),frame=document.getElementById('doorFrame'),step=document.getElementById('doorStep'),hero=document.getElementById('doorPlayer');
  // 先清空球员卡：开门和属性公布阶段绝不提前露出球员照片。
- hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open');
- step.innerHTML='<small>PLAYER DISCOVERED</small>传奇球员即将登场';
+ hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open','revealed');
+ const goat=c.rarity==='GOAT';
+ stage.classList.toggle('goat',goat);
+ const kicker=stage.querySelector('.door-kicker');
+ kicker.textContent=goat?'◆ GOAT · ICE DIAMOND ◆':'NBA DREAM COLLECTOR · LEGENDARY MOMENT';
+ step.hidden=false;
+ step.innerHTML=`<small>PLAYER DISCOVERED</small>${c.rarity} 球员即将登场`;
  await waitDoor(550);frame.classList.add('open');await waitDoor(1050);
  step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(1150);
- step.innerHTML=`<small>TOP ATTRIBUTE</small>最高数据 · 综合评分 ${getOVR(c)}`;await waitDoor(1150);
+ step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;await waitDoor(1150);
  step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(1350);
  // 最后一步才展示完整球员卡与照片。
  hero.innerHTML=cardHTML(c);hero.classList.add('show-player');
- step.innerHTML='<small>PLAYER REVEALED</small>巨星登场！';
- await waitDoor(1750);stage.classList.remove('show');
+ step.hidden=true;frame.classList.add('revealed');
+ kicker.textContent=goat?'◆ GOAT · 冰钻降临 ◆':'巨星登场！';
+ await waitDoor(goat?2600:1750);stage.classList.remove('show');
 }
 function skipDoorReveal(){if(doorTimer){clearTimeout(doorTimer);doorTimer=null;}document.getElementById('doorStage').classList.remove('show');if(doorResolve){doorResolve();doorResolve=null;}}
 function showReveal(got){
- let best=Math.max(...got.map(x=>RANK[x.rarity])),high=best>=4;
- document.getElementById('revealTitle').textContent=high?'✨ 传奇时刻！':'新球员加入';
+ const star=got.reduce((best,c)=>getOVR(c)>getOVR(best)?c:best);
+ const high=RANK[star.rarity]>=4;
+ document.getElementById('revealTitle').textContent=star.rarity==='GOAT'?'◆ GOAT · 冰钻时刻':high?'✨ 传奇时刻！':'新球员加入';
  document.getElementById('revealSub').textContent=high?'发现高稀有度球员！准备迎接你的新巨星。':`本次招募获得 ${got.length} 名球员 · 可上下滑动查看全部卡片`;
  let wrap=document.getElementById('revealCards');wrap.innerHTML='';
  document.getElementById('reveal').classList.add('show');
  const renderCards=()=>{
   if(got.length===1){let c=got[0],p=player(c.id);wrap.innerHTML=`<div class="reveal-card">${cardHTML(c)}</div><div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(c)}</span><span>球队：${p[1]}</span></div>`}
-  else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;let highCard=got.find(c=>RANK[c.rarity]>=4);if(highCard){let p=player(highCard.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(highCard)}</span><span>球队：${p[1]}</span></div>`}}
+  else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;if(high){let p=player(star.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(star)}</span><span>球队：${p[1]}</span></div>`}}
  };
- if(high){let star=got.find(c=>RANK[c.rarity]===5)||got.find(c=>RANK[c.rarity]===4);doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
+ if(high){doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
  else renderCards();
 }
 function closeReveal(){document.getElementById('reveal').classList.remove('show')}
