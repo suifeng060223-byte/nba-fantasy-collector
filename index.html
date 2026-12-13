@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080f1e">
-<title>NBA 梦幻收藏家 V3.12</title>
+<title>NBA 梦幻收藏家 V4.0</title>
 <style>
 :root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -325,13 +325,14 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  .door-sparks{display:none}
 }
 </style>
+<link rel="stylesheet" href="matches/matches.css?v=4">
 </head>
 <body>
 <header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><div class="pill mode-switch"><label for="gameModeSelect">🎮 模式</label><select id="gameModeSelect" onchange="switchGameMode(this.value)"><option value="normal">正常模式</option><option value="test">测试模式</option></select></div><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header><div id="modeNotice" class="mode-notice"></div>
 <main>
 <section class="hero"><div class="eyebrow">FANTASY COLLECTOR · SEASON 01</div><h1>打造你的传奇阵容</h1><p>收集篮球巨星，组建梦幻五人组。开启球员卡包，解锁稀有卡面，挑战每日任务，成为终极收藏家。</p><div class="action-row"><button onclick="switchTab('recruit')">立即招募</button><button class="secondary" onclick="switchTab('lineup')">组建阵容</button></div></section>
 <nav>
-<button class="tab active" data-tab="home" onclick="switchTab('home')">🏠 大厅</button><button class="tab" data-tab="recruit" onclick="switchTab('recruit')">🎁 球员招募</button><button class="tab" data-tab="collection" onclick="switchTab('collection')">📚 收藏图鉴</button><button class="tab" data-tab="lineup" onclick="switchTab('lineup')">🏆 梦幻阵容</button><button class="tab" data-tab="tasks" onclick="switchTab('tasks')">📅 每日任务</button><button class="tab" data-tab="market" onclick="switchTab('market')">🛒 球员市场</button><button class="tab" data-tab="club" onclick="switchTab('club')">💠 收藏中心</button><button class="tab" data-tab="arena" onclick="switchTab('arena')">⚔️ 竞技挑战</button>
+<button class="tab active" data-tab="home" onclick="switchTab('home')">🏠 大厅</button><button class="tab" data-tab="matches" onclick="switchTab('matches')">🏀 比赛</button><button class="tab" data-tab="recruit" onclick="switchTab('recruit')">🎁 球员招募</button><button class="tab" data-tab="collection" onclick="switchTab('collection')">📚 收藏图鉴</button><button class="tab" data-tab="lineup" onclick="switchTab('lineup')">🏆 梦幻阵容</button><button class="tab" data-tab="tasks" onclick="switchTab('tasks')">📅 每日任务</button><button class="tab" data-tab="market" onclick="switchTab('market')">🛒 球员市场</button><button class="tab" data-tab="club" onclick="switchTab('club')">💠 收藏中心</button><button class="tab" data-tab="arena" onclick="switchTab('arena')">⚔️ 竞技挑战</button>
 </nav>
 <section id="home" class="view active">
 <div class="section-head"><h2>收藏家数据</h2><span class="muted">你的赛季进度</span></div><div class="panel" style="margin-bottom:12px"><b>🏀 NBA 全明星数据库</b><div class="muted" id="playerDatabaseCount">正在载入历史球员资料…</div><small class="muted">覆盖退役与现役球员；扩展名单评分为游戏测试估值，不冒充官方 NBA 2K 评分。</small></div>
@@ -348,6 +349,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 <section id="collection" class="view">
 <div class="section-head"><h2>收藏图鉴</h2><span class="muted" id="collectionCount">0 张</span></div><div class="action-row"><button class="secondary" onclick="renderCollection('全部')">全部</button><button class="secondary" onclick="renderCollection('普通')">普通</button><button class="secondary" onclick="renderCollection('稀有')">稀有</button><button class="secondary" onclick="renderCollection('史诗')">史诗</button><button class="secondary" onclick="renderCollection('传奇')">传奇</button><button class="secondary" onclick="renderCollection('殿堂')">殿堂</button><button class="secondary" onclick="renderCollection('GOAT')">GOAT</button></div><div id="collectionFilters" class="panel" style="margin-top:12px"></div><div id="collectionGrid" class="grid" style="margin-top:14px"></div>
 </section>
+<section id="matches" class="view"></section>
 <section id="lineup" class="view">
 <div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员只能出任主位置或允许的备选位置，每名球员只能上阵一次，不同赛季、球队及重复卡不能同时上阵。换位置请先下阵。默认按评分从低到高排列。</p><div id="lineupNotice" role="status"></div><div id="lineupFilters" class="panel" style="margin:10px 0"></div><div id="lineupGrid" class="lineup"></div></div>
 </section>
@@ -374,7 +376,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  <div class="panel"><div class="section-head"><h3 style="margin:0">今日对手</h3><span class="tag">随机匹配</span></div><div class="grid"><div><div class="muted">对手球队</div><div class="stat" id="opponentName">城市挑战者</div></div><div><div class="muted">预计战力</div><div class="stat" id="opponentPower">—</div></div><div><div class="muted">胜利奖励</div><div class="stat">🪙 250</div></div></div><div class="action-row"><button onclick="playArena()" id="arenaButton">开始比赛</button><button class="secondary" onclick="refreshOpponent()">更换对手</button></div><div class="arena-result" id="arenaResult">完成五个位置的阵容配置后，即可进入竞技场。</div></div>
  <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
 </section>
-<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V3.12 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
+<footer><button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V4.0 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
 </main>
 <div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
 <div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-sparks" aria-hidden="true"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
@@ -1022,7 +1024,7 @@ function photoOptions(name,preferAction,cardId){
 function portraitHTML(p,rarityOverride){
  const name=p[6]||p[0], rarity=rarityOverride||p[4];
  const prefer=rarity!=='普通'||Number(p[3])>=90;
- return `<div class="portrait" data-player="${encodeURIComponent(name)}" data-card-id="${encodeURIComponent(p[0])}" data-action="${Number(prefer)}"></div>`;
+ return `<div class="portrait" data-player="${encodeURIComponent(name)}" data-card-id="${encodeURIComponent(p[0])}" data-strict="${Number(['殿堂','GOAT'].includes(rarity))}" data-action="${Number(prefer)}"></div>`;
 }
 // Only query biographies for visible players whose configured images failed.
 const biographyPhotos=new Map();
@@ -1041,7 +1043,8 @@ function biographyPhoto(name){
 }
 function loadPortrait(el){
  const name=decodeURIComponent(el.dataset.player);
- const options=photoOptions(name,el.dataset.action==='1',decodeURIComponent(el.dataset.cardId));
+ const strict=el.dataset.strict==='1';
+ const options=photoOptions(name,el.dataset.action==='1',decodeURIComponent(el.dataset.cardId)).filter(photo=>!strict||photo.action);
  const caption=el.nextElementSibling?.matches('.photo-caption')?el.nextElementSibling:null;
  const detail=el.closest('.detail-layout');
  const credit=detail?.querySelector('.photo-source');
@@ -1049,7 +1052,7 @@ function loadPortrait(el){
  const img=new Image();
  img.alt=name;
  el.replaceChildren(img);
- let triedBiography=false;
+ let triedBiography=strict;
  async function next(){
   if(img.parentNode!==el)return;
   let photo=options.shift();
@@ -1271,14 +1274,17 @@ function showReveal(got){
  else renderCards();
 }
 function closeReveal(){document.getElementById('reveal').classList.remove('show')}
-function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='collection')renderCollection('全部');if(id==='lineup')renderLineup();if(id==='tasks')renderTasks();if(id==='market')renderMarket();if(id==='arena')renderArena();if(id==='club')renderClub();window.scrollTo({top:0,behavior:'smooth'})}
+function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='matches')Matches.render();if(id==='collection')renderCollection('全部');if(id==='lineup')renderLineup();if(id==='tasks')renderTasks();if(id==='market')renderMarket();if(id==='arena')renderArena();if(id==='club')renderClub();window.scrollTo({top:0,behavior:'smooth'})}
 
 function closeDetail(){document.getElementById('detail').classList.remove('show')}
+function cardAttributes(c,p){
+ let lv=c.level||0,ovr=getOVR(c),seed=p[0].split('').reduce((a,ch)=>a+ch.charCodeAt(0),0);
+ return [ovr+((seed*3)%5),Math.max(55,ovr-4+((seed*7)%9)),Math.max(50,ovr-8+((seed*11)%12)),Math.max(50,ovr-6+((seed*13)%10)),Math.max(50,ovr-5+((seed*17)%11))];
+}
 function showPlayerDetail(encoded,uid){
  let id=decodeURIComponent(encoded),p=player(id);if(!p)return;
  let c=state.owned.find(x=>String(x.uid)===String(uid))||{id,rarity:rarityByOVR(p[3]),level:0};
- let lv=c.level||0,ovr=getOVR(c),seed=p[0].split('').reduce((a,ch)=>a+ch.charCodeAt(0),0);
- let vals=[ovr+((seed*3)%5),Math.max(55,ovr-4+((seed*7)%9)),Math.max(50,ovr-8+((seed*11)%12)),Math.max(50,ovr-6+((seed*13)%10)),Math.max(50,ovr-5+((seed*17)%11))];
+ let lv=c.level||0,ovr=getOVR(c),vals=cardAttributes(c,p);
  let labels=['得分','篮板','助攻','防守','三分'];
  document.getElementById('detailContent').innerHTML=`<div class="detail-layout"><div>${cardHTML(c)}</div><div><div class="eyebrow">${p[1]} · ${positionLabel(p)}</div><h2 style="margin:5px 0">${p[0]}</h2><p class="muted">${c.rarity||p[4]} · 等级 ${lv+1} · 综合评分 ${ovr}</p><div class="detail-stats">${labels.map((x,i)=>`<div class="detail-stat"><span class="muted">${x}</span><b>${vals[i]}</b></div>`).join('')}</div><p class="detail-note">综合评分以历代 NBA 2K 公开评分资料为参考；已核实版本采用对应版本评分，其余版本为游戏平衡估算，不冒充官方原始评分。球员照片按本人匹配，历史时期专属照片将逐步补齐。训练等级会提升综合评分。</p><a class="photo-source detail-note" hidden target="_blank" rel="noopener"></a><a class="photo-license detail-note" hidden target="_blank" rel="noopener"> · 许可条款</a><div class="action-row"><button onclick="trainPlayer('${c.uid||''}')">训练升级 · 🪙 ${250*(lv+1)}</button></div><p class="detail-note">最高训练等级 +5。升级消耗金币。</p></div></div>`;
  document.getElementById('detail').classList.add('show');
@@ -1417,7 +1423,7 @@ function stableRating(name,from,to){let h=0;for(let i=0;i<name.length;i++)h=(h*3
 async function loadExpandedPlayers(){const status=document.getElementById('playerDatabaseCount');try{const urls=['https://raw.githubusercontent.com/ricky1435/NBA-Reference-Scraper/main/nba_players.csv','https://cdn.jsdelivr.net/gh/ricky1435/NBA-Reference-Scraper@main/nba_players.csv'];let response=null;for(const u of urls){try{response=await fetch(u,{cache:'force-cache'});if(response.ok)break}catch(e){response=null}}if(!response||!response.ok)throw new Error('球员名单暂时无法连接');const csv=await response.text();const lines=csv.split(/\r?\n/);const seen=new Set(DB.map(p=>String(p[0]).toLowerCase().replace(/\s+/g,' ').trim()));const additions=[];const now=2026;for(let i=1;i<lines.length&&seen.size<2000;i++){if(!lines[i].trim())continue;const c=parseCSVLine(lines[i]);const name=(c[1]||'').replace(/\s*\*+$/,'').trim();if(!name)continue;const key=name.toLowerCase().replace(/\s+/g,' ').trim();if(seen.has(key))continue;const from=Number(c[2])||0,to=Number(c[3])||from;const posRaw=(c[4]||'').toUpperCase();let pos=posRaw.includes('C')?'C':posRaw.includes('F')?'SF':'PG';if(posRaw.includes('G')&&posRaw.includes('F'))pos='SF';else if(posRaw.includes('G'))pos='SG';const roles=careerPositions.get(photoKey(name)+':'+from)||
  ({'G-F':['SF','SG'],'F-G':['SF','SG'],'F-C':['C','PF'],'C-F':['C','PF']})[posRaw];
 if(roles)pos=roles[0];
-const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}DB.push(...additions);state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${seen.size.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 03 · PLAYER DATABASE '+seen.size.toLocaleString();makeMarket();renderAll()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；联网扩展名单未能载入。请联网后刷新以载入 2000 人数据库。`;}}
+const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}DB.push(...additions);state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${seen.size.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 03 · PLAYER DATABASE '+seen.size.toLocaleString();makeMarket();renderAll();if(document.getElementById('matches').classList.contains('active'))Matches.render()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；联网扩展名单未能载入。请联网后刷新以载入 2000 人数据库。`;}}
 async function loadPhotoCoverage(){
  const roster=loadExpandedPlayers();
  const status=document.getElementById('playerDatabaseCount');
@@ -1442,4 +1448,7 @@ document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASO
 
 setInterval(()=>{if(state.marketRefreshAt&&Date.now()>=state.marketRefreshAt){state.market=generateMarket();state.marketRefreshAt=Date.now()+30*60*1000;saveMarketOnly();if(document.getElementById('market')?.classList.contains('active'))renderMarket()}else{const el=document.getElementById('marketCountdown');if(el&&state.marketRefreshAt)el.textContent=marketTimeText()}},1000);
 </script>
+<script src="matches/data.js?v=4"></script>
+<script src="matches/engine.js?v=4"></script>
+<script src="matches/ui.js?v=4"></script>
 </body></html>

@@ -128,8 +128,8 @@ with sync_playwright() as pw:
         assert page.evaluate("document.querySelector('#recent img').src.endsWith('action-893.jpg')")
     page.route('**/action-893.jpg',lambda route:route.abort())
     page.reload()
-    page.wait_for_function("document.querySelector('#recent img')?.src.endsWith('/893.webp') && document.querySelector('#recent img').naturalWidth>0")
-    assert page.inner_text('#recent .photo-caption')=='球员照片'
+    page.wait_for_selector('#recent .photo-missing')
+    assert page.inner_text('#recent .photo-caption')=='暂无照片'
     page.route("**/manifest.json",lambda route:route.abort())
     page.reload()
     page.wait_for_function("document.querySelector('#recent .photo-missing') && document.getElementById('playerDatabaseCount').textContent.includes('清单不可用')")
