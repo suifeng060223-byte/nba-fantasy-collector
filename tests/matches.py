@@ -50,6 +50,7 @@ with sync_playwright() as pw:
       localStorage.setItem(saveKey(),JSON.stringify(old));
     }""")
     reload()
+    assert js("new Set(Array.from({length:11},(_,i)=>weekIds(weekNumberAtRotation+i)).flat()).size===11")
     assert js('state.pulls===32&&state.owned[1].locked&&state.lineup.PF===4&&classicTeams.length===12')
     assert page.locator('#matches article.locked').count() == 11
     assert js("document.querySelector('[data-tab=matches]').getBoundingClientRect().right<=innerWidth")
@@ -170,20 +171,21 @@ with sync_playwright() as pw:
     reload()
     click('go:3')
     fixed_win(10,20)
-    assert js('[state.coins,state.gems]')==[6400,113]
+    assert js('[state.coins,state.gems]')==[6800,117]
     assert '第 1 章 6 星' in page.inner_text('.prizeResult')
+    assert '第 1 章通关' in page.inner_text('.prizeResult')
     assert '第 1 章 12 星' in page.inner_text('.prizeResult')
     fits()
     click('go:4')
     js("state.matches.daily.day='2000-01-01'")
     fixed_win(-4,10)
     assert '今日出赛 1/3' in page.inner_text('.prizeResult')
-    assert js('[state.coins,state.gems]')==[6500,113]
+    assert js('[state.coins,state.gems]')==[6900,117]
     for n in [2,3,3]:
         reload()
         click('go:4')
         fixed_win(-4,10)
-        assert js('[state.coins,state.gems,state.matches.daily.count]')==[6400+100*n,113,n]
+        assert js('[state.coins,state.gems,state.matches.daily.count]')==[6800+100*n,117,n]
     assert not errors, errors
     print('Reward checks passed')
     print('PASS: 100 games, OT, tactics, rules, saves, rewards, mode isolation, 320/375/1280 layouts')

@@ -63,3 +63,7 @@ footer button{margin:4px 0}
 #posterDialog .action-row{align-items:center}
 #posterImage{width:100%;height:auto;border-radius:8px}
 #savePNG,footer a{color:#ffdb7d;text-decoration:underline;font-weight:bold;padding:7px}
+#matches .matchNote button{margin:3px 0}
+#matches #playHint{color:#b6e6ff;display:block;line-height:1.65}
+#playerBadge{display:block;color:#ffd473}
+.albumItem small{line-height:1.5;overflow-wrap:anywhere}

@@ -1,6 +1,11 @@
 // A possession advances both clocks. Live and instant playback use the same steps.
 const tactics=['均衡进攻','内线强攻','外线三分','防守反击','压低节奏'];
-const courtRoles=['PG','SG','SF','PF','C'];
+// Small matchup edge. Balance has no fixed counter.
+const counters=[-1,4,1,2,3];
+const tacticNotes=['按各位置能力分配球权','主攻内线，克制压低节奏','增加三分，拉开内线防守','施压抢断，克制外线三分，体力消耗较快','减少失误和回合数，限制防守反击'];
+function matchup(off,def){
+ return counters[off]===def?3:counters[def]===off?-3:0;
+}
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function pick(list,weight){
  const weights=list.map(weight);
@@ -9,7 +14,7 @@ function pick(list,weight){
 }
 function squad(roster,tactic,chem){
  const players=roster.map(([name,score,boards,pass,def,three],i)=>({
-  name,score,boards,pass,def,three,i,energy:100,
+  name,score,boards,pass,def,three,i,energy:100,form:Math.round(Math.random()*6-3),
   clutch:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0,fg:0,fga:0,trey:0,tpa:0
  }));
  return {players,tactic,chem,points:0};
@@ -43,7 +48,7 @@ function playPossession(g){
    +(shot3?fx.cut||0:big?fx.inside||0:fx.drive||0)
    +(screen?(fx.pick||0)+(fx.lob||0):0);
  const skill=(shot3?shooter.three:shooter.score)+Math.min(4,extra+situational);
- const edge=skill-marker.def-(defenseFx.def||0)+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
+ const edge=skill+shooter.form-marker.form+matchup(t,opp.tactic)-marker.def-(defenseFx.def||0)+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
  const stop=opp.tactic===3;
  let event;
  g.ball=1-side;
@@ -101,6 +106,10 @@ function starsFor(margin,assists){
 function weekNumber(now=Date.now()){
  return Math.floor((now-Date.UTC(1970,0,5))/604800000);
 }
+const weekNumberAtRotation=weekNumber(Date.UTC(2026,11,14));
 function weekIds(w=weekNumber()){
- return [0,1,2].map(i=>(3*w+i)%8);
+ // Keep the previous week's progress intact across the migration.
+ const first=weekNumberAtRotation;
+ if(w<first)return [0,1,2].map(i=>(3*w+i)%8);
+ return [0,1,2].map(i=>(8+3*(w-first)+i)%11);
 }

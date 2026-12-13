@@ -1,7 +1,7 @@
 // A private ballot for the last rated game. No synthetic community scores.
-function performance(p,won){
+function gradePerformance(p,won){
  const misses=p.fga-p.fg;
- const grade=5.2+.086*p.pts+.14*p.reb+.17*p.ast+.28*(p.stl+p.blk)-.20*p.to-.14*misses+(won?.35:0);
+ const grade=4.85+.075*p.pts+.095*p.reb+.135*p.ast+.23*(p.stl+p.blk)-.18*p.to-.15*misses+(won?.35:0);
  let note;
  if(p.clutch>=6&&won)note='关键时刻接管比赛，末段拿下 '+p.clutch+' 分。';
  else if(p.fga>=8&&p.fg/p.fga<.32)note='手感冰凉，今天的篮筐加了盖。';
@@ -18,7 +18,7 @@ function performance(p,won){
 function reviews(g,title,pct){
  return `<details class="reviews" open><summary>赛后打分 · 仅保存在本机</summary>${g.teams.map((team,i)=>
   `<h3>${i?title:'梦幻首发'}</h3><div class="duos">${team.players.map(p=>{
-   const {grade,note}=performance(p,team.points>g.teams[1-i].points);
+   const {grade,note}=gradePerformance(p,team.points>g.teams[1-i].points);
    const data=player(p.name)||[p.name,'',null,0,'普通','',p.name];
    const id=i*5+p.i;
    return `<div class="review"><div>${portraitHTML(data,p.tier||'普通')}</div>

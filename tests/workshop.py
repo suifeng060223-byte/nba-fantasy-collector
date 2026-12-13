@@ -54,6 +54,7 @@ with sync_playwright() as pw:
         click('#guideNext')
         click('[data-op=quick]')
         page.wait_for_selector('.prizeResult')
+        page.wait_for_function("document.querySelector('.scoreboard').getBoundingClientRect().top >= document.querySelector('header').getBoundingClientRect().bottom - 1")
         print(width,'first game seconds',round(monotonic()-start,2),flush=True)
         fits()
         assert js('state.matches.daily.count===1')
@@ -67,7 +68,7 @@ with sync_playwright() as pw:
             const cards=g.players.map(([name])=>({data:player(name+' · '+seasonLabel(g.year)),id:name+' · '+seasonLabel(g.year)}));
             if(links(cards).active.length!==1||links(cards.slice(1)).active.length)return false;
           }
-          const cold=performance({pts:2,fga:12,fg:1,stl:0,blk:0,to:0,reb:1,ast:0},false);
+          const cold=gradePerformance({pts:2,fga:12,fg:1,stl:0,blk:0,to:0,reb:1,ast:0},false);
           return cold.note.includes('冰凉')&&cold.grade<5;
         }""")
         page.reload()
@@ -79,6 +80,8 @@ with sync_playwright() as pw:
         poster('#shareLineup','lineup')
         js("showPlayerDetail(encodeURIComponent(state.owned[0].id),state.owned[0].uid)")
         poster('#shareCard','card')
+        click('#cardLock')
+        assert js('state.owned[0].locked')
         js("closeDetail()")
         fits()
         assert js("""() => {
@@ -114,6 +117,10 @@ with sync_playwright() as pw:
           switchTab('collection');
         }""")
         assert page.locator('#collectionGrid .card').count()==36
+        js("switchTab('market')")
+        assert page.locator('#marketSellGrid .card').count()==30
+        js("changeSalePage(1)")
+        assert js('salePage===1')
         fits()
         js("""() => {
           state.owned=DB.filter(p=>p[1]==='湖人').map((p,i)=>({id:p[0],uid:i+10001}));
@@ -132,6 +139,23 @@ with sync_playwright() as pw:
         fits()
         js("toggleLite()")
         assert js("document.documentElement.classList.contains('lite')")
+        assert js("""() => {
+          state.owned=DB.map((p,i)=>({uid:i+1,id:p[0]}));
+          const cards=ownedPlayers();
+          const era=c=>matchEditions[c.id]?.[0];
+          const filters=[
+           c=>c.rarity==='普通',c=>c.data[1]==='湖人',c=>getOVR(c)<=84,c=>c.rarity!=='GOAT',
+           c=>getOVR(c)<85,null,c=>era(c)<2000,c=>matchEditions[c.id]?.[1]<=23,
+           c=>c.data[1]==='勇士',c=>era(c)>=1990&&era(c)<=1999,
+           c=>Album.facts(c.data).country&&Album.facts(c.data).country!=='USA'
+          ];
+          for(let rule=0;rule<filters.length;rule++){
+           const slots=rule===5?Object.fromEntries(['Stephen Curry','Michael Jordan','LeBron James','Tim Duncan','Nikola Jokic'].map((id,j)=>[POS[j],cards.find(c=>c.id===id).uid])):bestFive(cards.filter(filters[rule]));
+           if(!slots||Matches.check(slots,rule).errors.length)throw new Error('ineligible rule '+rule);
+          }
+          const weak=bestFive(cards.filter(c=>c.data[1]==='NBA历史'&&!Album.facts(c.data).country));
+          return [8,9,10].every(i=>Matches.check(weak,i).errors.length>0);
+        }""")
         assert not errors,errors
         page.close()
     browser.close()

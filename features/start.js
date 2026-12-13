@@ -94,6 +94,8 @@ function restoreData(data){
   ids.add(String(c.uid));
  }
  const value={...fresh(),...data,unlimitedGems:isTestMode()};
+ if(value.teamName!==undefined&&typeof value.teamName!=='string')throw Error('队名格式错误');
+ if(value.matches?.squads&&Object.values(value.matches.squads).some(slots=>!record(slots)))throw Error('挑战阵容格式错误');
  if(![value.lineup,value.tasks,value.achievements].every(record)||!Array.isArray(value.exchangeSelection))throw Error('阵容或任务格式错误');
  if(!Array.isArray(value.market)||value.market.some(c=>!player(c.id)||!valid(c.price)||!/^\w+$/.test(c.slot)||c.rarity!==rarityByOVR(player(c.id)[3])))throw Error('市场数据异常');
  if(value.album&&(!record(value.album)||Object.values(value.album).some(n=>!valid(n)||n>99)))throw Error('历史图鉴数据异常');
