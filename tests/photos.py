@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     assert result['files'] == len(files)
     assert result['players'] == len(players)
     assert result['all'][2:4] == [93,93]
-    assert result['portraits'] == (len(players) if csv else 93)
+    assert result['portraits'] == (len(players) if result['unique']>500 else 93)
     goat = page.evaluate("""async () => {
       const grid=document.createElement('div');
       document.body.append(grid);

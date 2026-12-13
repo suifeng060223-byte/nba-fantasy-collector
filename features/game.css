@@ -1,0 +1,24 @@
+#saveWarning{position:sticky;bottom:0;z-index:900;background:#882d1a;color:white;padding:12px}
+.rookie{background:radial-gradient(ellipse at top right,#184670,#121c31 65%);border-color:#407698}
+.rookie h2{margin:7px 0}
+.rookie p{color:#cad8ec;font-size:14px}
+.giftStrip{display:flex;overflow-x:auto;gap:8px;margin:12px 0;padding-bottom:8px}
+.giftStrip>div{flex:none;width:94px;padding:6px;background:#081524;border-radius:12px}
+.giftStrip .portrait{height:78px;width:100%;margin:0}
+.giftStrip b,.giftStrip small{display:block;font-size:12px;margin:4px;color:#ffda83}
+.giftStrip small{color:white}
+#tipoff:empty{display:none}
+#tipoff{margin:0 0 12px;scroll-margin-top:10px}
+#collectionGrid .card,.sell-item{content-visibility:auto;contain-intrinsic-size:auto 335px}
+.slot strong,.card .name,.panel,.market-product-info{overflow-wrap:anywhere;min-width:0}
+.action-row,footer{flex-wrap:wrap}
+footer button{margin:4px 0}
+@media(max-width:450px){
+ .hero{padding:15px}.hero h1{font-size:24px}
+ .action-row button{min-height:42px;padding:9px 12px}
+ .wallet{gap:5px;flex-wrap:wrap}
+ .wallet .pill{padding:7px;font-size:12px}
+ .section-head{flex-wrap:wrap}
+}
+.card .photo-caption{white-space:normal;line-height:1.25;height:auto;min-height:14px}
+.card .portrait img[src$="action-mosesmalone.jpg"]{object-position:55% 23%}

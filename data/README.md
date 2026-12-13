@@ -1,0 +1,1 @@
+roster.csv 取自 [NBA Reference Scraper 球员索引](https://github.com/ricky1435/NBA-Reference-Scraper/blob/main/nba_players.csv)，保留本游戏原来实际加载的 1500 名扩展球员的姓名、生涯起止年和位置，省略其他个人字段。源表止于 2022 年，不据此推断当前效力球队或是否退役。评分为游戏估值。
