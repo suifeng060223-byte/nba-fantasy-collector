@@ -1,3 +1,2105 @@
 {
-  "players": []
+  "players": [
+    {
+      "name": "Stephen Curry",
+      "nbaId": 201939,
+      "action": {
+        "file": "action-201939.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Stephen_Curry_shooting.jpg"
+      }
+    },
+    {
+      "name": "LeBron James",
+      "nbaId": 2544,
+      "action": {
+        "file": "action-2544.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_18112009_1.jpg"
+      }
+    },
+    {
+      "name": "Michael Jordan",
+      "nbaId": 893,
+      "action": {
+        "file": "action-893.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan_by_Lipofsky_16577_%28high_quality%29.jpg"
+      }
+    },
+    {
+      "name": "Kobe Bryant",
+      "nbaId": 977,
+      "action": {
+        "file": "action-977.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_mask_%28cropped%29.jpg"
+      }
+    },
+    {
+      "name": "Shaquille O’Neal",
+      "nbaId": 406,
+      "action": {
+        "file": "action-406.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal_Free_Throw.jpg"
+      }
+    },
+    {
+      "name": "Kevin Durant",
+      "nbaId": 201142,
+      "action": {
+        "file": "action-201142.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Durant_dunk.jpg"
+      }
+    },
+    {
+      "name": "Giannis Antetokounmpo",
+      "nbaId": 203507,
+      "action": {
+        "file": "action-203507.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2839004611954%29.jpg"
+      }
+    },
+    {
+      "name": "Nikola Jokic",
+      "nbaId": 203999,
+      "action": {
+        "file": "action-203999.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_Jump_Shot.jpg"
+      }
+    },
+    {
+      "name": "Luka Doncic",
+      "nbaId": 1629029,
+      "action": {
+        "file": "action-1629029.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DoncicVsWizards01May2021.jpg"
+      }
+    },
+    {
+      "name": "Jayson Tatum",
+      "nbaId": 1628369,
+      "action": {
+        "file": "action-1628369.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jayson_Tatum_%2840666256774%29.jpg"
+      }
+    },
+    {
+      "name": "Joel Embiid",
+      "nbaId": 203954,
+      "action": {
+        "file": "action-203954.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Joel_Embiid_layup_2019_%28cropped%29.jpg"
+      }
+    },
+    {
+      "name": "Damian Lillard",
+      "nbaId": 203081,
+      "action": {
+        "file": "action-203081.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Damian_Lillard_%2851657204562%29_%28cropped%29.jpg"
+      }
+    },
+    {
+      "name": "Anthony Edwards",
+      "nbaId": 1630162
+    },
+    {
+      "name": "Shai Gilgeous-Alexander",
+      "nbaId": 1628983,
+      "action": {
+        "file": "action-1628983.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Shai_Gilgeous-Alexander_%2851815871018%29_%28cropped%29.jpg"
+      }
+    },
+    {
+      "name": "Victor Wembanyama",
+      "nbaId": 1641705
+    },
+    {
+      "name": "Kyrie Irving",
+      "nbaId": 202681
+    },
+    {
+      "name": "Jaylen Brown",
+      "nbaId": 1627759
+    },
+    {
+      "name": "Chris Paul",
+      "nbaId": 101108
+    },
+    {
+      "name": "Klay Thompson",
+      "nbaId": 202691
+    },
+    {
+      "name": "Draymond Green",
+      "nbaId": 203110
+    },
+    {
+      "name": "Jrue Holiday",
+      "nbaId": 201950
+    },
+    {
+      "name": "Brook Lopez",
+      "nbaId": 201572
+    },
+    {
+      "name": "Austin Reaves",
+      "nbaId": 1630559
+    },
+    {
+      "name": "Rudy Gobert",
+      "nbaId": 203497
+    },
+    {
+      "name": "Pau Gasol",
+      "nbaId": 2200
+    },
+    {
+      "name": "Dirk Nowitzki",
+      "nbaId": 1717,
+      "action": {
+        "file": "action-1717.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:NowitzkiFadeaway.jpg"
+      }
+    },
+    {
+      "name": "Tim Duncan",
+      "nbaId": 1495,
+      "action": {
+        "file": "action-1495.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Duncan_Wallace.jpg"
+      }
+    },
+    {
+      "name": "Allen Iverson",
+      "nbaId": 947,
+      "action": {
+        "file": "action-947.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Allen_Iverson_v_DeShawn_Stevenson.jpg"
+      }
+    },
+    {
+      "name": "Dwyane Wade",
+      "nbaId": 2548,
+      "action": {
+        "file": "action-2548.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2004_Got_Milk_Rookie_Challenge_-_Dwyane_Wade.jpg"
+      }
+    },
+    {
+      "name": "Magic Johnson",
+      "nbaId": 77142
+    },
+    {
+      "name": "Larry Bird",
+      "nbaId": 1449,
+      "action": {
+        "file": "action-1449.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Abdul_jabbar_v_larry_bird_1987.jpg"
+      }
+    },
+    {
+      "name": "Hakeem Olajuwon",
+      "nbaId": 165
+    },
+    {
+      "name": "Kareem Abdul-Jabbar",
+      "nbaId": 76003,
+      "action": {
+        "file": "action-76003.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg"
+      }
+    },
+    {
+      "name": "Bill Russell",
+      "nbaId": 78049,
+      "action": {
+        "file": "action-78049.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_Bill_Russell_2.jpg"
+      }
+    },
+    {
+      "name": "Wilt Chamberlain",
+      "nbaId": 76375,
+      "action": {
+        "file": "action-76375.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_1967.jpeg"
+      }
+    },
+    {
+      "name": "Oscar Robertson",
+      "nbaId": 600015,
+      "action": {
+        "file": "action-600015.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Oscar_Robertson1971.jpg"
+      }
+    },
+    {
+      "name": "Julius Erving",
+      "nbaId": 76681,
+      "action": {
+        "file": "action-76681.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:JuliusErvingSlamDunk1981.jpg"
+      }
+    },
+    {
+      "name": "Charles Barkley",
+      "nbaId": 787
+    },
+    {
+      "name": "Karl Malone",
+      "nbaId": 252,
+      "action": {
+        "file": "action-252.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Karl_Malone_1988-89.jpg"
+      }
+    },
+    {
+      "name": "John Stockton",
+      "nbaId": 304
+    },
+    {
+      "name": "Scottie Pippen",
+      "nbaId": 937,
+      "action": {
+        "file": "action-937.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Lipofsky_Pippen.jpg"
+      }
+    },
+    {
+      "name": "Dennis Rodman",
+      "nbaId": 23
+    },
+    {
+      "name": "David Robinson",
+      "nbaId": 764
+    },
+    {
+      "name": "Reggie Miller",
+      "nbaId": 397
+    },
+    {
+      "name": "Ray Allen",
+      "nbaId": 951
+    },
+    {
+      "name": "Paul Pierce",
+      "nbaId": 1718
+    },
+    {
+      "name": "Kevin Garnett",
+      "nbaId": 708,
+      "action": {
+        "file": "action-708.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Garnett_with_the_Minnesota_Timberwolves_dunking%2C_2007_%28cropped%29.jpg"
+      }
+    },
+    {
+      "name": "Steve Nash",
+      "nbaId": 959
+    },
+    {
+      "name": "Tracy McGrady",
+      "nbaId": 1503,
+      "action": {
+        "file": "action-1503.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:TracyMcGrady.jpg"
+      }
+    },
+    {
+      "name": "Vince Carter",
+      "nbaId": 1713
+    },
+    {
+      "name": "Yao Ming",
+      "nbaId": 2397
+    },
+    {
+      "name": "Manu Ginobili",
+      "nbaId": 1938
+    },
+    {
+      "name": "Tony Parker",
+      "nbaId": 2225
+    },
+    {
+      "name": "Grant Hill",
+      "nbaId": 255
+    },
+    {
+      "name": "Carmelo Anthony",
+      "nbaId": 2546
+    },
+    {
+      "name": "Russell Westbrook",
+      "nbaId": 201566
+    },
+    {
+      "name": "James Harden",
+      "nbaId": 201935,
+      "action": {
+        "file": "action-201935.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:James_Harden_%2830852408515%29.jpg"
+      }
+    },
+    {
+      "name": "Kawhi Leonard",
+      "nbaId": 202695,
+      "action": {
+        "file": "action-202695.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Kawhi_Leonard_Dunk_cropped.jpg"
+      }
+    },
+    {
+      "name": "Paul George",
+      "nbaId": 202331
+    },
+    {
+      "name": "Devin Booker",
+      "nbaId": 1626164
+    },
+    {
+      "name": "Donovan Mitchell",
+      "nbaId": 1628378
+    },
+    {
+      "name": "Ja Morant",
+      "nbaId": 1629630
+    },
+    {
+      "name": "Trae Young",
+      "nbaId": 1629027
+    },
+    {
+      "name": "Tyrese Haliburton",
+      "nbaId": 1630169
+    },
+    {
+      "name": "Paolo Banchero",
+      "nbaId": 1631094
+    },
+    {
+      "name": "Chet Holmgren",
+      "nbaId": 1631096
+    },
+    {
+      "name": "Jalen Brunson",
+      "nbaId": 1628973
+    },
+    {
+      "name": "DeAaron Fox",
+      "nbaId": 1628368
+    },
+    {
+      "name": "Bam Adebayo",
+      "nbaId": 1628389
+    },
+    {
+      "name": "Zion Williamson",
+      "nbaId": 1629627
+    },
+    {
+      "name": "Franz Wagner",
+      "nbaId": 1630532
+    },
+    {
+      "name": "LaMelo Ball",
+      "nbaId": 1630163
+    },
+    {
+      "name": "Derrick Rose",
+      "nbaId": 201565
+    },
+    {
+      "name": "Dwight Howard",
+      "nbaId": 2730
+    },
+    {
+      "name": "Chauncey Billups",
+      "nbaId": 1497
+    },
+    {
+      "name": "Ben Wallace",
+      "nbaId": 1112
+    },
+    {
+      "name": "Moses Malone",
+      "nbaId": 77449
+    },
+    {
+      "name": "George Gervin",
+      "nbaId": 76804
+    },
+    {
+      "name": "Elgin Baylor",
+      "nbaId": 76127
+    },
+    {
+      "name": "Jerry West",
+      "nbaId": 78497,
+      "action": {
+        "file": "action-78497.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jerry_West_and_Jeff_Mullins.jpeg"
+      }
+    },
+    {
+      "name": "Dominique Wilkins",
+      "nbaId": 1122
+    },
+    {
+      "name": "Chris Bosh",
+      "nbaId": 2547
+    },
+    {
+      "name": "Dikembe Mutombo",
+      "nbaId": 87
+    },
+    {
+      "name": "Shawn Kemp",
+      "nbaId": 431
+    },
+    {
+      "name": "Gary Payton",
+      "nbaId": 56
+    },
+    {
+      "name": "Peja Stojakovic",
+      "nbaId": 978
+    },
+    {
+      "name": "Kemba Walker",
+      "nbaId": 202689
+    },
+    {
+      "name": "Amare Stoudemire",
+      "nbaId": 2405
+    },
+    {
+      "name": "Shareef Abdur-Rahim",
+      "nbaId": 949
+    },
+    {
+      "name": "Álex Abrines",
+      "nbaId": 203518
+    },
+    {
+      "name": "Precious Achiuwa",
+      "nbaId": 1630173
+    },
+    {
+      "name": "Quincy Acy",
+      "nbaId": 203112
+    },
+    {
+      "name": "Jaylen Adams",
+      "nbaId": 1629121
+    },
+    {
+      "name": "Jordan Adams",
+      "nbaId": 203919
+    },
+    {
+      "name": "Steven Adams",
+      "nbaId": 203500
+    },
+    {
+      "name": "Deng Adel",
+      "nbaId": 1629061
+    },
+    {
+      "name": "Jeff Adrien",
+      "nbaId": 202399
+    },
+    {
+      "name": "Arron Afflalo",
+      "nbaId": 201167
+    },
+    {
+      "name": "Alexis Ajinça",
+      "nbaId": 201582
+    },
+    {
+      "name": "DeVaughn Akoon-Purcell",
+      "nbaId": 1629152
+    },
+    {
+      "name": "Santi Aldama",
+      "nbaId": 1630583
+    },
+    {
+      "name": "Furkan Aldemir",
+      "nbaId": 203128
+    },
+    {
+      "name": "Cole Aldrich",
+      "nbaId": 202332
+    },
+    {
+      "name": "LaMarcus Aldridge",
+      "nbaId": 200746
+    },
+    {
+      "name": "Cliff Alexander",
+      "nbaId": 1626146
+    },
+    {
+      "name": "Kyle Alexander",
+      "nbaId": 1629734
+    },
+    {
+      "name": "Ty-Shon Alexander",
+      "nbaId": 1630234
+    },
+    {
+      "name": "Nickeil Alexander-Walker",
+      "nbaId": 1629638
+    },
+    {
+      "name": "Rawle Alkins",
+      "nbaId": 1628959
+    },
+    {
+      "name": "Grayson Allen",
+      "nbaId": 1628960
+    },
+    {
+      "name": "Jarrett Allen",
+      "nbaId": 1628386
+    },
+    {
+      "name": "Kadeem Allen",
+      "nbaId": 1628443
+    },
+    {
+      "name": "Lavoy Allen",
+      "nbaId": 202730
+    },
+    {
+      "name": "Tony Allen",
+      "nbaId": 2754
+    },
+    {
+      "name": "Rafer Alston",
+      "nbaId": 1747
+    },
+    {
+      "name": "Jose Alvarado",
+      "nbaId": 1630631
+    },
+    {
+      "name": "Al-Farouq Aminu",
+      "nbaId": 202329
+    },
+    {
+      "name": "Lou Amundson",
+      "nbaId": 200811
+    },
+    {
+      "name": "Chris Andersen",
+      "nbaId": 2365
+    },
+    {
+      "name": "Alan Anderson",
+      "nbaId": 101187
+    },
+    {
+      "name": "Derek Anderson",
+      "nbaId": 1507
+    },
+    {
+      "name": "James Anderson",
+      "nbaId": 202341
+    },
+    {
+      "name": "Justin Anderson",
+      "nbaId": 1626147
+    },
+    {
+      "name": "Kyle Anderson",
+      "nbaId": 203937
+    },
+    {
+      "name": "Nick Anderson",
+      "nbaId": 98
+    },
+    {
+      "name": "Ryan Anderson",
+      "nbaId": 201583
+    },
+    {
+      "name": "Ike Anigbogu",
+      "nbaId": 1628387
+    },
+    {
+      "name": "Kostas Antetokounmpo",
+      "nbaId": 1628961
+    },
+    {
+      "name": "Thanasis Antetokounmpo",
+      "nbaId": 203648
+    },
+    {
+      "name": "Cole Anthony",
+      "nbaId": 1630175
+    },
+    {
+      "name": "Joel Anthony",
+      "nbaId": 201202
+    },
+    {
+      "name": "OG Anunoby",
+      "nbaId": 1628384
+    },
+    {
+      "name": "Keith Appling",
+      "nbaId": 203951
+    },
+    {
+      "name": "Ryan Arcidiacono",
+      "nbaId": 1627853
+    },
+    {
+      "name": "Gilbert Arenas",
+      "nbaId": 2240
+    },
+    {
+      "name": "Trevor Ariza",
+      "nbaId": 2772
+    },
+    {
+      "name": "Paul Arizin",
+      "nbaId": 76056
+    },
+    {
+      "name": "Darrell Armstrong",
+      "nbaId": 353
+    },
+    {
+      "name": "Hilton Armstrong",
+      "nbaId": 200756
+    },
+    {
+      "name": "Darrell Arthur",
+      "nbaId": 201589
+    },
+    {
+      "name": "Jamel Artis",
+      "nbaId": 1628503
+    },
+    {
+      "name": "D.J. Augustin",
+      "nbaId": 201571
+    },
+    {
+      "name": "Deni Avdija",
+      "nbaId": 1630166
+    },
+    {
+      "name": "Joel Ayayi",
+      "nbaId": 1630555
+    },
+    {
+      "name": "Jeff Ayres",
+      "nbaId": 201965
+    },
+    {
+      "name": "Deandre Ayton",
+      "nbaId": 1629028
+    },
+    {
+      "name": "Kelenna Azubuike",
+      "nbaId": 101235
+    },
+    {
+      "name": "Udoka Azubuike",
+      "nbaId": 1628962
+    },
+    {
+      "name": "Chris Babb",
+      "nbaId": 203569
+    },
+    {
+      "name": "Luke Babbitt",
+      "nbaId": 202337
+    },
+    {
+      "name": "Dwayne Bacon",
+      "nbaId": 1628407
+    },
+    {
+      "name": "Marvin Bagley III",
+      "nbaId": 1628963
+    },
+    {
+      "name": "Cameron Bairstow",
+      "nbaId": 203946
+    },
+    {
+      "name": "Ron Baker",
+      "nbaId": 1627758
+    },
+    {
+      "name": "Lonzo Ball",
+      "nbaId": 1628366
+    },
+    {
+      "name": "Mo Bamba",
+      "nbaId": 1628964
+    },
+    {
+      "name": "Desmond Bane",
+      "nbaId": 1630217
+    },
+    {
+      "name": "Dalano Banton",
+      "nbaId": 1630625
+    },
+    {
+      "name": "Cat Barber",
+      "nbaId": 1627760
+    },
+    {
+      "name": "Leandro Barbosa",
+      "nbaId": 2571
+    },
+    {
+      "name": "J.J. Barea",
+      "nbaId": 200826
+    },
+    {
+      "name": "Andrea Bargnani",
+      "nbaId": 200745
+    },
+    {
+      "name": "Harrison Barnes",
+      "nbaId": 203084
+    },
+    {
+      "name": "Matt Barnes",
+      "nbaId": 2440
+    },
+    {
+      "name": "Scottie Barnes",
+      "nbaId": 1630567
+    },
+    {
+      "name": "RJ Barrett",
+      "nbaId": 1629628
+    },
+    {
+      "name": "Earl Barron",
+      "nbaId": 2853
+    },
+    {
+      "name": "Brent Barry",
+      "nbaId": 699
+    },
+    {
+      "name": "Jon Barry",
+      "nbaId": 468
+    },
+    {
+      "name": "Rick Barry",
+      "nbaId": 600013
+    },
+    {
+      "name": "Will Barton",
+      "nbaId": 203115
+    },
+    {
+      "name": "Brandon Bass",
+      "nbaId": 101138
+    },
+    {
+      "name": "Charles Bassey",
+      "nbaId": 1629646
+    },
+    {
+      "name": "Keita Bates-Diop",
+      "nbaId": 1628966
+    },
+    {
+      "name": "Nicolas Batum",
+      "nbaId": 201587
+    },
+    {
+      "name": "Jerryd Bayless",
+      "nbaId": 201573
+    },
+    {
+      "name": "Aron Baynes",
+      "nbaId": 203382
+    },
+    {
+      "name": "Kent Bazemore",
+      "nbaId": 203145
+    },
+    {
+      "name": "Darius Bazley",
+      "nbaId": 1629647
+    },
+    {
+      "name": "Bradley Beal",
+      "nbaId": 203078
+    },
+    {
+      "name": "Malik Beasley",
+      "nbaId": 1627736
+    },
+    {
+      "name": "Michael Beasley",
+      "nbaId": 201563
+    },
+    {
+      "name": "Marco Belinelli",
+      "nbaId": 201158
+    },
+    {
+      "name": "Jordan Bell",
+      "nbaId": 1628395
+    },
+    {
+      "name": "DeAndre' Bembry",
+      "nbaId": 1627761
+    },
+    {
+      "name": "Dragan Bender",
+      "nbaId": 1627733
+    },
+    {
+      "name": "Anthony Bennett",
+      "nbaId": 203461
+    },
+    {
+      "name": "Keith Benson",
+      "nbaId": 202728
+    },
+    {
+      "name": "Ben Bentil",
+      "nbaId": 1627791
+    },
+    {
+      "name": "Dāvis Bertāns",
+      "nbaId": 202722
+    },
+    {
+      "name": "Travis Best",
+      "nbaId": 696
+    },
+    {
+      "name": "Patrick Beverley",
+      "nbaId": 201976
+    },
+    {
+      "name": "Saddiq Bey",
+      "nbaId": 1630180
+    },
+    {
+      "name": "Tyler Bey",
+      "nbaId": 1630189
+    },
+    {
+      "name": "Mike Bibby",
+      "nbaId": 1710
+    },
+    {
+      "name": "Dave Bing",
+      "nbaId": 76166
+    },
+    {
+      "name": "Khem Birch",
+      "nbaId": 203920
+    },
+    {
+      "name": "Jabari Bird",
+      "nbaId": 1628444
+    },
+    {
+      "name": "Goga Bitadze",
+      "nbaId": 1629048
+    },
+    {
+      "name": "Bismack Biyombo",
+      "nbaId": 202687
+    },
+    {
+      "name": "Nemanja Bjelica",
+      "nbaId": 202357
+    },
+    {
+      "name": "Tarik Black",
+      "nbaId": 204028
+    },
+    {
+      "name": "DeJuan Blair",
+      "nbaId": 201971
+    },
+    {
+      "name": "Steve Blake",
+      "nbaId": 2581
+    },
+    {
+      "name": "Antonio Blakeney",
+      "nbaId": 1628469
+    },
+    {
+      "name": "Mookie Blaylock",
+      "nbaId": 302
+    },
+    {
+      "name": "Eric Bledsoe",
+      "nbaId": 202339
+    },
+    {
+      "name": "Keljin Blevins",
+      "nbaId": 1629833
+    },
+    {
+      "name": "Jaron Blossomgame",
+      "nbaId": 1628417
+    },
+    {
+      "name": "Mark Blount",
+      "nbaId": 1548
+    },
+    {
+      "name": "Vander Blue",
+      "nbaId": 203505
+    },
+    {
+      "name": "Bogdan Bogdanović",
+      "nbaId": 203992
+    },
+    {
+      "name": "Bojan Bogdanović",
+      "nbaId": 202711
+    },
+    {
+      "name": "Andrew Bogut",
+      "nbaId": 101106
+    },
+    {
+      "name": "Bol Bol",
+      "nbaId": 1629626
+    },
+    {
+      "name": "Jonah Bolden",
+      "nbaId": 1628413
+    },
+    {
+      "name": "Marques Bolden",
+      "nbaId": 1629716
+    },
+    {
+      "name": "Leandro Bolmaro",
+      "nbaId": 1630195
+    },
+    {
+      "name": "Joel Bolomboy",
+      "nbaId": 1627762
+    },
+    {
+      "name": "Jordan Bone",
+      "nbaId": 1629648
+    },
+    {
+      "name": "Isaac Bonga",
+      "nbaId": 1629067
+    },
+    {
+      "name": "Matt Bonner",
+      "nbaId": 2588
+    },
+    {
+      "name": "Trevor Booker",
+      "nbaId": 202344
+    },
+    {
+      "name": "Chris Boucher",
+      "nbaId": 1628449
+    },
+    {
+      "name": "James Bouknight",
+      "nbaId": 1630547
+    },
+    {
+      "name": "Ruben Boumtje-Boumtje",
+      "nbaId": 2257
+    },
+    {
+      "name": "Bruce Bowen",
+      "nbaId": 1477
+    },
+    {
+      "name": "Ky Bowman",
+      "nbaId": 1629065
+    },
+    {
+      "name": "Earl Boykins",
+      "nbaId": 1863
+    },
+    {
+      "name": "Avery Bradley",
+      "nbaId": 202340
+    },
+    {
+      "name": "Shawn Bradley",
+      "nbaId": 762
+    },
+    {
+      "name": "Tony Bradley",
+      "nbaId": 1628396
+    },
+    {
+      "name": "Elton Brand",
+      "nbaId": 1882
+    },
+    {
+      "name": "Terrell Brandon",
+      "nbaId": 210
+    },
+    {
+      "name": "Jarrell Brantley",
+      "nbaId": 1629714
+    },
+    {
+      "name": "Ignas Brazdeikis",
+      "nbaId": 1629649
+    },
+    {
+      "name": "Corey Brewer",
+      "nbaId": 201147
+    },
+    {
+      "name": "Mikal Bridges",
+      "nbaId": 1628969
+    },
+    {
+      "name": "Miles Bridges",
+      "nbaId": 1628970
+    },
+    {
+      "name": "Amida Brimah",
+      "nbaId": 1628578
+    },
+    {
+      "name": "Isaiah Briscoe",
+      "nbaId": 1628515
+    },
+    {
+      "name": "Oshae Brissett",
+      "nbaId": 1629052
+    },
+    {
+      "name": "Ryan Broekhoff",
+      "nbaId": 1629151
+    },
+    {
+      "name": "Malcolm Brogdon",
+      "nbaId": 1627763
+    },
+    {
+      "name": "Aaron Brooks",
+      "nbaId": 201166
+    },
+    {
+      "name": "Armoni Brooks",
+      "nbaId": 1629717
+    },
+    {
+      "name": "Dillon Brooks",
+      "nbaId": 1628415
+    },
+    {
+      "name": "MarShon Brooks",
+      "nbaId": 202705
+    },
+    {
+      "name": "Anthony Brown",
+      "nbaId": 1626148
+    },
+    {
+      "name": "Bobby Brown",
+      "nbaId": 201628
+    },
+    {
+      "name": "Bruce Brown",
+      "nbaId": 1628971
+    },
+    {
+      "name": "Charlie Brown Jr.",
+      "nbaId": 1629718
+    },
+    {
+      "name": "Chaundee Brown Jr.",
+      "nbaId": 1630602
+    },
+    {
+      "name": "Greg Brown III",
+      "nbaId": 1630535
+    },
+    {
+      "name": "Jabari Brown",
+      "nbaId": 203913
+    },
+    {
+      "name": "Lorenzo Brown",
+      "nbaId": 203485
+    },
+    {
+      "name": "Markel Brown",
+      "nbaId": 203900
+    },
+    {
+      "name": "Moses Brown",
+      "nbaId": 1629650
+    },
+    {
+      "name": "P.J. Brown",
+      "nbaId": 136
+    },
+    {
+      "name": "Sterling Brown",
+      "nbaId": 1628425
+    },
+    {
+      "name": "Troy Brown Jr.",
+      "nbaId": 1628972
+    },
+    {
+      "name": "Nicolás Brussino",
+      "nbaId": 1627852
+    },
+    {
+      "name": "Thomas Bryant",
+      "nbaId": 1628418
+    },
+    {
+      "name": "Shaq Buchanan",
+      "nbaId": 1629783
+    },
+    {
+      "name": "Chase Budinger",
+      "nbaId": 201978
+    },
+    {
+      "name": "Matt Bullard",
+      "nbaId": 672
+    },
+    {
+      "name": "Trey Burke",
+      "nbaId": 203504
+    },
+    {
+      "name": "Alec Burks",
+      "nbaId": 202692
+    },
+    {
+      "name": "Deonte Burton",
+      "nbaId": 1629126
+    },
+    {
+      "name": "Caron Butler",
+      "nbaId": 2406
+    },
+    {
+      "name": "Jared Butler",
+      "nbaId": 1630215
+    },
+    {
+      "name": "Rasual Butler",
+      "nbaId": 2446
+    },
+    {
+      "name": "Dwight Buycks",
+      "nbaId": 202779
+    },
+    {
+      "name": "Will Bynum",
+      "nbaId": 101198
+    },
+    {
+      "name": "Bruno Caboclo",
+      "nbaId": 203998
+    },
+    {
+      "name": "Devontae Cacok",
+      "nbaId": 1629719
+    },
+    {
+      "name": "José Calderón",
+      "nbaId": 101181
+    },
+    {
+      "name": "Kentavious Caldwell-Pope",
+      "nbaId": 203484
+    },
+    {
+      "name": "Marcus Camby",
+      "nbaId": 948
+    },
+    {
+      "name": "Facundo Campazzo",
+      "nbaId": 1630267
+    },
+    {
+      "name": "Elden Campbell",
+      "nbaId": 922
+    },
+    {
+      "name": "Isaiah Canaan",
+      "nbaId": 203477
+    },
+    {
+      "name": "Vlatko Čančar",
+      "nbaId": 1628427
+    },
+    {
+      "name": "Devin Cannady",
+      "nbaId": 1629962
+    },
+    {
+      "name": "Clint Capela",
+      "nbaId": 203991
+    },
+    {
+      "name": "Vernon Carey Jr.",
+      "nbaId": 1630176
+    },
+    {
+      "name": "Rodney Carney",
+      "nbaId": 200760
+    },
+    {
+      "name": "DeMarre Carroll",
+      "nbaId": 201960
+    },
+    {
+      "name": "Jevon Carter",
+      "nbaId": 1628975
+    },
+    {
+      "name": "Wendell Carter Jr.",
+      "nbaId": 1628976
+    },
+    {
+      "name": "Michael Carter-Williams",
+      "nbaId": 203487
+    },
+    {
+      "name": "Alex Caruso",
+      "nbaId": 1627936
+    },
+    {
+      "name": "Sam Cassell",
+      "nbaId": 208
+    },
+    {
+      "name": "Omri Casspi",
+      "nbaId": 201956
+    },
+    {
+      "name": "Willie Cauley-Stein",
+      "nbaId": 1626161
+    },
+    {
+      "name": "Troy Caupain",
+      "nbaId": 1628505
+    },
+    {
+      "name": "Tyler Cavanaugh",
+      "nbaId": 1628463
+    },
+    {
+      "name": "Lionel Chalmers",
+      "nbaId": 2763
+    },
+    {
+      "name": "Mario Chalmers",
+      "nbaId": 201596
+    },
+    {
+      "name": "Justin Champagnie",
+      "nbaId": 1630551
+    },
+    {
+      "name": "Tyson Chandler",
+      "nbaId": 2199
+    },
+    {
+      "name": "Wilson Chandler",
+      "nbaId": 201163
+    },
+    {
+      "name": "Joe Chealey",
+      "nbaId": 1629147
+    },
+    {
+      "name": "Zylan Cheatham",
+      "nbaId": 1629597
+    },
+    {
+      "name": "Josh Childress",
+      "nbaId": 2735
+    },
+    {
+      "name": "Chris Childs",
+      "nbaId": 164
+    },
+    {
+      "name": "Chris Chiozza",
+      "nbaId": 1629185
+    },
+    {
+      "name": "Marquese Chriss",
+      "nbaId": 1627737
+    },
+    {
+      "name": "Doug Christie",
+      "nbaId": 57
+    },
+    {
+      "name": "Rakeem Christmas",
+      "nbaId": 1626176
+    },
+    {
+      "name": "Semaj Christon",
+      "nbaId": 203902
+    },
+    {
+      "name": "Josh Christopher",
+      "nbaId": 1630528
+    },
+    {
+      "name": "Gary Clark",
+      "nbaId": 1629109
+    },
+    {
+      "name": "Ian Clark",
+      "nbaId": 203546
+    },
+    {
+      "name": "Keon Clark",
+      "nbaId": 1721
+    },
+    {
+      "name": "Brandon Clarke",
+      "nbaId": 1629634
+    },
+    {
+      "name": "Coty Clarke",
+      "nbaId": 1626262
+    },
+    {
+      "name": "Jordan Clarkson",
+      "nbaId": 203903
+    },
+    {
+      "name": "Gian Clavell",
+      "nbaId": 1628492
+    },
+    {
+      "name": "Nic Claxton",
+      "nbaId": 1629651
+    },
+    {
+      "name": "Chris Clemons",
+      "nbaId": 1629598
+    },
+    {
+      "name": "Antonius Cleveland",
+      "nbaId": 1628499
+    },
+    {
+      "name": "Amir Coffey",
+      "nbaId": 1629599
+    },
+    {
+      "name": "Norris Cole",
+      "nbaId": 202708
+    },
+    {
+      "name": "Derrick Coleman",
+      "nbaId": 934
+    },
+    {
+      "name": "John Collins",
+      "nbaId": 1628381
+    },
+    {
+      "name": "Zach Collins",
+      "nbaId": 1628380
+    },
+    {
+      "name": "Kyle Collinsworth",
+      "nbaId": 1627858
+    },
+    {
+      "name": "Darren Collison",
+      "nbaId": 201954
+    },
+    {
+      "name": "Nick Collison",
+      "nbaId": 2555
+    },
+    {
+      "name": "Bonzie Colson",
+      "nbaId": 1629045
+    },
+    {
+      "name": "Mike Conley",
+      "nbaId": 201144
+    },
+    {
+      "name": "Pat Connaughton",
+      "nbaId": 1626192
+    },
+    {
+      "name": "Quinn Cook",
+      "nbaId": 1626188
+    },
+    {
+      "name": "Tyler Cook",
+      "nbaId": 1629076
+    },
+    {
+      "name": "Charles Cooke",
+      "nbaId": 1628429
+    },
+    {
+      "name": "Jack Cooley",
+      "nbaId": 204022
+    },
+    {
+      "name": "Sharife Cooper",
+      "nbaId": 1630536
+    },
+    {
+      "name": "Chris Copeland",
+      "nbaId": 203142
+    },
+    {
+      "name": "Petr Cornelie",
+      "nbaId": 1627822
+    },
+    {
+      "name": "Matt Costello",
+      "nbaId": 1627856
+    },
+    {
+      "name": "DeMarcus Cousins",
+      "nbaId": 202326
+    },
+    {
+      "name": "Bob Cousy",
+      "nbaId": 600003
+    },
+    {
+      "name": "Robert Covington",
+      "nbaId": 203496
+    },
+    {
+      "name": "Dave Cowens",
+      "nbaId": 76462
+    },
+    {
+      "name": "Allen Crabbe",
+      "nbaId": 203459
+    },
+    {
+      "name": "Torrey Craig",
+      "nbaId": 1628470
+    },
+    {
+      "name": "Jamal Crawford",
+      "nbaId": 2037
+    },
+    {
+      "name": "Jordan Crawford",
+      "nbaId": 202348
+    },
+    {
+      "name": "Jae Crowder",
+      "nbaId": 203109
+    },
+    {
+      "name": "Jarrett Culver",
+      "nbaId": 1629633
+    },
+    {
+      "name": "Billy Cunningham",
+      "nbaId": 76487
+    },
+    {
+      "name": "Cade Cunningham",
+      "nbaId": 1630595
+    },
+    {
+      "name": "Dante Cunningham",
+      "nbaId": 201967
+    },
+    {
+      "name": "Jared Cunningham",
+      "nbaId": 203099
+    },
+    {
+      "name": "Dell Curry",
+      "nbaId": 209
+    },
+    {
+      "name": "Eddy Curry",
+      "nbaId": 2201
+    },
+    {
+      "name": "Michael Curry",
+      "nbaId": 688
+    },
+    {
+      "name": "Seth Curry",
+      "nbaId": 203552
+    },
+    {
+      "name": "Samuel Dalembert",
+      "nbaId": 2223
+    },
+    {
+      "name": "Erick Dampier",
+      "nbaId": 956
+    },
+    {
+      "name": "Antonio Daniels",
+      "nbaId": 1498
+    },
+    {
+      "name": "Marquis Daniels",
+      "nbaId": 2605
+    },
+    {
+      "name": "Troy Daniels",
+      "nbaId": 203584
+    },
+    {
+      "name": "Adrian Dantley",
+      "nbaId": 76504
+    },
+    {
+      "name": "Nate Darling",
+      "nbaId": 1630268
+    },
+    {
+      "name": "Anthony Davis",
+      "nbaId": 203076
+    },
+    {
+      "name": "Baron Davis",
+      "nbaId": 1884
+    },
+    {
+      "name": "Dale Davis",
+      "nbaId": 905
+    },
+    {
+      "name": "Deyonta Davis",
+      "nbaId": 1627738
+    },
+    {
+      "name": "Ed Davis",
+      "nbaId": 202334
+    },
+    {
+      "name": "Hubert Davis",
+      "nbaId": 93
+    },
+    {
+      "name": "Terence Davis",
+      "nbaId": 1629056
+    },
+    {
+      "name": "Tyler Davis",
+      "nbaId": 1629093
+    },
+    {
+      "name": "Branden Dawson",
+      "nbaId": 1626183
+    },
+    {
+      "name": "Austin Daye",
+      "nbaId": 201948
+    },
+    {
+      "name": "Dave DeBusschere",
+      "nbaId": 76545
+    },
+    {
+      "name": "Javin DeLaurier",
+      "nbaId": 1629602
+    },
+    {
+      "name": "DeMar DeRozan",
+      "nbaId": 201942
+    },
+    {
+      "name": "Gabriel Deck",
+      "nbaId": 1630466
+    },
+    {
+      "name": "Dewayne Dedmon",
+      "nbaId": 203473
+    },
+    {
+      "name": "Bryce Dejean-Jones",
+      "nbaId": 1626214
+    },
+    {
+      "name": "Sam Dekker",
+      "nbaId": 1626155
+    },
+    {
+      "name": "Vinny Del Negro",
+      "nbaId": 219
+    },
+    {
+      "name": "Malcolm Delaney",
+      "nbaId": 1627098
+    },
+    {
+      "name": "Bison Dele",
+      "nbaId": 183
+    },
+    {
+      "name": "Ángel Delgado",
+      "nbaId": 1629116
+    },
+    {
+      "name": "Matthew Dellavedova",
+      "nbaId": 203521
+    },
+    {
+      "name": "Luol Deng",
+      "nbaId": 2736
+    },
+    {
+      "name": "Marcus Derrickson",
+      "nbaId": 1629094
+    },
+    {
+      "name": "Donte DiVincenzo",
+      "nbaId": 1628978
+    },
+    {
+      "name": "Mamadi Diakite",
+      "nbaId": 1629603
+    },
+    {
+      "name": "Cheick Diallo",
+      "nbaId": 1627767
+    },
+    {
+      "name": "Hamidou Diallo",
+      "nbaId": 1628977
+    },
+    {
+      "name": "Boris Diaw",
+      "nbaId": 2564
+    },
+    {
+      "name": "Yakhouba Diawara",
+      "nbaId": 200821
+    },
+    {
+      "name": "Michael Dickerson",
+      "nbaId": 1722
+    },
+    {
+      "name": "Gorgui Dieng",
+      "nbaId": 203476
+    },
+    {
+      "name": "Spencer Dinwiddie",
+      "nbaId": 203915
+    },
+    {
+      "name": "Vlade Divac",
+      "nbaId": 124
+    },
+    {
+      "name": "Tyler Dorsey",
+      "nbaId": 1628416
+    },
+    {
+      "name": "Luguentz Dort",
+      "nbaId": 1629652
+    },
+    {
+      "name": "Ayo Dosunmu",
+      "nbaId": 1630245
+    },
+    {
+      "name": "Damyean Dotson",
+      "nbaId": 1628422
+    },
+    {
+      "name": "Devon Dotson",
+      "nbaId": 1629653
+    },
+    {
+      "name": "Sherman Douglas",
+      "nbaId": 428
+    },
+    {
+      "name": "Toney Douglas",
+      "nbaId": 201962
+    },
+    {
+      "name": "Chris Douglas-Roberts",
+      "nbaId": 201604
+    },
+    {
+      "name": "Sekou Doumbouya",
+      "nbaId": 1629635
+    },
+    {
+      "name": "Milton Doyle",
+      "nbaId": 1628495
+    },
+    {
+      "name": "PJ Dozier",
+      "nbaId": 1628408
+    },
+    {
+      "name": "Goran Dragić",
+      "nbaId": 201609
+    },
+    {
+      "name": "Larry Drew II",
+      "nbaId": 203580
+    },
+    {
+      "name": "Clyde Drexler",
+      "nbaId": 17
+    },
+    {
+      "name": "Andre Drummond",
+      "nbaId": 203083
+    },
+    {
+      "name": "Chris Duarte",
+      "nbaId": 1630537
+    },
+    {
+      "name": "Jared Dudley",
+      "nbaId": 201162
+    },
+    {
+      "name": "Duje Dukan",
+      "nbaId": 1626251
+    },
+    {
+      "name": "David Duke Jr.",
+      "nbaId": 1630561
+    },
+    {
+      "name": "Joe Dumars",
+      "nbaId": 247
+    },
+    {
+      "name": "Kris Dunn",
+      "nbaId": 1627739
+    },
+    {
+      "name": "Trevon Duval",
+      "nbaId": 1628979
+    },
+    {
+      "name": "Cleanthony Early",
+      "nbaId": 203921
+    },
+    {
+      "name": "Jaime Echenique",
+      "nbaId": 1630693
+    },
+    {
+      "name": "Jarell Eddie",
+      "nbaId": 204067
+    },
+    {
+      "name": "Carsen Edwards",
+      "nbaId": 1629035
+    },
+    {
+      "name": "Kessler Edwards",
+      "nbaId": 1630556
+    },
+    {
+      "name": "Rob Edwards",
+      "nbaId": 1630306
+    },
+    {
+      "name": "Mario Elie",
+      "nbaId": 53
+    },
+    {
+      "name": "CJ Elleby",
+      "nbaId": 1629604
+    },
+    {
+      "name": "Henry Ellenson",
+      "nbaId": 1627740
+    },
+    {
+      "name": "Wayne Ellington",
+      "nbaId": 201961
+    },
+    {
+      "name": "Dale Ellis",
+      "nbaId": 107
+    },
+    {
+      "name": "Monta Ellis",
+      "nbaId": 101145
+    },
+    {
+      "name": "James Ennis III",
+      "nbaId": 203516
+    },
+    {
+      "name": "Tyler Ennis",
+      "nbaId": 203898
+    },
+    {
+      "name": "Drew Eubanks",
+      "nbaId": 1629234
+    },
+    {
+      "name": "Jacob Evans",
+      "nbaId": 1628980
+    },
+    {
+      "name": "Jawun Evans",
+      "nbaId": 1628393
+    },
+    {
+      "name": "Jeremy Evans",
+      "nbaId": 202379
+    },
+    {
+      "name": "Tyreke Evans",
+      "nbaId": 201936
+    },
+    {
+      "name": "Dante Exum",
+      "nbaId": 203957
+    },
+    {
+      "name": "Festus Ezeli",
+      "nbaId": 203105
+    },
+    {
+      "name": "Tacko Fall",
+      "nbaId": 1629605
+    },
+    {
+      "name": "Kenneth Faried",
+      "nbaId": 202702
+    },
+    {
+      "name": "Jordan Farmar",
+      "nbaId": 200770
+    },
+    {
+      "name": "Derrick Favors",
+      "nbaId": 202324
+    },
+    {
+      "name": "Kay Felder",
+      "nbaId": 1627770
+    },
+    {
+      "name": "Cristiano Felício",
+      "nbaId": 1626245
+    },
+    {
+      "name": "Carrick Felix",
+      "nbaId": 203467
+    },
+    {
+      "name": "Raymond Felton",
+      "nbaId": 101109
+    },
+    {
+      "name": "Terrance Ferguson",
+      "nbaId": 1628390
+    },
+    {
+      "name": "Rudy Fernández",
+      "nbaId": 201164
+    },
+    {
+      "name": "Bruno Fernando",
+      "nbaId": 1628981
+    },
+    {
+      "name": "Yogi Ferrell",
+      "nbaId": 1627812
+    },
+    {
+      "name": "Dorian Finney-Smith",
+      "nbaId": 1627827
+    },
+    {
+      "name": "Malik Fitts",
+      "nbaId": 1630238
+    },
+    {
+      "name": "Malachi Flynn",
+      "nbaId": 1630201
+    },
+    {
+      "name": "Bryn Forbes",
+      "nbaId": 1627854
+    },
+    {
+      "name": "Aleem Ford",
+      "nbaId": 1630758
+    },
+    {
+      "name": "T.J. Ford",
+      "nbaId": 2551
+    },
+    {
+      "name": "Trent Forrest",
+      "nbaId": 1630235
+    },
+    {
+      "name": "Danny Fortson",
+      "nbaId": 1504
+    },
+    {
+      "name": "Evan Fournier",
+      "nbaId": 203095
+    },
+    {
+      "name": "Randy Foye",
+      "nbaId": 200751
+    },
+    {
+      "name": "Adonal Foyle",
+      "nbaId": 1502
+    },
+    {
+      "name": "Steve Francis",
+      "nbaId": 1883
+    },
+    {
+      "name": "Robert Franks",
+      "nbaId": 1629606
+    },
+    {
+      "name": "Tim Frazier",
+      "nbaId": 204025
+    },
+    {
+      "name": "Walt Frazier",
+      "nbaId": 76750
+    },
+    {
+      "name": "Jimmer Fredette",
+      "nbaId": 202690
+    },
+    {
+      "name": "Enes Freedom",
+      "nbaId": 202683
+    },
+    {
+      "name": "Channing Frye",
+      "nbaId": 101112
+    },
+    {
+      "name": "Markelle Fultz",
+      "nbaId": 1628365
+    },
+    {
+      "name": "Wenyen Gabriel",
+      "nbaId": 1629117
+    },
+    {
+      "name": "Daniel Gafford",
+      "nbaId": 1629655
+    },
+    {
+      "name": "Danilo Gallinari",
+      "nbaId": 201568
+    },
+    {
+      "name": "Langston Galloway",
+      "nbaId": 204038
+    },
+    {
+      "name": "Patricio Garino",
+      "nbaId": 1627868
+    },
+    {
+      "name": "Darius Garland",
+      "nbaId": 1629636
+    },
+    {
+      "name": "Marcus Garrett",
+      "nbaId": 1630585
+    },
+    {
+      "name": "Pat Garrity",
+      "nbaId": 1727
+    },
+    {
+      "name": "Usman Garuba",
+      "nbaId": 1630586
+    },
+    {
+      "name": "Luka Garza",
+      "nbaId": 1630568
+    },
+    {
+      "name": "Marc Gasol",
+      "nbaId": 201188
+    },
+    {
+      "name": "Rudy Gay",
+      "nbaId": 200752
+    },
+    {
+      "name": "Michael Gbinije",
+      "nbaId": 1627771
+    },
+    {
+      "name": "Alonzo Gee",
+      "nbaId": 202087
+    },
+    {
+      "name": "Jimmy Butler",
+      "nbaId": 202710
+    },
+    {
+      "name": "Penny Hardaway",
+      "nbaId": 358
+    },
+    {
+      "name": "Jason Kidd",
+      "action": {
+        "file": "action-467.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jason_Kidd_mavs_allison.jpg"
+      }
+    },
+    {
+      "name": "Brandon Roy",
+      "action": {
+        "file": "action-200750.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Brandon_Roy_Wizards.jpg"
+      }
+    },
+    {
+      "name": "Patrick Ewing",
+      "action": {
+        "file": "action-121.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_ca._1995_cropped.jpg"
+      }
+    }
+  ]
 }
