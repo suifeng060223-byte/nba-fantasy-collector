@@ -1,0 +1,56 @@
+#matches {overflow-wrap:anywhere; --ice:#81e6ff; --gold:#ffda77}
+#matches .chapters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+#matches .panel,#matches .matchNote,#matches .scoreboard {
+ margin:0;min-width:0;padding:16px;border:1px solid #88caff38;border-radius:18px;
+ background:linear-gradient(125deg,#182c46,#0c1324 80%)
+}
+#matches .chapters article {display:flex;align-items:start;flex-direction:column}
+#matches .chapters button {margin-top:auto;width:100%}
+#matches .locked {filter:saturate(.55);color:#b6c5da}
+#matches .crest,#matches .scoreRow strong {display:block;width:56px;height:56px;object-fit:contain;margin-bottom:6px}
+#matches .eyebrow {font:800 13px system-ui;letter-spacing:2px;color:var(--ice)}
+#matches h3 {margin:14px 0 8px}
+#matches p {font-size:14px;color:#c1d2ea;margin:7px 0 14px}
+#matches .matchNote {margin:12px 0;line-height:1.8;font-size:14px;border-left:3px solid var(--gold)}
+#matches .stars,#matches .matchNote b {color:var(--gold)}
+#matches .opponent .crest {float:left;margin-right:12px}
+#matches summary {cursor:pointer;color:var(--ice)}
+#matches .matchSlots {display:grid;gap:8px;margin:12px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#matches label {display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;padding:8px;background:#13223b;border-radius:10px;font-size:14px}
+#matches label b {color:var(--ice)}
+#matches select {width:100%;min-width:0;background:#080f1e;color:white;padding:10px;border:1px solid #34557d;border-radius:7px}
+#matches .issues {color:#ffda9a;line-height:1.8}
+#matches .scoreboard {text-align:center;background:radial-gradient(ellipse at top,#22568d,#10192c 70%);border-bottom:3px solid var(--gold)}
+#matches .scoreRow {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-weight:800;font-size:13px;margin:14px 0}
+#matches .scoreRow b {font:bold clamp(26px,7vw,60px) system-ui;font-variant-numeric:tabular-nums}
+#matches .scoreRow .crest,#matches .scoreRow strong {margin:0 auto 6px}
+#matches .scoreRow strong {font:italic 1000 26px/56px system-ui;background:linear-gradient(140deg,#fff2af,#f59b29);color:#151f39;border-radius:50%}
+#matches .action-row {display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#matches button {min-height:42px}
+#matches .commentary {background:#080e1b;border-radius:12px;padding:10px;overflow:auto;height:156px;color:#b0bfd6;font-size:13px;line-height:2}
+#matches .commentary div:first-child {color:var(--ice);font-weight:bold}
+#matches .tableWrap {overflow-x:auto;border-radius:12px}
+#matches table {border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+#matches :is(td,th) {padding:10px;text-align:center;background:#111d30;border-bottom:1px solid #273a58}
+#matches th {color:var(--ice)}
+#matches :is(td,th):first-child {position:sticky;left:0;text-align:left;background:#1a2943;white-space:normal;min-width:114px;max-width:165px}
+@media(max-width:520px){
+ #matches .scoreboard {padding:12px 4px}
+ #matches .action-row button {flex:auto;padding:9px;font-size:13px}
+ #matches .chapters {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #matches .chapters article {padding:10px;font-size:12px}
+ #matches .chapters :is(p,button) {font-size:12px}
+ #matches .chapters button {padding:8px 2px}
+}
+#matches .prizeTrack {display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0;padding:12px 15px;border-radius:14px;background:linear-gradient(105deg,#193248,#101a30);font-size:14px}
+#matches .prizeTrack b,#matches .prizeResult strong {color:var(--gold)}
+#matches .prizeTrack progress,#matches .prizeTrack small {grid-column:1/-1;width:100%;accent-color:var(--gold);color:#d2e1f7;line-height:1.6}
+#matches .prizeTrack progress {height:9px}
+#matches .prizeResult>strong {font-size:22px}
+#matches .payout {color:var(--ice);font-weight:bold;font-size:17px}
+#matches .prizeResult ul {padding:8px 0;margin:8px 0;border-block:1px solid #ffffff25}
+#matches .prizeResult li {display:flex;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ #matches .payout {animation:rewardIn .45s ease-out}
+ @keyframes rewardIn {from {transform:translateY(8px);opacity:.2} to {transform:translateY(0);opacity:1}}
+}
