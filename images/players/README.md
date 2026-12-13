@@ -2,12 +2,13 @@
 
 GitHub Pages 按相对路径读取同目录的 manifest.json。请通过 HTTP 打开游戏。直接打开 file:// 文件时浏览器可能禁止读取清单。
 
-本次清单收录 951 名球员的独立头像，另有 33 张比赛照。部分历史球员使用可辨认本人的赛场、大学时期、执教或其他公开活动照片。不同赛季复用同一名球员的照片。统计只包含清单内的本地图片，在线回退结果不计入。
+本次清单收录 951 名球员的独立头像，另有 35 名球员的 36 张比赛照。基础评分达到 98 的 34 张 GOAT 卡均有本地比赛照，涉及 15 名球员。部分历史球员使用可辨认本人的赛场、大学时期、执教或其他公开活动照片。统计只包含清单内的本地图片，在线回退结果不计入。
 
 - name 使用卡牌的球员本名。匹配时忽略重音符号、空格及标点。不要用赛季卡名作为键。
 - nbaId 对应同目录的数字编号.webp。头像来自 https://cdn.nba.com/headshots/nba/latest/260x190/{nbaId}.png ，转换为 WebP，已排除重复的默认剪影。编号参考 [nba_api 球员表](https://github.com/swar/nba_api/blob/master/src/nba_api/stats/library/data.py)，同名球员需单独核对。
 - 其他头像用 portrait.file 指向 portraits/ 下的 WebP 文件。portrait.source 保存来源链接，portrait.credit 保存署名，portrait.license 在有许可链接时填写。每条记录使用 nbaId 或 portrait 其中一种头像来源。
 - action.file 指向比赛照片。action.source 链接到 Wikimedia Commons 原文件说明页，列有作者、来源和各自的许可条件。详情页会随实际加载的图片更新来源链接。照片按球员匹配，不保证与卡牌赛季和球队相同。
+- actionByCard 以完整卡名为键。指定照片加载失败时先回退至该球员的 action，再尝试头像。魔术师约翰逊 2K11 使用湖人时期运球照，2K15 使用 1987 年总决赛上篮照。奥拉朱旺 2K21 使用休斯敦大学对阵杜克大学的扣篮照。
 
 ## 新增头像来源
 

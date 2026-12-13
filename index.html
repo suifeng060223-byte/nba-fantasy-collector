@@ -836,7 +836,7 @@ const ACTION_PHOTOS={
 'Luka Doncic':{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Don%C4%8Di%C4%87_2021.jpg?width=700',credit:'Luka Dončić · Mavericks game photo · Erik Drost',source:'https://commons.wikimedia.org/wiki/File:Luka_Don%C4%8Di%C4%87_2021.jpg',position:'center 38%'}
 };
 const localPhotos=new Map();
-function photoOptions(name,preferAction){
+function photoOptions(name,preferAction,cardId){
  const local=localPhotos.get(photoKey(name));
  const portrait=local?.portrait;
  const nba=local?.nbaId;
@@ -846,21 +846,20 @@ function photoOptions(name,preferAction){
  const remote=nba
   ? {...head,url:'https://cdn.nba.com/headshots/nba/latest/260x190/'+nba+'.png'}
   : !portrait && findPhoto(PLAYER_PHOTOS,name);
- const action=local?.action;
- const game=action && {url:'images/players/'+action.file,credit:'Wikimedia Commons',source:action.source};
+ const games=[local?.actionByCard?.[cardId],local?.action].filter(Boolean)
+  .map(photo=>({credit:'Wikimedia Commons',...photo,url:'images/players/'+photo.file,action:true}));
  const onlineGame=findPhoto(ACTION_PHOTOS,name);
- // Keep both local variants ahead of any network request when the preferred file fails.
- const localGame=game && {...game,action:true};
+ // Try the card-specific shot, then the player's default, before going online.
  const fallbackGame=onlineGame && {...onlineGame,action:true};
  const candidates=preferAction
-  ? [localGame,head,fallbackGame,remote]
-  : [head,localGame,remote,fallbackGame];
+  ? [...games,head,fallbackGame,remote]
+  : [head,...games,remote,fallbackGame];
  return candidates.filter(Boolean);
 }
 function portraitHTML(p,rarityOverride){
  const name=p[6]||p[0], rarity=rarityOverride||p[4];
  const prefer=rarity!=='普通'||Number(p[3])>=90;
- return `<div class="portrait" data-player="${encodeURIComponent(name)}" data-action="${Number(prefer)}"></div>`;
+ return `<div class="portrait" data-player="${encodeURIComponent(name)}" data-card-id="${encodeURIComponent(p[0])}" data-action="${Number(prefer)}"></div>`;
 }
 // Only query biographies for visible players whose configured images failed.
 const biographyPhotos=new Map();
@@ -879,7 +878,7 @@ function biographyPhoto(name){
 }
 function loadPortrait(el){
  const name=decodeURIComponent(el.dataset.player);
- const options=photoOptions(name,el.dataset.action==='1');
+ const options=photoOptions(name,el.dataset.action==='1',decodeURIComponent(el.dataset.cardId));
  const caption=el.nextElementSibling?.matches('.photo-caption')?el.nextElementSibling:null;
  const detail=el.closest('.detail-layout');
  const credit=detail?.querySelector('.photo-source');

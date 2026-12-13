@@ -186,7 +186,20 @@
     },
     {
       "name": "Magic Johnson",
-      "nbaId": 77142
+      "nbaId": 77142,
+      "action": {
+        "file": "action-77142.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Magic_johnson_lakers_1980_02.jpg",
+        "credit": "湖人时期 · El Gráfico 第 3152 期 · 摄影者不详 / Public domain"
+      },
+      "actionByCard": {
+        "Magic Johnson · 2K15": {
+          "file": "action-77142-2k15.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1987_NBA_Finals_Lipofsky.jpg",
+          "credit": "1987 年 NBA 总决赛 · 湖人对凯尔特人 · Steve Lipofsky www.Basketballphoto.com / CC BY 3.0",
+          "license": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      }
     },
     {
       "name": "Larry Bird",
@@ -198,7 +211,12 @@
     },
     {
       "name": "Hakeem Olajuwon",
-      "nbaId": 165
+      "nbaId": 165,
+      "action": {
+        "file": "action-165.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Hakeem_at_University_of_Houston.jpg",
+        "credit": "休斯敦大学对杜克大学 · Dwight Andrews, The Daily Cougar (1984) / Public domain"
+      }
     },
     {
       "name": "Kareem Abdul-Jabbar",

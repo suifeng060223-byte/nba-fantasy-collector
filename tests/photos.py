@@ -22,6 +22,9 @@ for entry in players:
             if kind == 'portrait':
                 assert photo['credit'].strip()
             files.append(library / photo['file'])
+    for photo in entry.get('actionByCard', {}).values():
+        assert photo['source'].startswith('https://') and photo['credit'].strip()
+        files.append(library / photo['file'])
 assert set(files) == {f for f in library.rglob('*') if f.suffix in ('.webp', '.jpg')}
 assert len(files) == len({hashlib.sha256(f.read_bytes()).digest() for f in files})
 
@@ -50,6 +53,7 @@ with sync_playwright() as pw:
         if(entry.nbaId)files.push(entry.nbaId+'.webp');
         if(entry.portrait)files.push(entry.portrait.file);
         if(entry.action)files.push(entry.action.file);
+        for(const photo of Object.values(entry.actionByCard||{}))files.push(photo.file);
       }
       for(let i=0;i<files.length;i+=20){
         await Promise.all(files.slice(i,i+20).map(file=>{
@@ -76,6 +80,31 @@ with sync_playwright() as pw:
     assert result['players'] == len(players)
     assert result['all'][2:4] == [93,93]
     assert result['portraits'] == (len(players) if csv else 93)
+    goat = page.evaluate("""async () => {
+      const grid=document.createElement('div');
+      document.body.append(grid);
+      const rows=rarityPool('GOAT');
+      grid.innerHTML=rows.map(p=>cardHTML({id:p[0],rarity:'GOAT'})).join('');
+      await new Promise(resolve=>requestAnimationFrame(resolve));
+      const cards=[...grid.querySelectorAll('.rarity-GOAT')];
+      const loaded=await Promise.all(cards.map(async (card,i)=>{
+        const img=card.querySelector('.action-photo img');
+        await img.decode();
+        if(!img.naturalWidth || card.querySelector('.photo-caption').textContent!=='比赛实拍')
+          throw new Error(rows[i][0]);
+        return [rows[i][0],img.getAttribute('src')];
+      }));
+      grid.remove();
+      return Object.fromEntries(loaded);
+    }""")
+    assert len(goat) == result['GOAT'][0] == 34
+    assert all(url.startswith('images/players/action-') for url in goat.values())
+    assert goat['Magic Johnson · 2K11'].endswith('/action-77142.jpg')
+    assert goat['Magic Johnson · 2K15'].endswith('/action-77142-2k15.jpg')
+    assert goat['Hakeem Olajuwon · 2K21'].endswith('/action-165.jpg')
+    page.evaluate("showPlayerDetail(encodeURIComponent('Magic Johnson · 2K15'))")
+    page.wait_for_selector('#detail .photo-license')
+    assert 'Steve Lipofsky' in page.inner_text('#detail .photo-source')
     if csv:
         page.evaluate("showPlayerDetail(encodeURIComponent('Mark Aguirre'))")
         page.wait_for_function("document.querySelector('#detail img')?.naturalWidth>0")
