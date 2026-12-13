@@ -98,6 +98,23 @@ with sync_playwright() as pw:
         }""")
         assert page.locator('#collectionGrid .card').count()==36
         fits()
+        js("""() => {
+          state.owned=DB.filter(p=>p[1]==='湖人').map((p,i)=>({id:p[0],uid:i+10001}));
+          save();state.owned=[];save();switchTab('album');
+        }""")
+        assert page.locator('[data-filter=club] option').count()==31
+        assert js("state.album['Kobe Bryant']===98")
+        assert js("""() => {
+          const coins=state.coins;
+          Album.claim(0);Album.claim(0);
+          return state.coins===coins+500;
+        }""")
+        page.select_option('[data-filter=draft]','1996')
+        page.select_option('[data-filter=have]','已获得')
+        assert page.locator('#albumCards .card').count()>0
+        fits()
+        js("toggleLite()")
+        assert js("document.documentElement.classList.contains('lite')")
         assert not errors,errors
         page.close()
     browser.close()

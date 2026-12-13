@@ -32,3 +32,27 @@ footer button{margin:4px 0}
 .review .portrait{width:64px;height:78px;border-radius:10px;margin:0}
 #matches .review label{display:inline-flex;gap:5px;margin-top:5px;padding:4px;font-size:12px}
 #matches .review select{width:68px;padding:6px 2px}
+.albumFilters{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:12px 0}
+.albumFilters select{padding:11px 6px;min-width:0;border-radius:10px;color:white;background:#132440;border:1px solid #355279}
+#album summary{cursor:pointer;padding:15px 0;color:#9ddfff}
+.albumItem{min-width:0;display:flex;flex-direction:column;gap:6px}
+.albumItem small{color:#b6c7de}
+.albumItem.owned small,#albumStatus{color:#ffda77}
+.albumItem:not(.owned) .card{filter:saturate(.48)}
+.albumItem .card{flex:1}
+.card.rarity-GOAT .edition-tag:before,.goat .door-wing:before{content:'♛';font-size:19px;color:var(--gem);text-shadow:0 1px #805a22,0 2px #6e4204,0 0 9px var(--gem)}
+.goat .door-wing:before{font-size:clamp(46px,11vw,106px)}
+[data-goat="公牛"]{--pattern:repeating-conic-gradient(from -20deg at 20% 130%,#ff451e77 0deg,transparent 7deg,#100008 14deg)}
+[data-goat="湖人"],[data-goat="雷霆"]{--pattern:repeating-linear-gradient(122deg,transparent 0 19px,var(--gem) 20px,transparent 22px 53px)}
+[data-goat="凯尔特人"]{--pattern:repeating-conic-gradient(from 20deg at 18% 15%,#88ffc877 0deg,transparent 22deg,#004331 44deg)}
+[data-goat="勇士"]{--pattern:radial-gradient(ellipse at top right,#fbd742aa,transparent 54%)}
+[data-goat="马刺"]{--pattern:repeating-linear-gradient(115deg,#c3c3ca55,#0006 22px,#fafaff99 24px,#22242c55 38px)}
+[data-goat="热火"]{--pattern:radial-gradient(ellipse at 35% 110%,#ffec33,#ff491488 31%,transparent 75%)}
+[data-goat="掘金"]{--pattern:repeating-radial-gradient(circle at bottom,#ffcb4666 0px,transparent 3px 29px)}
+.card.rarity-GOAT .foil{position:absolute;inset:0;pointer-events:none;background:var(--pattern,linear-gradient(35deg,transparent,var(--glow),transparent));opacity:.65;z-index:0}
+.card.rarity-GOAT>:not(.foil){position:relative;z-index:2}
+.card.rarity-GOAT:after,.card.rarity-GOAT:before,.goat .door-player .card:after{z-index:1;pointer-events:none}
+.card.rarity-GOAT .portrait{background-color:#08142b}
+.card.decorated .serial{border-bottom:2px solid #ffcf68}
+.lite *,.lite *:before,.lite *:after{animation:none!important;transition:none!important}
+.lite .door-sparks,.lite .card .foil{display:none}

@@ -96,6 +96,7 @@ function restoreData(data){
  const value={...fresh(),...data,unlimitedGems:isTestMode()};
  if(![value.lineup,value.tasks,value.achievements].every(record)||!Array.isArray(value.exchangeSelection))throw Error('阵容或任务格式错误');
  if(!Array.isArray(value.market)||value.market.some(c=>!player(c.id)||!valid(c.price)||!/^\w+$/.test(c.slot)||c.rarity!==rarityByOVR(player(c.id)[3])))throw Error('市场数据异常');
+ if(value.album&&(!record(value.album)||Object.values(value.album).some(n=>!valid(n)||n>99)))throw Error('历史图鉴数据异常');
  if(value.matches){
   if(value.matches.ballot&&(!Array.isArray(value.matches.ballot)||value.matches.ballot.some(x=>!Array.isArray(x)||typeof x[0]!=="string"||!valid(x[1])||x[1]>10)))throw Error("评分记录异常");
   const m=value.matches;
