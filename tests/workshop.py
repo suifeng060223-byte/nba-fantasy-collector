@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         def click(selector):
             page.locator(selector).first.click()
         def ready():
-            page.wait_for_function("DB.length>=2000&&localPhotos.size>=951")
+            page.wait_for_function("DB.length>=2028&&localPhotos.size>=951")
         start=monotonic()
         page.goto(url)
         ready()
@@ -46,10 +46,22 @@ with sync_playwright() as pw:
         print(width,'first game seconds',round(monotonic()-start,2),flush=True)
         fits()
         assert js('state.matches.daily.count===1')
+        assert page.locator('.review').count()==10
+        assert page.locator('.review select').first.select_option('9')==['9']
+        assert js("state.matches.ballot[0][1]===9")
+        assert js("""() => {
+          if(pairings.length!==12||DB.some(p=>!POS.includes(p[2])||p[3]<60||p[3]>99))return false;
+          for(const g of pairings){
+            const cards=g.players.map(([name])=>({data:player(name+' · '+seasonLabel(g.year)),id:name+' · '+seasonLabel(g.year)}));
+            if(links(cards).active.length!==1||links(cards.slice(1)).active.length)return false;
+          }
+          const cold=performance({pts:2,fga:12,fg:1,stl:0,blk:0,to:0,reb:1,ast:0},false);
+          return cold.note.includes('冰凉')&&cold.grade<5;
+        }""")
         page.reload()
         ready()
         js('starterGift()')
-        assert js('state.owned.length===10&&state.matches.daily.count===1&&!document.querySelector("#guideNext")')
+        assert js('state.owned.length===10&&state.matches.ballot[0][1]===9&&state.matches.daily.count===1&&!document.querySelector("#guideNext")')
         js("switchTab('lineup')")
         fits()
         assert js("""() => {

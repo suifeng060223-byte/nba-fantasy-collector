@@ -18,6 +18,14 @@
         "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_18112009_1.jpg",
         "credit": "Keith Allison / CC BY-SA 2.0",
         "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "actionByCard": {
+        "LeBron James · 2012–13": {
+          "file": "action-james-heat.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_bringing_ball_up_the_court.jpg",
+          "credit": "Keith Allison / CC BY-SA 2.0",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
       }
     },
     {
@@ -6067,6 +6075,51 @@
         "credit": "jan fante / CC BY-SA 2.0",
         "license": "https://creativecommons.org/licenses/by-sa/2.0",
         "file": "portraits/mickaelgelabale.webp"
+      }
+    },
+    {
+      "name": "Blake Griffin",
+      "portrait": {
+        "file": "portraits/blakegriffin.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Blake_Griffin_2.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-blakegriffin.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Blake_Griffin_with_ball_20131118_Clippers_v_Grizzles.jpg",
+        "credit": "Verse Photography / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "name": "DeAndre Jordan",
+      "portrait": {
+        "file": "portraits/deandrejordan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeAndre_Jordan_crop.jpg",
+        "credit": "Verse Photography / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-deandrejordan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeAndre_Jordan_free_throw.jpg",
+        "credit": "LWY / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "name": "Jamal Murray",
+      "portrait": {
+        "file": "portraits/jamalmurray.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jamal_Murray_2020_(cropped).jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-jamalmurray.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jamal_Murray_free_throw_(cropped).jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     }
   ]

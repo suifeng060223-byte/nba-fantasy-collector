@@ -22,3 +22,13 @@ footer button{margin:4px 0}
 }
 .card .photo-caption{white-space:normal;line-height:1.25;height:auto;min-height:14px}
 .card .portrait img[src$="action-mosesmalone.jpg"]{object-position:55% 23%}
+.duos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,307px),1fr));gap:10px}
+.pair,.review{padding:13px;background:#0a162b;border-radius:15px;border:1px solid #314767;font-size:14px}
+.pair.lit{background:linear-gradient(115deg,#3c2c19,#182644);border-color:#dda955}
+.pair strong,.review strong{color:#ffda77}
+.pair p,#matches .review p{font-size:12px;line-height:1.65;color:#c6d6ef;margin:7px 0}
+#pairings summary,.reviews summary{padding:15px 0;color:#98ddff;cursor:pointer}
+.review{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px}
+.review .portrait{width:64px;height:78px;border-radius:10px;margin:0}
+#matches .review label{display:inline-flex;gap:5px;margin-top:5px;padding:4px;font-size:12px}
+#matches .review select{width:68px;padding:6px 2px}

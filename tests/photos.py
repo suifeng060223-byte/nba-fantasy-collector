@@ -31,7 +31,7 @@ assert len(files) == len({hashlib.sha256(f.read_bytes()).digest() for f in files
 def serve(route):
     url = route.request.url
     if url.startswith('http://game.test/'):
-        path = root / url.removeprefix('http://game.test/')
+        path = root / url.removeprefix('http://game.test/').split('?')[0]
         if path.is_file():
             return route.fulfill(path=path)
     if csv and url.endswith('nba_players.csv'):

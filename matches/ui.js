@@ -56,7 +56,8 @@ const Matches=(()=>{
   shownWeek=weekNumber();
   const ids=weekIds(shownWeek);
   const count=ids.filter(i=>m.wins[i]===shownWeek).length;
-  return `<div class="section-head"><h2>比赛中心</h2><span class="muted">${isTestMode()?'测试':'正常'}模式</span></div>
+  return `${m.ballot?.some(x=>x[1])?`<details><summary>上次我的评分 · 本机</summary>${m.ballot.filter(x=>x[1]).map(([name,n])=>esc(name)+' · '+Number(n)+' 分').join('<br>')}</details>`:''}
+  <div class="section-head"><h2>比赛中心</h2><span class="muted">${isTestMode()?'测试':'正常'}模式</span></div>
    <div class="action-row">${btn('历史征服','history',weekly?'secondary':'')}${btn('限制阵容挑战','weekly',weekly?'':'secondary')}</div>`+
   dailyTrack(m)+
   (weekly?`<div class="matchNote">每周一 00:00 UTC 轮换 · 本周 ${count}/3<br>距离轮换 <b id="matchClock">${countdown()}</b></div>
@@ -93,6 +94,7 @@ const Matches=(()=>{
     }).join('')}</select>`:c?label(c):'空缺'}</label>`;
    }).join('')}</div>
    <p class="issues">${v.errors.map(esc).join('<br>')||'✓ 符合参赛条件'}</p>
+   <p>经典组合 · ${links(v.cards).active.map(g=>g.title).join(' / ')||'暂未激活'}</p>
    <h3>首发战术</h3><div class="action-row" id="matchTactics">${choices()}</div>
    <div class="action-row">${btn('动态比赛','live','',!!v.errors.length)}${btn('快速模拟','quick','secondary',!!v.errors.length)}</div>`;
  }
@@ -118,6 +120,8 @@ const Matches=(()=>{
   const level=weekly?rules[index][3]:77+2*index;
   game=newGame(squad(roster,tactic,Math.min(7,chem)),classicSide(opponent(),level));
 
+  game.teams[0].effects=links(v.cards).effects;
+  game.teams[0].players.forEach((p,i)=>p.tier=v.cards[i].rarity);
   root.scrollIntoView({block:'start'});
   if(quick)finishFast();
   else{render();timer=setInterval(tick,480)}
@@ -235,9 +239,17 @@ const Matches=(()=>{
    ${g.done?`<div class="matchNote">${g.result}<p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${!weekly&&a.points>b.points&&index<11?btn('下一关','go:'+(index+1)):''} ${btn('返回赛程','back','secondary')} ${btn('再战一场','again','secondary')}</div>`:
    `<div id="matchTactics" class="action-row">${choices()}${btn('快速结束','quick')}${btn(g.paused?'继续':'暂停','pause','secondary')}</div>`}
    <div class="commentary">${g.log.slice(0,g.done?g.log.length:5).map(e=>`<div>${e.side==null?'◆':e.side?t.name:'我方'}　${esc(e.text)}</div>`).join('')||'双方就位，等待开球'}</div>
+   ${g.done?reviews(g,t.name,pct):''}
    ${box(a,'梦幻首发')+box(b,t.name)}`;
  }
  root.onchange=e=>{
+  if(e.target.hasAttribute('data-vote')&&game?.done){
+   const id=Number(e.target.dataset.vote);
+   game.votes??={};
+   game.votes[id]=Number(e.target.value);
+   progress().ballot=game.teams.flatMap(t=>t.players).map((p,i)=>[p.name,game.votes[i]||0]);
+   persist();return;
+  }
   const pos=e.target.dataset.slot;
   if(!weekly||index<0||game||!POS.includes(pos))return;
   layout()[pos]=e.target.value;

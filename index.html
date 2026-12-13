@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#080f1e">
-<title>NBA 梦幻收藏家 V4.1</title>
+<title>NBA 梦幻收藏家 V4.2</title>
 <style>
 :root{--bg:#080f1e;--panel:#111d32;--panel2:#172742;--line:#29405f;--text:#f3f7ff;--muted:#9aacc6;--gold:#f5c85b;--cyan:#5de0e6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203a60 0,#0b1527 48%,var(--bg) 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -331,7 +331,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 }
 </style>
 <link rel="stylesheet" href="matches/matches.css?v=4.1">
-<link rel="stylesheet" href="features/game.css?v=41">
+<link rel="stylesheet" href="features/game.css?v=42">
 </head>
 <body>
 <header><div class="brand">🏀 NBA <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">∞</b></div><button class="pill" id="codeButton" onclick="openCodeEntry()">输入代码</button><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header>
@@ -366,7 +366,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 </section>
 <section id="matches" class="view"></section>
 <section id="lineup" class="view">
-<div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员只能出任主位置或允许的备选位置，每名球员只能上阵一次，不同赛季、球队及重复卡不能同时上阵。换位置请先下阵。默认按评分从低到高排列。</p><div class="action-row"><button onclick="recommend()">一键推荐首发</button><button class="secondary" onclick="firstGame()">历史征服首战</button></div><div id="lineupNotice" role="status"></div><div id="lineupFilters" class="panel" style="margin:10px 0"></div><div id="lineupGrid" class="lineup"></div></div>
+<div class="section-head"><h2>梦幻首发阵容</h2><span class="muted">每个位置选择一名球员</span></div><div class="panel"><div class="stat" id="lineupScore">球队评分：0</div><p class="muted">选择球员后自动计算阵容评分。球员只能出任主位置或允许的备选位置，每名球员只能上阵一次，不同赛季、球队及重复卡不能同时上阵。换位置请先下阵。默认按评分从低到高排列。</p><div class="action-row"><button onclick="recommend()">一键推荐首发</button><button class="secondary" onclick="firstGame()">历史征服首战</button></div><div id="lineupNotice" role="status"></div><div id="lineupFilters" class="panel" style="margin:10px 0"></div><div id="lineupGrid" class="lineup"></div><div id="pairings"></div></div>
 </section>
 <section id="tasks" class="view">
 <div class="section-head"><h2>每日挑战</h2><span class="muted">奖励每日重置（本地日期）</span></div><div id="taskList"></div><button class="secondary" onclick="claimAll()">领取所有可领取奖励</button>
@@ -392,11 +392,13 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
  <div class="section-head"><h2>竞技规则</h2></div><div class="panel"><p>🏀 五个位置均需安排球员；同队球员每形成一组搭档，额外增加 8 点默契评分（最多 40 点）。</p><p>🏆 获胜可获得 250 金币和 5 钻石；失败也能获得 60 金币参与奖。</p><p>📅 每日挑战次数在本地日期变化后自动恢复。</p></div>
 </section>
 <div id="saveWarning" role="alert" hidden></div>
-<footer><input type="file" id="backup" accept=".json,application/json" hidden><button class="secondary" onclick="document.getElementById('backup').click()">导入存档</button> <button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V4.1 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
+<footer><input type="file" id="backup" accept=".json,application/json" hidden><button class="secondary" onclick="document.getElementById('backup').click()">导入存档</button> <button class="secondary" onclick="exportSave()">导出存档</button> <button class="danger" onclick="resetGame()">重置存档</button><br><br>NBA 梦幻收藏家 V4.2 · 固定爆率 · 无保底 · 阵容交换 · 传奇黄金王者 · 殿堂动态冰钻 · 球员头像保障 · 双模式独立存档</footer>
 </main>
 <div id="detail" class="overlay"><div class="detail-box"><button class="secondary close-detail" onclick="closeDetail()">关闭</button><div id="detailContent"></div></div></div>
 <div id="doorStage" aria-live="polite"><div class="door-scene"><div class="door-kicker">NBA DREAM COLLECTOR · LEGENDARY MOMENT</div><div class="door-frame" id="doorFrame"><div class="door-glow"></div><div class="door-sparks" aria-hidden="true"></div><div class="door-player" id="doorPlayer"></div><div class="door-wing left"></div><div class="door-wing right"></div></div><div class="door-step" id="doorStep"><small>PLAYER DISCOVERED</small>传奇球员即将登场</div><button class="door-skip" onclick="skipDoorReveal()">跳过动画</button></div></div>
 <div id="reveal"><div class="reveal-inner"><div class="eyebrow">PLAYER DISCOVERED</div><div class="reveal-title" id="revealTitle">新球员加入</div><div class="reveal-sub" id="revealSub">你的收藏又添新成员</div><div id="revealCards"></div><button onclick="closeReveal()">收下球员</button></div></div>
+<script src="matches/data.js?v=42"></script>
+<script src="features/chemistry.js?v=42"></script>
 <script>
 const DB=[
 ["Stephen Curry","勇士","PG",97,"传奇","🎯","Stephen Curry","现役/经典基础卡"],
@@ -1293,6 +1295,7 @@ function renderModeUI(){
  notice.classList.toggle('test',isTestMode());
  notice.textContent=isTestMode()?'🧪 测试模式 · 金币和钻石无限 · 高稀有爆率提升 · 独立测试存档':'🏆 正常模式 · 原始爆率 · 正常消耗资源 · 独立正式存档';
 }
+if(typeof setupPairs==='function')setupPairs();
 const playerIndex=new Map();
 const newCollector=!isTestMode()&&localStorage.getItem(saveKey())===null;
 let state=load();
@@ -1434,7 +1437,7 @@ function renderLineup(){
   if(p&&!options.some(x=>String(x.uid)===String(p.uid)))options.push(p);
   const image=p?portraitHTML(p.data,p.rarity):'<div class="lineup-empty">🏀</div>';
   return `<div class="slot"><div class="slot-position">${pos}</div><div class="lineup-photo">${image}</div><strong>${p?p.data[0]:'空缺位置'}</strong><small>${p?getOVR(p)+' OVR · '+p.rarity+' · '+(p.data[2]===pos?'主位':'备选位'):chosen?'等待历史名单载入':'选择对应位置的球员'}</small><select aria-label="${pos}位置球员" onchange="setLineup('${pos}',this.value)"><option value="">${chosen?'— 下阵 —':'— 选择球员 —'}</option>${options.map(x=>`<option value="${x.uid}" ${String(chosen)===String(x.uid)?'selected':''}>${x.data[0]} · ${getOVR(x)} OVR · ${x.rarity} · ${positionLabel(x.data)}</option>`).join('')}</select></div>`
- }).join('');let m=lineupMetrics();document.getElementById('lineupScore').innerHTML=`球队评分：${m.total} <span class="lineup-bonus">基础 ${m.raw} + 默契 ${m.chemistry}</span>`;document.getElementById('teamPower').textContent=m.total;
+ }).join('');let m=lineupMetrics();if(typeof showPairs==='function')showPairs(m.chosen);document.getElementById('lineupScore').innerHTML=`球队评分：${m.total} <span class="lineup-bonus">基础 ${m.raw} + 默契 ${m.chemistry}</span>`;document.getElementById('teamPower').textContent=m.total;
 }
 
 
@@ -1534,10 +1537,10 @@ function resetGame(){if(confirm('确定删除当前'+(isTestMode()?'测试':'正
 const ACTIVE_CANDIDATES=new Set(['Stephen Curry','LeBron James','Kevin Durant','Giannis Antetokounmpo','Nikola Jokic','Luka Doncic','Jayson Tatum','Joel Embiid','Damian Lillard','Anthony Edwards','Shai Gilgeous-Alexander','Victor Wembanyama','Kyrie Irving','Jaylen Brown','Devin Booker','Donovan Mitchell','Ja Morant','Trae Young','Tyrese Haliburton','Paolo Banchero','Chet Holmgren','Jalen Brunson','DeAaron Fox','Bam Adebayo','Zion Williamson','Franz Wagner','LaMelo Ball','Scottie Barnes','Desmond Bane','Jarrett Allen','Evan Mobley','Cade Cunningham','Tyrese Maxey','Jamal Murray','Jrue Holiday','Jalen Williams','Alperen Sengun','Domantas Sabonis','Karl-Anthony Towns','Anthony Davis','Kawhi Leonard','Paul George','James Harden','Russell Westbrook','Jimmy Butler','Rudy Gobert','Draymond Green','Klay Thompson','Chris Paul','Derrick Rose','Deandre Ayton','Mikal Bridges','Brandon Ingram','Jaren Jackson Jr.','Darius Garland','LaMelo Ball']);
 function parseCSVLine(line){let out=[],cur='',q=false;for(let i=0;i<line.length;i++){let ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out}
 function stableRating(name,from,to){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;let longevity=Math.min(5,Math.max(0,(Number(to)-Number(from))/5));return Math.max(70,Math.min(88,72+(h%12)+Math.floor(longevity/2)))}
-async function loadExpandedPlayers(){const status=document.getElementById('playerDatabaseCount');try{const urls=['data/roster.csv','https://raw.githubusercontent.com/ricky1435/NBA-Reference-Scraper/main/nba_players.csv','https://cdn.jsdelivr.net/gh/ricky1435/NBA-Reference-Scraper@main/nba_players.csv'];let response=null;for(const u of urls){try{response=await fetch(u,{cache:'force-cache'});if(response.ok)break}catch(e){response=null}}if(!response||!response.ok)throw new Error('球员名单暂时无法连接');const csv=await response.text();const lines=csv.split(/\r?\n/);const seen=new Set(DB.map(p=>String(p[0]).toLowerCase().replace(/\s+/g,' ').trim()));const additions=[];const now=2026;for(let i=1;i<lines.length&&seen.size<2000;i++){if(!lines[i].trim())continue;const c=parseCSVLine(lines[i]);const name=(c[1]||'').replace(/\s*\*+$/,'').trim();if(!name)continue;const key=name.toLowerCase().replace(/\s+/g,' ').trim();if(seen.has(key))continue;const from=Number(c[2])||0,to=Number(c[3])||from;const posRaw=(c[4]||'').toUpperCase();let pos=posRaw.includes('C')?'C':posRaw.includes('F')?'SF':'PG';if(posRaw.includes('G')&&posRaw.includes('F'))pos='SF';else if(posRaw.includes('G'))pos='SG';const roles=careerPositions.get(photoKey(name)+':'+from)||
+async function loadExpandedPlayers(){const status=document.getElementById('playerDatabaseCount');try{const urls=['data/roster.csv','https://raw.githubusercontent.com/ricky1435/NBA-Reference-Scraper/main/nba_players.csv','https://cdn.jsdelivr.net/gh/ricky1435/NBA-Reference-Scraper@main/nba_players.csv'];let response=null;for(const u of urls){try{response=await fetch(u,{cache:'force-cache'});if(response.ok)break}catch(e){response=null}}if(!response||!response.ok)throw new Error('球员名单暂时无法连接');const csv=await response.text();const lines=csv.split(/\r?\n/);const seen=new Set(DB.slice(0,500).map(p=>String(p[0]).toLowerCase().replace(/\s+/g,' ').trim()));const additions=[];const now=2026;for(let i=1;i<lines.length&&seen.size<2000;i++){if(!lines[i].trim())continue;const c=parseCSVLine(lines[i]);const name=(c[1]||'').replace(/\s*\*+$/,'').trim();if(!name)continue;const key=name.toLowerCase().replace(/\s+/g,' ').trim();if(seen.has(key))continue;const from=Number(c[2])||0,to=Number(c[3])||from;const posRaw=(c[4]||'').toUpperCase();let pos=posRaw.includes('C')?'C':posRaw.includes('F')?'SF':'PG';if(posRaw.includes('G')&&posRaw.includes('F'))pos='SF';else if(posRaw.includes('G'))pos='SG';const roles=careerPositions.get(photoKey(name)+':'+from)||
  ({'G-F':['SF','SG'],'F-G':['SF','SG'],'F-C':['C','PF'],'C-F':['C','PF']})[posRaw];
 if(roles)pos=roles[0];
-const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}DB.push(...additions);state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${seen.size.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 04 · PLAYER DATABASE '+seen.size.toLocaleString();makeMarket();renderAll();if(document.getElementById('matches').classList.contains('active'))Matches.render()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；联网扩展名单未能载入。请联网后刷新以载入 2000 人数据库。`;}}
+const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}DB.push(...additions);state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${DB.length.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 04 · PLAYER DATABASE '+DB.length.toLocaleString();makeMarket();renderAll();if(document.getElementById('matches').classList.contains('active'))Matches.render()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；联网扩展名单未能载入。请联网后刷新以载入 2000 人数据库。`;}}
 async function loadPhotoCoverage(){
  const roster=loadExpandedPlayers();
  const status=document.getElementById('playerDatabaseCount');
@@ -1566,8 +1569,8 @@ document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASO
 
 setInterval(()=>{if(state.marketRefreshAt&&Date.now()>=state.marketRefreshAt){state.market=generateMarket();state.marketRefreshAt=Date.now()+30*60*1000;saveMarketOnly();if(document.getElementById('market')?.classList.contains('active'))renderMarket()}else{const el=document.getElementById('marketCountdown');if(el&&state.marketRefreshAt)el.textContent=marketTimeText()}},1000);
 </script>
-<script src="matches/data.js?v=4"></script>
-<script src="matches/engine.js?v=4"></script>
-<script src="matches/ui.js?v=4.1"></script>
-<script src="features/start.js?v=41"></script>
+<script src="features/report.js?v=42"></script>
+<script src="matches/engine.js?v=42"></script>
+<script src="matches/ui.js?v=42"></script>
+<script src="features/start.js?v=42"></script>
 </body></html>
