@@ -12,7 +12,6 @@ with ZipFile(next(out.glob('FC-*-Pixel-preview.zip'))) as z:
     files={k:z.read(k) for k in z.namelist()}
 html=files['index.html'].decode().replace('<link rel="stylesheet" href="./style.css">','<style>'+files['style.css'].decode()+'</style>')
 images={k:'data:image/png;base64,'+base64.b64encode(v).decode() for k,v in files.items() if k.startswith('images/pixel/')}
-assert len(images)==36
 def inline(m):
     code=files[m[1]].decode()
     if m[1]=='core.js':
@@ -22,6 +21,7 @@ def inline(m):
 html=re.sub('<script src="[.]/([a-z]+[.]js)"></script>',inline,html)
 (out/'FC-V4.8-Pixel.html').write_text(html)
 cards=json.loads(files['seasons.js'].decode().split('=',1)[1].strip()[:-1])
+assert set(images)=={"images/pixel/"+v["imageId"]+".png" for v in cards} and len(images)==len(cards)
 with (out/'seasons.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.writer(f)
     writer.writerow('球员,赛季,球队,年龄,球衣,位置,特性,终结,投射,组织,防守,力量,速度,篮板,三分,场次,场均分,板,助,断,帽,失误,荣誉,playerId,cardId（内部旧档键）,imageId,来源,状态'.split(','))

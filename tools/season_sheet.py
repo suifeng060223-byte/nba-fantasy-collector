@@ -54,5 +54,5 @@ with sync_playwright() as pw:
     #foot{color:#a6bfd9;font-size:18px;margin-top:26px}
     """)
     page.evaluate("async()=>Promise.all([...document.images].map(img=>img.decode()))")
-    page.screenshot(full_page=True,path=root/'36-seasons.png')
+    page.screenshot(full_page=True,path=root/'52-seasons.png')
     b.close()

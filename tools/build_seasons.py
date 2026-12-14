@@ -44,10 +44,27 @@ Vince_Carter 2001 TOR 15 21 99 90 80 85 85 98 81 91 drive 滑翔劈扣
 Vince_Carter 2007 NJN 15 13 92 93 87 79 88 88 82 88 mid 急停跳投
 James_Harden 2012 OKC 13 11 90 85 83 76 81 93 66 92 cut 弱侧接应
 James_Harden 2018 HOU 13 18 96 96 97 79 92 89 77 97 deep 后撤步三分
+Wilt_Chamberlain 1962 PHW 13 26 99 84 67 93 98 95 99 30 post 禁区强取
+Wilt_Chamberlain 1967 PHI 13 11 97 75 94 97 99 88 98 30 pass 高位分配
+Wilt_Chamberlain 1972 LAL 13 15 93 66 84 99 99 78 97 30 guard 篮下封锁
+Wilt_Chamberlain 1973 LAL 13 - 95 62 85 96 98 72 96 30 cut 顺下接应
+Giannis_Antetokounmpo 2019 MIL 34 19 98 79 89 94 94 99 96 70 run 长步反击
+Giannis_Antetokounmpo 2021 MIL 34 15 99 82 86 97 98 95 95 69 drive 强突攻筐
+Nikola_Jokic 2021 DEN 15 18 94 95 99 81 93 69 93 89 pass 弧顶发牌
+Nikola_Jokic 2022 DEN 15 22 98 97 97 87 96 70 99 83 post 低位抛投
+Magic_Johnson 1987 LAL 32 15 95 89 99 84 89 95 85 65 pass 快攻长传
+Magic_Johnson 1990 LAL 32 11 91 92 98 82 93 88 88 89 deep 弧顶远投
+Larry_Bird 1986 BOS 33 18 90 99 95 89 85 79 94 98 deep 接球远投
+Larry_Bird 1984 BOS 33 14 93 96 91 93 88 84 97 75 clutch 末节攻坚
+Hakeem_Olajuwon 1995 HOU 34 17 99 95 84 96 95 87 93 46 post 梦幻脚步
+Hakeem_Olajuwon 1994 HOU 34 21 97 93 81 99 96 89 96 50 guard 禁区封盖
+Bill_Russell 1962 BOS 6 06 91 71 79 99 95 93 99 30 guard 追身封盖
+Bill_Russell 1969 BOS 6 23 79 67 91 97 94 82 96 30 pass 篮板长传
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 finals={'LAL2020','LAL2009','CHI1996','LAL2001','GSW2022','GSW2017','MIA2006'}
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
+teams.update(PHW="费城勇士",MIL="雄鹿")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -55,7 +72,7 @@ def rows(name):
             if r.get('lg','NBA')=='NBA' and int(r['season'])<=2022:
                 yield r
 def key(r):
-    return r['player'].replace("'",'’'),r['season'],r['team']
+    return r["player"].replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
 honors={}
@@ -76,18 +93,18 @@ for row in spec.strip().splitlines():
     r=pg[k]
     age=int(r['age'])
     season=str(int(y)-1)+'–'+y[-2:]
-    cid=name+' · '+(season if s=='*' else '2K'+s)
+    cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
     awards=honors.get((r['player_id'],y),[])[:]
-    if t+y in finals or t+y in ["SAS2003","DAL2011"]: awards+=['总冠军','总决赛 MVP']
-    if t+y in ["SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
-    if t+y in ['ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
+    if t+y in finals or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994"]: awards+=["总冠军","总决赛 MVP"]
+    if t+y in ["PHI1967","BOS1962","BOS1969","SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
+    if t+y in ["PHW1962",'ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
     if t+y=='LAL2020': awards+=['助攻王']
     if t+y in ['PHI2001','CHI1988','GSW2016']: awards+=['抢断王']
     if t+y=="OKC2012": awards.append("最佳第六人")
     if t+y=="HOU2018": awards.append("得分王")
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
     if y=="2020": alt=['SF']
-    per={a:float(r[a+'_per_game']) for a in ('pts','trb','ast','stl','blk','tov')}
+    per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
     print(n,y,r['pos'],alt,awards,per['pts'])
     cards.append(dict(cardId=cid,playerId=''.join(c for c in name.lower() if c.isalpha()),name=name,
         season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=int(jersey),positions=[r['pos']]+alt,
