@@ -1585,7 +1585,7 @@ async function loadPhotoCoverage(){
  const portraits=covered.filter(p=>p.nbaId||p.portrait).length;
  status.textContent+=localPhotos.size
   ? ` 按姓名去重共 ${names.size} 人，本地照片覆盖 ${covered.length} 人（头像 ${portraits} 人，比赛实拍 ${covered.filter(p=>p.action).length} 人）。`
-  : packaged?.pixelOnly?' 首批 20 张原创像素卡 · 其他球员使用姓名缩写。':' 本地图片清单不可用。';
+  : packaged?.pixelOnly?' 写实像素 AI 插画 · 其他球员使用姓名缩写。':' 本地图片清单不可用。';
 }
 const headerBar=document.querySelector('header');
 function updateHeaderInset(){

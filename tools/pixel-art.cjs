@@ -5,8 +5,11 @@ duranke01-gsw-2017 duranke01-okc-2014 iversal01-den-2008 iversal01-phi-2001
 jamesle01-cle-2009 jamesle01-lal-2020 jordami01-chi-1988 jordami01-chi-1996
 mcgratr01-hou-2008 mcgratr01-orl-2003 onealsh01-lal-2001 onealsh01-orl-1995
 rosede01-chi-2011 rosede01-nyk-2021 wadedw01-mia-2006 wadedw01-mia-2013`.split(/\s+/);
-for(const n of [4,2]){
-  const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+n*n+'.png'));
+const cards=JSON.parse(fs.readFileSync("data/seasons.js","utf8").split("=")[1].trim().slice(0,-1));
+ids.push(...`mingya01-hou-2003 mingya01-hou-2009 duncati01-sas-2003 duncati01-sas-2014 nowitdi01-dal-2003 nowitdi01-dal-2011 garneke01-min-2004 garneke01-bos-2008 paulch01-noh-2008 paulch01-pho-2021 nashst01-dal-2003 nashst01-pho-2006 cartevi01-tor-2001 cartevi01-njn-2007 hardeja01-okc-2012 hardeja01-hou-2018`.split(" "));
+if(new Set(ids).size!==cards.length || cards.some(v=>!ids.includes(v.imageId))) throw Error("Check atlas IDs");
+for(const [n,file,start] of [[4,16,0],[2,4,16],[4,"next",20]]){
+  const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+file+'.png'));
   const size=src.width/n, scale=(size-6)/174;
   for(let i=0;i<n*n;i++){
     const card=new PNG({width:160,height:174});
@@ -16,6 +19,6 @@ for(const n of [4,2]){
       const offset=(sy*src.width+sx)*4;
       src.data.copy(card.data,(y*160+x)*4,offset,offset+4);
     }
-    fs.writeFileSync('images/pixel/'+ids[(n===4?0:16)+i]+'.png',PNG.sync.write(card));
+    fs.writeFileSync('images/pixel/'+ids[start+i]+'.png',PNG.sync.write(card));
   }
 }

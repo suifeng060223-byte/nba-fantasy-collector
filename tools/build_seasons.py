@@ -1,4 +1,4 @@
-"""Build the fixed 20-card pilot. Pass an NBA ABA BAA Stats archive as argument."""
+"""Build the season catalog. Pass an NBA ABA BAA Stats archive as argument."""
 import csv
 import io
 import json
@@ -28,9 +28,26 @@ Tracy_McGrady 2003 ORL 1 18 97 96 87 86 82 97 83 94 deep 干拔远投
 Tracy_McGrady 2008 HOU 1 * 88 92 94 84 86 85 81 82 pass 挡拆分球
 Allen_Iverson 2001 PHI 3 08 95 92 85 84 63 99 65 82 drive 交叉突破
 Allen_Iverson 2008 DEN 3 16 90 93 93 78 65 94 60 86 pass 突分串联
+Yao_Ming 2003 HOU 11 12 86 83 68 86 83 65 86 36 cut 高位顺下
+Yao_Ming 2009 HOU 11 16 96 92 74 92 97 54 94 40 post 低位翻身
+Tim_Duncan 2003 SAS 21 25 98 92 86 98 96 79 98 49 post 擦板强攻
+Tim_Duncan 2014 SAS 21 13 91 88 89 96 95 62 93 42 guard 沉退护筐
+Dirk_Nowitzki 2003 DAL 41 14 88 95 76 78 79 83 91 94 deep 追身远射
+Dirk_Nowitzki 2011 DAL 41 22 91 99 80 80 88 72 85 90 clutch 金鸡独立
+Kevin_Garnett 2004 MIN 21 12 95 94 90 97 91 87 99 74 pass 高位策应
+Kevin_Garnett 2008 BOS 5 06 93 92 84 99 95 79 92 63 guard 协防扫荡
+Chris_Paul 2008 NOH 3 08 92 92 98 93 71 97 67 85 run 抢断快攻
+Chris_Paul 2021 PHO 3 21 82 98 99 87 78 78 63 89 mid 蛇形急停
+Steve_Nash 2003 DAL 13 22 84 94 93 68 61 92 52 96 deep 挡拆抢投
+Steve_Nash 2006 PHO 13 15 89 98 99 67 65 89 61 97 pass 七秒调度
+Vince_Carter 2001 TOR 15 21 99 90 80 85 85 98 81 91 drive 滑翔劈扣
+Vince_Carter 2007 NJN 15 13 92 93 87 79 88 88 82 88 mid 急停跳投
+James_Harden 2012 OKC 13 11 90 85 83 76 81 93 66 92 cut 弱侧接应
+James_Harden 2018 HOU 13 18 96 96 97 79 92 89 77 97 deep 后撤步三分
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 finals={'LAL2020','LAL2009','CHI1996','LAL2001','GSW2022','GSW2017','MIA2006'}
+teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -61,13 +78,15 @@ for row in spec.strip().splitlines():
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name+' · '+(season if s=='*' else '2K'+s)
     awards=honors.get((r['player_id'],y),[])[:]
-    if t+y in finals: awards+=['总冠军','总决赛 MVP']
-    if t+y in ['MIA2013','LAL2000']: awards+=['总冠军']
+    if t+y in finals or t+y in ["SAS2003","DAL2011"]: awards+=['总冠军','总决赛 MVP']
+    if t+y in ["SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
     if t+y in ['ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
     if t+y=='LAL2020': awards+=['助攻王']
     if t+y in ['PHI2001','CHI1988','GSW2016']: awards+=['抢断王']
+    if t+y=="OKC2012": awards.append("最佳第六人")
+    if t+y=="HOU2018": awards.append("得分王")
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
-    if y=='2020': alt=['SF']
+    if y=="2020": alt=['SF']
     per={a:float(r[a+'_per_game']) for a in ('pts','trb','ast','stl','blk','tov')}
     print(n,y,r['pos'],alt,awards,per['pts'])
     cards.append(dict(cardId=cid,playerId=''.join(c for c in name.lower() if c.isalpha()),name=name,
@@ -75,6 +94,6 @@ for row in spec.strip().splitlines():
         perGame=per,games=int(r['g']),honors=awards,attributes=dict(zip('finish shot pass def strength speed boards three'.split(),map(int,rest[:8]))),
         trigger=rest[8],trait=rest[9],imageId=r['player_id']+'-'+t.lower()+'-'+y,
         source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
-assert len(cards)==len({c['imageId'] for c in cards})==20
+assert len(cards)==len({c['imageId'] for c in cards})==len(spec.strip().splitlines())
 with open('data/seasons.js','w') as f:
     f.write('const seasonCards=[\n'+',\n'.join(json.dumps(c,ensure_ascii=False) for c in cards)+'\n];\n')

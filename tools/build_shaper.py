@@ -139,7 +139,7 @@ def build(folder,pixel_only):
     template=template.replace('<button id="shareLineup"', '<button class="secondary" id="clearTeamName">清空队名</button><button id="shareLineup"')
     template=template.replace('<div id="lineupNotice"', '<p id="nameStatus" class="muted" role="status">生成阵容或战报海报时，自定义队名需由虎扑检测。留空可离线使用默认队名。</p><div id="lineupNotice"')
     if pixel_only:
-        template=replace_range(template,'<p>图片按卡框','</p>', '<p>首批 20 幅原创像素插画，不含球员照片或球队标志。其他卡片暂用姓名缩写。')
+        template=replace_range(template,'<p>图片按卡框','</p>', '<p>写实像素 AI 插画，不含球员照片或球队标志。其他卡片暂用姓名缩写。')
     blocks=[]
     def style(m):
         blocks.append((ROOT/m[1]).read_text() if m[1] else m[2])

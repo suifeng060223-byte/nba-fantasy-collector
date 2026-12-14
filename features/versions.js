@@ -49,7 +49,7 @@ const Versions=(()=>{
  }
  function compare(root,start=0){
   const values=seasonCards.slice(start,start+2);
-  root.innerHTML=`<div class="section-head"><h2>同一球星，两种打法</h2><span class="muted">首批 10 人 · 20 版</span></div>
+  root.innerHTML=`<div class="section-head"><h2>同一球星，两种打法</h2><span class="muted">${seasonCards.length/2} 人 · ${seasonCards.length} 版</span></div>
   <div class="action-row">${seasonCards.map((v,i)=>i%2?'':`<button data-year-pair="${i}" class="${start===i?'':'secondary'}">${v.name.split(' ').at(-1)}</button>`).join('')}</div>
   <p class="muted">点击卡片查看当季数据与荣誉。下方为初始游戏估值，金色数字表示该项更高。</p>
   <div class="yearCards">${values.map(v=>`<div>${cardHTML({id:v.cardId,data:player(v.cardId),rarity:rarityByOVR(player(v.cardId)[3])})}<p>${v.team} #${v.number} · ${v.age} 岁<br>${v.positions.join(' / ')}</p><strong>${v.trait}</strong><p>${effects[v.trigger]}</p></div>`).join('')}</div>

@@ -12,7 +12,7 @@ with ZipFile(next(out.glob('FC-*-Pixel-preview.zip'))) as z:
     files={k:z.read(k) for k in z.namelist()}
 html=files['index.html'].decode().replace('<link rel="stylesheet" href="./style.css">','<style>'+files['style.css'].decode()+'</style>')
 images={k:'data:image/png;base64,'+base64.b64encode(v).decode() for k,v in files.items() if k.startswith('images/pixel/')}
-assert len(images)==20
+assert len(images)==36
 def inline(m):
     code=files[m[1]].decode()
     if m[1]=='core.js':
