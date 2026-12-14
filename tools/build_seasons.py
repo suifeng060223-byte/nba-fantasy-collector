@@ -60,11 +60,28 @@ Hakeem_Olajuwon 1995 HOU 34 17 99 95 84 96 95 87 93 46 post 梦幻脚步
 Hakeem_Olajuwon 1994 HOU 34 21 97 93 81 99 96 89 96 50 guard 禁区封盖
 Bill_Russell 1962 BOS 6 06 91 71 79 99 95 93 99 30 guard 追身封盖
 Bill_Russell 1969 BOS 6 23 79 67 91 97 94 82 96 30 pass 篮板长传
+Karl_Malone 1990 UTA 32 19 98 86 74 86 98 92 95 48 run 铁臂快下
+Karl_Malone 1997 UTA 32 23 95 96 86 93 99 81 93 47 mid 挡拆外弹
+Kawhi_Leonard 2016 SAS 2 25 91 91 76 99 88 89 82 96 guard 侧翼封锁
+Kawhi_Leonard 2019 TOR 2 10 96 98 83 95 94 86 88 89 clutch 底角绝杀
+Charles_Barkley 1987 PHI 34 16 98 81 81 83 98 89 99 59 run 篮板推进
+Charles_Barkley 1993 PHO 34 20 97 89 89 85 99 84 97 74 post 强力背打
+Scottie_Pippen 1994 CHI 33 10 95 87 91 99 87 96 91 79 run 抢断反击
+Scottie_Pippen 2000 POR 33 25 83 85 94 95 90 83 83 82 guard 协防轮转
+David_Robinson 1992 SAS 50 16 96 84 76 99 95 94 96 39 guard 凌空拦截
+David_Robinson 1999 SAS 50 12 90 85 74 96 97 78 92 35 cut 双塔顺下
+John_Stockton 1990 UTA 12 26 87 91 99 94 70 93 53 89 pass 挡拆穿针
+John_Stockton 1997 UTA 12 22 84 95 98 89 76 84 57 94 clutch 弧顶决胜
+Ray_Allen 2001 MIL 34 25 93 94 85 78 78 93 73 98 drive 加速切入
+Ray_Allen 2008 BOS 20 21 83 95 80 83 81 85 64 99 deep 无球绕出
+Carmelo_Anthony 2007 DEN 15 16 96 92 79 76 89 91 77 76 drive 强侧突破
+Carmelo_Anthony 2013 NYK 7 20 93 98 74 75 94 84 86 93 mid 三威胁干拔
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 finals={'LAL2020','LAL2009','CHI1996','LAL2001','GSW2022','GSW2017','MIA2006'}
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 teams.update(PHW="费城勇士",MIL="雄鹿")
+teams.update(UTA="爵士",POR="开拓者")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -95,13 +112,13 @@ for row in spec.strip().splitlines():
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
     awards=honors.get((r['player_id'],y),[])[:]
-    if t+y in finals or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994"]: awards+=["总冠军","总决赛 MVP"]
-    if t+y in ["PHI1967","BOS1962","BOS1969","SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
+    if t+y in finals or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994","TOR2019"]: awards+=["总冠军","总决赛 MVP"]
+    if t+y in ["PHI1967","BOS1962","BOS1969","SAS1999","SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
     if t+y in ["PHW1962",'ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
     if t+y=='LAL2020': awards+=['助攻王']
     if t+y in ['PHI2001','CHI1988','GSW2016']: awards+=['抢断王']
     if t+y=="OKC2012": awards.append("最佳第六人")
-    if t+y=="HOU2018": awards.append("得分王")
+    if t+y in ["HOU2018","NYK2013"]: awards.append("得分王")
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
     if y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
