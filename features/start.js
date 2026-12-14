@@ -44,8 +44,10 @@ function firstGame(){
  }
 }
 function starterGift(){
- if(isTestMode()||state.giftClaimed)return;
- if(JSON.parse(localStorage.getItem(saveKey())||'{}').giftClaimed)return location.reload();
+ if(saveBlocked||state.giftClaimed)return;
+ try{
+  if(JSON.parse(localStorage.getItem(SAVE_KEY)||'{}').giftClaimed)return location.reload();
+ }catch(error){if(error.name!=='SecurityError')return}
  const used=new Set(),cards=[];
  // This pack never calls rarityRoll or increments paid pull counters.
  function draw(filter){
@@ -64,7 +66,7 @@ function starterGift(){
 }
 function showGuide(){
  const box=document.getElementById('tipoff');
- if(isTestMode()||state.guide==='done'&&state.giftClaimed){box.replaceChildren();return}
+ if((state.guide==='done'&&state.giftClaimed)||saveBlocked){box.replaceChildren();return}
  if(!state.guide||state.guide==='done'){
   box.innerHTML=state.giftClaimed?'':'<button class="secondary" onclick="starterGift()">领取一次性新手十连</button>';
   return;
@@ -86,14 +88,14 @@ function restoreData(data){
  const valid=n=>Number.isSafeInteger(n)&&n>=0;
  const record=v=>v&&typeof v==='object'&&!Array.isArray(v);
  if(!record(data)||!Array.isArray(data.owned)||![data.coins,data.gems,data.pulls].every(valid))throw Error('存档结构不完整');
- if((data.saveMode??(data.unlimitedGems?'test':'normal'))!==gameMode||Boolean(data.unlimitedGems)!==isTestMode())throw Error('只能导入当前模式的存档');
+ if(!isStandardSave(data))throw Error('仅支持正式存档，不能导入其他版本的特殊存档');
  const ids=new Set();
  for(const c of data.owned){
   if(!record(c)||!player(c.id)||!/^\d+(\.\d+)?$/.test(String(c.uid))||ids.has(String(c.uid))||!valid(c.level??0)||(c.level??0)>5)
    throw Error('卡牌编号或等级异常，请确认球员名单已载入');
   ids.add(String(c.uid));
  }
- const value={...fresh(),...data,unlimitedGems:isTestMode()};
+ const value=standardSave(data);
  if(value.teamName!==undefined&&typeof value.teamName!=='string')throw Error('队名格式错误');
  if(value.matches?.squads&&Object.values(value.matches.squads).some(slots=>!record(slots)))throw Error('挑战阵容格式错误');
  if(![value.lineup,value.tasks,value.achievements].every(record)||!Array.isArray(value.exchangeSelection))throw Error('阵容或任务格式错误');
@@ -119,8 +121,8 @@ document.getElementById('backup').onchange=async e=>{
  if(!file)return;
  try{
   const data=restoreData(JSON.parse(await file.text()));
-  if(!confirm('导入 '+data.owned.length+' 张卡牌，将覆盖当前模式的本地进度。确定已备份并继续？'))return;
-  localStorage.setItem(saveKey(),JSON.stringify(data));
+  if(!confirm('导入 '+data.owned.length+' 张卡牌，将覆盖本地进度。确定已备份并继续？'))return;
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
   location.reload();
  }catch(err){alert('导入失败，原存档未修改。'+err.message)}
 };

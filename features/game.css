@@ -21,7 +21,7 @@ footer button{margin:4px 0}
  .section-head{flex-wrap:wrap}
 }
 .card .photo-caption{white-space:normal;line-height:1.25;height:auto;min-height:14px}
-.card .portrait img[src$="action-mosesmalone.jpg"]{object-position:55% 23%}
+.card .portrait img[data-file$="action-mosesmalone.jpg"]{object-position:55% 23%}
 .duos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,307px),1fr));gap:10px}
 .pair,.review{padding:13px;background:#0a162b;border-radius:15px;border:1px solid #314767;font-size:14px}
 .pair.lit{background:linear-gradient(115deg,#3c2c19,#182644);border-color:#dda955}
@@ -67,3 +67,27 @@ footer button{margin:4px 0}
 #matches #playHint{color:#b6e6ff;display:block;line-height:1.65}
 #playerBadge{display:block;color:#ffd473}
 .albumItem small{line-height:1.5;overflow-wrap:anywhere}
+
+.gameInfo {color:#b6c8e2;max-width:720px;text-align:left;margin:12px auto;line-height:1.75;font-size:13px}
+.gameInfo summary {cursor:pointer;text-align:center;color:var(--cyan);padding:10px}
+header {padding-top:max(10px,env(safe-area-inset-top))}
+main {padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+
+/* Team and player initials keep the embedded edition legible without external art. */
+#matches .crest.monogram {display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#224364,#101a31);color:#ffda77;font:bold italic 18px system-ui;border:2px solid #75cce8;box-shadow:inset 0 0 0 4px #07101e}
+.portrait.photo-missing.avatar-fallback {
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 50%,transparent 0 40%,#ffda7722 40.5% 41%,transparent 42%),
+ linear-gradient(125deg,transparent 22%,#61b6ed22 22% 28%,transparent 28% 67%,#61b6ed16 67% 85%,transparent 85%),
+ radial-gradient(ellipse at top,#284661,#0a1427);
+ border:1px solid #81cefe40;color:#e8f5ff;text-shadow:0 3px #325d87,0 6px 18px #050d1e;
+ font:italic 950 17px/1 system-ui;letter-spacing:-.04em
+}
+.card .portrait.photo-missing.avatar-fallback {font-size:clamp(24px,7vw,46px)}
+#credits{color:#d4e3fc;background:#101d31;border:1px solid #43627e;border-radius:18px;padding:18px;width:min(92vw,620px);max-height:80dvh;overflow:auto;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+#credits::backdrop{background:#020814ce}
+#credits form{float:right;position:sticky;top:0}
+#credits a{color:var(--cyan)}
+#credits input{background:#091222;color:white;border-radius:10px;border:1px solid #415679;padding:10px;font-size:16px;width:100%}
+#creditRows section{padding:12px 0;border-bottom:1px solid #263b53}
+#creditRows strong{color:var(--gold)}

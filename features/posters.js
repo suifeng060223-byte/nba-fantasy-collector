@@ -64,7 +64,7 @@ const Posters=(()=>{
   for(const photo of photos){
    try{
     const image=new Image();
-    image.src=photo.url;
+    image.src=assetURL(photo.url);
     if(await Promise.race([image.decode().then(()=>true),wait(1600)]))return {image,photo};
    }catch{}
   }
