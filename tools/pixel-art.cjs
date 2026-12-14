@@ -6,7 +6,7 @@ const cards=JSON.parse(fs.readFileSync('data/seasons.js','utf8').split('=')[1].t
 // ball, kit, hair, beard, wrist & sleeve, accessory. Coordinates in a 160x128 frame.
 const poses=[
  [84,59,16,23,-1, 36,50,36,24, 122,81,141,70, 41,17,'wine','crop',1,'l','band'],
- [69,53,-7,25,1, 54,76,99,64, 109,74,124,61, 114,57,'gold','high',3,'R',''],
+ [69,53,-7,25,1, 54,62,100,47, 112,62,128,46, 115,40,'gold','high',3,'R',''],
  [72,66,21,20,1, 35,73,19,91, 111,44,132,30, 126,20,'violet','fro',0,'r',''],
  [65,64,23,21,1, 57,38,89,21, 115,50,110,26, 101,17,'gold','bald',1,'R',''],
  [85,57,-24,20,1, 47,80,31,58, 124,56,135,30, 128,23,'red','low',0,'l',''],
@@ -65,7 +65,20 @@ function draw(i){
    for(let j=0;j<hits.length;j+=2)rect(Math.round(hits[j]),y,Math.round(hits[j+1])-Math.round(hits[j])+1,1,c);
   }
  }
- const [x,y,lean,w,d,l,m,u,v,r,s,U,V,bx,by,kit,hair,beard,sleeve,band]=poses[i];
+ const [x,y,lean,baseWidth,d,l,m,u,v,r,s,U,V,bx,by,kit,hair,beard,sleeve,band]=poses[i];
+ // Shoulder span, waist, upper arm, temple, jaw, chin depth, brow, nose, expression.
+ const [w,belt,muscle,temple,jaw,chin,brow,nose,mouth]=[
+  [27,19,8,14,10,16,3,6,1],[34,28,11,16,14,18,2,5,0],
+  [20,15,6,12,8,15,2,4,2],[26,20,8,13,10,17,3,5,1],
+  [24,16,7,12,8,16,3,4,3],[29,22,9,14,11,17,2,5,0],
+  [30,22,10,14,12,16,2,6,1],[39,35,14,18,16,18,3,7,2],
+  [18,15,5,12,7,14,1,3,0],[24,20,8,13,9,15,2,4,1],
+  [17,14,5,11,7,18,2,4,0],[22,17,7,12,8,19,3,5,1],
+  [23,16,8,13,9,15,3,5,1],[26,22,8,14,11,16,1,5,0],
+  [25,17,8,13,11,17,2,5,2],[30,23,10,15,14,18,3,6,0],
+  [20,15,6,12,8,17,1,4,0],[26,21,8,13,10,18,1,5,1],
+  [16,13,5,11,7,14,3,4,2],[20,16,6,12,9,16,2,4,0]
+ ][i];
  const [cloth,shade,hi,trim]=kits[kit],glow=['red','wine','rocket','black','ink'].includes(kit)?'fe4253':kit==='gold'||kit==='violet'?'c875ff':'50ceff';
  const [dark,skin,sun,light]=i===8||i===9?['834134','c47349','f1a463','ffdc91']:[6,7,10,11,14,15].includes(i)?['4b202c','814031','b96439','f9aa63']:['5a2430','9c4b31','dc7743','ffc077'];
  rect(0,-12,160,174,'0b0e26');
@@ -105,7 +118,7 @@ function draw(i){
   rect(rim-10,offset+33,21,1,'8394be');
  }
  function arm(side,ex,ey,hx,hy,front=false){
-  const a=x+side*(w-4),b=y+6,z=Math.floor(w/4)+2;
+  const a=x+side*(w-4),b=y+6,z=muscle;
   const covered=sleeve===(side===-1?'L':'R'),wrist=sleeve.toLowerCase()===(side===-1?'l':'r');
   for(const [t,c] of [[2,ink],[1,glow],[0,dark]]){
    if(!front)line(a,b,ex,ey,c,z+t);line(ex,ey,hx,hy,c,z-1+t);
@@ -125,18 +138,24 @@ function draw(i){
  arm(-1,l,m,u,v);arm(1,r,s,U,V);
  const z=x+lean;
  // Jersey with offset waist, ribbing, seams and varsity digits.
- poly(ink,x-w,y,x-10,y-4,x+11,y-4,x+w,y,x+w-2,y+23,z+w,139,z-w,139,x-w+2,y+23);
- poly(shade,x-w+2,y,x,y-3,x+w-2,y,x+w-4,y+23,z+w-3,136,z-w+2,136,x-w+4,y+21);
- poly(cloth,x-w+6,y,x+9,y-3,x+w-7,y+7,z+w-8,129,z-w+8,129,x-w+7,y+25);
+ poly(ink,x-w,y,x-10,y-4,x+11,y-4,x+w,y,x+w-2,y+23,z+belt,139,z-belt,139,x-w+2,y+23);
+ poly(shade,x-w+2,y,x,y-3,x+w-2,y,x+w-4,y+23,z+belt-3,136,z-belt+2,136,x-w+4,y+21);
+ poly(cloth,x-w+6,y,x+9,y-3,x+w-7,y+7,z+belt-8,129,z-belt+8,129,x-w+7,y+25);
  poly(hi,x-w+5,y+1,x-10,y-3,x-4,y+13,x-w+10,y+9);
  poly(hi,x+7,y+6,x+w-7,y,x+w-8,y+16);
  if(kit==='stripe')for(let j=-12;j<=12;j+=6)line(x+j,y+3,z+j,129,'6089db');
  for(const sign of [-1,1]){
   line(x+sign*(w-3),y+1,x+sign*(w-5),y+17,trim,1);
-  line(x+sign*(w-5),y+17,z+sign*(w-3),129,hi);
+  line(x+sign*(w-5),y+17,z+sign*(belt-3),129,hi);
   line(x,y+12,x+sign*11,y-2,trim,2);
  }
- poly(dark,x-8,y-14,x+7,y-14,x+9,y,x,y+9,x-9,y);
+ const neck=muscle+2;
+ poly(dark,x-neck,y-18,x+neck,y-18,x+neck,y,x,y+11,x-neck,y);
+ poly(skin,x-neck,y-11,x-2,y+4,x-1,y+8,x-neck,y);
+ for(const side of [-1,1]){
+  line(x+side*11,y+15,x+side*(w-7),y+11,hi);
+  line(x+side*12,y+17,x+side*(w-6),y+13,shade);
+ }
  const digits=String(cards[i].number),cx=x+Math.round(lean*.35);
  for(const [offset,c] of [[1,ink],[0,trim]]){
   [...digits].forEach((a,k)=>[...nums[+a]].forEach((bits,j)=>{
@@ -147,33 +166,63 @@ function draw(i){
  // Belt, shorts and court reflection
  for(let j=0;j<7;j++)rect(0,130+j*5,160,1,j===1?glow:'292e55');
  const waist=y+61;
- poly(ink,z-w,waist-3,z+w,waist-3,z+w+10,164,z-w-10,164);
- poly(shade,z-w+2,waist,z+w-2,waist,z+w+8,164,z-w-8,164);
- poly(cloth,z-w+5,waist+2,z+w-7,waist+2,z+w,164,z-w-5,164);
- for(let a=-1;a<=1;a+=2)line(z+a*(w-3),waist+1,z+a*(w+4),161,trim,1);
- rect(z-w,waist-2,2*w,5,shade);rect(z-w,waist,2*w,2,trim);
+ poly(ink,z-belt,waist-3,z+belt,waist-3,z+belt+10,164,z-belt-10,164);
+ poly(shade,z-belt+2,waist,z+belt-2,waist,z+belt+8,164,z-belt-8,164);
+ poly(cloth,z-belt+5,waist+2,z+belt-7,waist+2,z+belt,164,z-belt-5,164);
+ for(let a=-1;a<=1;a+=2)line(z+a*(belt-3),waist+1,z+a*(belt+4),161,trim,1);
+ rect(z-belt,waist-2,2*belt,5,shade);rect(z-belt,waist,2*belt,2,trim);
  poly(shade,z+6,waist+4,z-3,waist+25,z-7,162,z+4,162);
- line(z-w+3,waist+7,z-6,waist+12,hi);
- line(z+w-3,waist+6,z+6,waist+14,shade,1);
+ line(z-belt+3,waist+7,z-6,waist+12,hi);
+ line(z+belt-3,waist+6,z+6,waist+14,shade,1);
  // Simplified comic profile, pixel hair silhouettes and edge lights.
  const fx=x-Math.round(lean*.16),fy=y-18;
  function face(c,...coords){poly(c,...coords.map((a,j)=>j%2?fy+a:fx+a*d))}
  function hline(a,b,A,B,c,t=0){line(fx+d*a,fy+b,fx+d*A,fy+B,c,t)}
  if(hair==='locks'||hair==='braids')for(let a=0;a<5;a++)hline(-8+a*2,-8,-22+a*3,11+a*2,ink,2);
- oval(fx,fy-2,15,17,glow);
- if(hair==='fro')oval(fx,fy-12,19,17,'9461c2');
- if(['curly','locks','curl'].includes(hair))oval(fx,fy-9,16,12,glow);
- oval(fx,fy-2,14,16,ink);oval(fx,fy-3,13,14,skin);
- face(dark,-12,-5,11,-7,13,2,15,5,12,7,11,15,4,17,-8,10);
- face(skin,-7,-9,10,-11,12,1,15,5,10,7,10,13,5,14,-4,9);
- face(sun,-7,-9,8,-12,12,-4,6,-3,3,0,-2,1,-6,-1);
- face(sun,3,2,9,2,13,6,7,5,2,8,-1,4);
- hline(9,-9,11,-5,light,1);hline(10,1,14,5,light);
- oval(fx-d*9,fy+2,3,4,sun);hline(-10,1,-8,3,dark);
- hline(1,-3,10,-1,ink,1);hline(4,0,9,0,snow);hline(8,-1,8,1,ink);
- hline(3,9,10,8,dark,1);hline(6,8,9,8,snow);
- if(beard){face(ink,-8,2,-2,9,3,12,11,11,10,14+beard*2,4,15+beard*2,-4,12,-8,8);
- hline(5,7,10,7,ink);if(beard>1)hline(-5,7,0,13,'392634',1)}
+ // Three-quarter head. Draw the cheek planes, far eye and jaw separately.
+ const f=temple;
+ const eye=[0,1,1,2,0,1,1,2,0,0,1,1,1,0,1,2,2,2,0,1][i];
+ oval(fx,fy-4,f+1,15,glow);
+ oval(fx,fy-4,f,14,skin);
+ face(ink,-f,-3,f,-3,f-1,9,jaw,chin-2,4,chin+2,-jaw,chin-3,-f,5);
+ face(dark,-f+1,-5,f-1,-6,f-2,9,jaw-1,chin-3,4,chin,-jaw+1,chin-4,-f+1,4);
+ face(skin,-f+4,-10,0,-15,f-3,-10,f-2,7,jaw-1,chin-4,3,chin-2,-jaw+3,chin-7);
+ face(sun,-f+6,-9,1,-14,f-4,-10,f-2,-5,4,-2,-5,-4);
+ face(sun,-7,3,1,2,3,6,-3,9);
+ face(light,f-4,-10,f-2,-5,f-2,4,f-5,2);
+ oval(fx-d*(f-1),fy+2,3,5,skin);
+ hline(-f,0,-f+2,4,dark,1);
+ // Eyes, brow angle and gaze.
+ const gaze=[0,1,1,0,1,0,1,0,0,1,1,0,1,0,0,1,0,1,1,0][i];
+ for(const [left,right] of [[-7,1],[6,f-2]]){
+  const mid=Math.round((left+right)/2);
+  hline(left,-1,right,-1,dark,1);
+  hline(left+1,0,right-1,0,snow,1);
+  hline(left,1,right,1,eye===2?dark:skin);
+  hline(mid+gaze,-1,mid+gaze,0,ink,1);
+  hline(left,-1,right,-1,ink);
+  hline(left,left<0?-2-brow:-2,right,left<0?-2:-2-brow,ink,1);
+  if(i%2)hline(left,3,mid,4,dark);
+ }
+ face(dark,4,-1,4+nose,6,1,6,3,3);
+ hline(4,0,6,4,light,1);hline(2,6,6,6,ink);
+ const lip=chin-6;
+ hline(-3,lip,8,lip-1,ink,1);
+ if(mouth)hline(-2,lip,7,lip-1,snow);
+ if(mouth>=2)hline(-1,lip+2,6,lip+1,ink,1);
+ if(mouth===3)face('f34a57',1,lip+1,5,lip+1,5,lip+6,2,lip+7);
+ if(beard===1){
+  hline(0,chin-2,5,chin-2,ink,1);hline(-2,lip-2,7,lip-3,dark);
+ }else if(beard){
+  const length=beard===3?7:beard===2?3:0;
+  face(ink,-f+2,1,-jaw+3,chin-7,2,chin-3,jaw-1,chin-6,jaw,chin-1,4,chin+length+1,-jaw,chin-3);
+  hline(-2,lip-2,7,lip-3,ink);
+  if(length)for(let k=-5;k<8;k+=3)hline(k,chin-2,k+1,chin+length-2,'3d2b37');
+ }
+ if(i===5||i===4)hline(-2,lip-2,7,lip-3,ink);
+ if(i===7)hline(-3,chin-2,8,chin-3,ink,2);
+ if(i%2&&hair==='bald')hline(-6,-9,5,-10,dark);
+ if(hair==='fro')oval(fx,fy-18,19,12,'9461c2');
  if(hair==='bald'){hline(-8,-12,-2,-15,light,1);hline(-1,-15,6,-13,sun,1)}
  else {
   const h={fro:12,curl:4,curly:7,high:1,low:1,locks:6}[hair]||3;
@@ -189,7 +238,7 @@ function draw(i){
  if(hair==='locks'){
   for(let a=0;a<5;a++)hline(-14+a*2,-7,-23+3*a,11+3*a,'b77f5e',1);
  }
- if(band){hline(-13,-8,12,-7,kit==='wine'?cloth:snow,2);hline(-10,-9,9,-8,hi)}
+ if(band){hline(-f,-8,f,-7,kit==='wine'?cloth:snow,2);hline(-10,-9,9,-8,hi)}
  if([1,13,18].includes(i))arm(-1,l,m,u,v,true);
  if([9,15,19].includes(i))arm(1,r,s,U,V,true);
  // Ball seams are drawn on a hemisphere.
