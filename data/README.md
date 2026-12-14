@@ -3,3 +3,12 @@ roster.csv 取自 [NBA Reference Scraper 球员索引](https://github.com/ricky1
 history.js 记录 1443 个可唯一匹配的姓名。使用 [NBA ABA BAA Stats](https://www.kaggle.com/datasets/sumitrodatta/nba-aba-baa-stats) 的 Player Totals、Draft Pick History 及 Player Award Shares，按 player_id 关联。取 NBA 常规赛出场记录、赛季结束年所在年代、选秀年与常规赛 MVP，球队映射到当前 30 队，历史同名无法唯一对应时不猜测。历史资料截至 2024–25。冠军只标记比赛中心 12 队的代表首发，未标记不代表未获奖。
 
 国家或地区取自 [NBA Players](https://www.kaggle.com/datasets/justinas/nba-players-data) 的 all_seasons.csv country 栏（1996–97 至 2022–23），仅保留姓名和字段可唯一对应的记录。该字段反映资料来源的地区归类，可能与国家队归属、国籍不同。无记录不参与相应限制和成就。
+
+## V4.8 赛季卡首批样本
+
+`seasons.js` 仅含 10 人各 2 个赛季。调用 `python tools/build_seasons.py <NBA-ABA-BAA-Stats.zip>` 可从上面的 NBA ABA BAA Stats 档案重建。按姓名、赛季结束年、球队三者同时匹配 Player Per Game，记录该队常规赛场次、年龄、主位和六项场均统计。2020–21 年罗斯只使用纽约的 35 场数据。来源列附数据集球员键和球队代码。球队变化按当年名称记录。
+
+- 备选位置参考 Player Play By Play 的位置时间估算，通常采用至少 12% 的位置。无记录时不自动继承整个生涯的位置。2019–20 湖人詹姆斯采用 PG / SF，SF 为阵容角色判断。备选位置均属于游戏设定。
+- 当季最佳阵容、防守阵容、全明星、常规赛 MVP 和年度最佳防守球员来自 End of Season Teams、All-Star Selections、Player Award Shares。号码、冠军、总决赛 MVP 和单项王按历史记录人工整理，仍待独立复核。未收录不表示未获奖。
+- 八项能力均由开发者结合生涯特点与数据设定，没有官方评分授权或逐项核实。OVR 保留原卡等级，场均统计与能力值分开。原始存档 id 作为稳定 cardId 保留，旧编号不再用作展示名。旧版无可靠对应赛季时显示「赛季待核」与序号。
+- 原创像素插画由 `tools/pixel-art.cjs` 逐场景绘制。球员使用简化造型和无标识球衣。没有载入外部照片或球队标志。素材及球员姓名、形象在公开发布前仍需复核。

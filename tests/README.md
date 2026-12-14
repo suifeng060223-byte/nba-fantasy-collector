@@ -26,3 +26,18 @@ matches.py 使用固定结果检验结算边界，并模拟 100 场非固定结�
 按 [构建说明](../release/README.md) 生成文件。运行 `python tests/offline.py ../release47`。仅向浏览器提供入口 HTML，其他请求全部阻断并记录。Chromium 同时启用离线模拟，WebKit 保留入口文档拦截。逐张解码内嵌图片，验证全部殿堂及 GOAT 版本有动作照、首战、海报、署名和刷新读档。该测试不替代手机系统对 file 协议或 Shaper 容器存储的验证。
 
 `python tests/shaper.py ../release47` 直接从 Shaper ZIP 提供静态资源，验证非根目录、安全区、就绪事件、模拟队名审核、无 SDK、照片解码、正式存档与比赛。
+
+## V4.8 像素赛季试用
+
+从仓库根目录运行下列命令。仓库中已经存放 20 份 PNG。仅重绘素材需要 Node.js 的 pngjs 模块。使用自己解压的 Shaper 技能包副本，不要将其中的凭证提交到仓库。最新构建会将同目录原有 h5 文件夹备份。
+
+```sh
+node tools/pixel-art.cjs
+python tools/build_shaper.py /path/to/skills-workspace ../release48 --pixel-only
+python tools/pixel_preview.py ../release48
+python tests/pixel.py ../release48
+node tests/version-effects.cjs
+python tools/season_sheet.py ../release48
+```
+
+`--pixel-only` 仅打包 20 张原创图，其他卡片显示姓名缩写。单文件可在允许本地脚本和存档的浏览器中试用。预览包和正式发行版分开，不要将素材 ZIP 作为应用包上传。

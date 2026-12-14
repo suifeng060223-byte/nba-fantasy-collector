@@ -19,7 +19,7 @@ function reviews(g,title,pct){
  return `<details class="reviews" open><summary>赛后打分 · 仅保存在本机</summary>${g.teams.map((team,i)=>
   `<h3>${i?title:'梦幻首发'}</h3><div class="duos">${team.players.map(p=>{
    const {grade,note}=gradePerformance(p,team.points>g.teams[1-i].points);
-   const data=player(p.name)||[p.name,'',null,0,'普通','',p.name];
+   const data=player(p.cardId||p.name)||[p.name,'',null,0,'普通','',p.name];
    const id=i*5+p.i;
    return `<div class="review"><div>${portraitHTML(data,p.tier||'普通')}</div>
     <div><b>${p===g.mvp?'🏆 MVP · ':''}${p.name}</b>

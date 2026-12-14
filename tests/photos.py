@@ -90,7 +90,7 @@ with sync_playwright() as pw:
       const loaded=await Promise.all(cards.map(async (card,i)=>{
         const img=card.querySelector('.action-photo img');
         await img.decode();
-        if(!img.naturalWidth || card.querySelector('.photo-caption').textContent!=='比赛实拍')
+        if(!img.naturalWidth || card.querySelector('.photo-caption').textContent!==(Versions.lookup(rows[i][0])?.trait||'比赛实拍'))
           throw new Error(rows[i][0]);
         return [rows[i][0],img.getAttribute('src')];
       }));
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
       return Object.fromEntries(loaded);
     }""")
     assert len(goat) == result['GOAT'][0] == 34
-    assert all(url.startswith('images/players/action-') for url in goat.values())
+    assert all(url.startswith(('images/players/action-','images/pixel/')) for url in goat.values())
     assert goat['Magic Johnson · 2K11'].endswith('/action-77142.jpg')
     assert goat['Magic Johnson · 2K15'].endswith('/action-77142-2k15.jpg')
     assert goat['Hakeem Olajuwon · 2K21'].endswith('/action-165.jpg')

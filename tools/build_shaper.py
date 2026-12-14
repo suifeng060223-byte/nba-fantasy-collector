@@ -69,8 +69,11 @@ def attributes(text):
     return re.sub(r'\bon(click|change)="(.*?\))"(?=[\s>])',action,text)
 
 
-def pack_catalog(folder):
+def pack_catalog(folder, pixel_only):
     players, files = catalog(True,csv.writer(io.StringIO()))
+    if pixel_only:
+        players, files = [], set()
+    files.update((ROOT/'images/pixel').glob('*.png'))
     for src in files:
         target = folder / src.relative_to(ROOT)
         target.parent.mkdir(exist_ok=True,parents=True)
@@ -85,7 +88,7 @@ def pack_catalog(folder):
             photo['source'] = 'Wikimedia Commons · '+unquote(source.path.split('/wiki/')[-1])
             photo['license'] = ('原图许可说明见该文件的 Licensing 栏' if lic.fragment=='Licensing'
                                 else 'Creative Commons · '+lic.path.strip('/'))
-    return dict(players=players, csv=(ROOT/'data/roster.csv').read_text(),rosterCount=2029)
+    return dict(players=players, pixelOnly=pixel_only, csv=(ROOT/'data/roster.csv').read_text(),rosterCount=2029)
 
 
 def core(code):
@@ -96,7 +99,7 @@ def core(code):
     code = replace_range(code,' const candidates=preferAction','function portraitHTML(', """ return (preferAction?[...games,head]:[head,...games]).filter(Boolean);
 }
 """)
-    code = code.replace(' let triedBiography=strict||!webSources;', '')
+    code = re.sub(r' let triedBiography=.*?;', '', code)
     code = replace_range(code,'  if(!photo&&!triedBiography)', '  if(!photo){', """  if(credit){
    credit.hidden=!photo;
    credit.textContent=photo?[photo.context,photo.credit,photo.source,photo.license].filter(Boolean).join(' · '):'';
@@ -119,12 +122,12 @@ def posters(code):
     code = replace_range(code,"  if(el('withQR').checked)", '  return canvas.toDataURL', '')
     code = replace_range(code," el('withQR').onchange", ' dialog.onclose', """ el('teamName').value=String(state.teamName||'').slice(0,18);
 """)
-    return code.replace('  const art=await Promise.all', (ADAPTER/'names.js').read_text()+'  const art=await Promise.all')
+    return code.replace('  const art=await Promise.all', (ADAPTER/'names.js.inc').read_text()+'  const art=await Promise.all')
 
 
-def build(folder):
+def build(folder,pixel_only):
     folder.mkdir(parents=True,exist_ok=True)
-    data=pack_catalog(folder)
+    data=pack_catalog(folder,pixel_only)
     template=SOURCE.replace('<html lang="zh-CN">','<html lang="zh-CN" data-edition="community">')
     template=template.replace('<link rel="icon" type="image/svg+xml" href="features/icon.svg">','')
     template=template.replace('<label><input id="withQR" type="checkbox" checked> 网页版二维码</label>', '')
@@ -135,6 +138,8 @@ def build(folder):
     template=template.replace('访问原始来源链接需要联网。','原图按 Wikimedia Commons 文件名标识，可在该站按文件名查询。')
     template=template.replace('<button id="shareLineup"', '<button class="secondary" id="clearTeamName">清空队名</button><button id="shareLineup"')
     template=template.replace('<div id="lineupNotice"', '<p id="nameStatus" class="muted" role="status">生成阵容或战报海报时，自定义队名需由虎扑检测。留空可离线使用默认队名。</p><div id="lineupNotice"')
+    if pixel_only:
+        template=replace_range(template,'<p>图片按卡框','</p>', '<p>首批 20 幅原创像素插画，不含球员照片或球队标志。其他卡片暂用姓名缩写。')
     blocks=[]
     def style(m):
         blocks.append((ROOT/m[1]).read_text() if m[1] else m[2])
@@ -188,6 +193,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('workspace',type=Path,help='Dedicated extracted Shaper skills workspace')
     parser.add_argument('output',type=Path,help='Destination directory, outside the skills workspace')
+    parser.add_argument('--pixel-only',action='store_true')
     args=parser.parse_args()
     workspace=args.workspace.resolve()
     output=args.output.resolve()
@@ -196,14 +202,15 @@ if __name__=='__main__':
         parser.error('Choose an extracted Shaper workspace and a separate output directory')
     output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=workspace) as tmp:
-        build(Path(tmp))
+        build(Path(tmp),args.pixel_only)
         h5=workspace/'h5'
         if h5.exists():
             backup=Path(tempfile.mkdtemp(prefix='previous-',dir=workspace))
             h5.rename(backup/'h5')
         Path(tmp).rename(h5)
     subprocess.run(['node',str(scanner)],cwd=workspace,check=True)
-    archive=output/f'FC-{VERSION}-Shaper.zip'
+    edition='Pixel-preview' if args.pixel_only else 'Shaper'
+    archive=output/f'FC-{VERSION}-{edition}.zip'
     with ZipFile(archive,'w') as z:
         for f in sorted(h5.rglob('*')):
             if f.is_file():

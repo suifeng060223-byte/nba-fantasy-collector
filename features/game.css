@@ -91,3 +91,20 @@ main {padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 #credits input{background:#091222;color:white;border-radius:10px;border:1px solid #415679;padding:10px;font-size:16px;width:100%}
 #creditRows section{padding:12px 0;border-bottom:1px solid #263b53}
 #creditRows strong{color:var(--gold)}
+
+/* The version comparison uses the original card component. */
+.portrait img[data-file^="images/pixel/"]{image-rendering:pixelated}
+#seasonCompare{margin:10px 0;padding:12px}
+#seasonCompare summary{font-weight:800}
+#seasonCompare button{font-size:12px;padding:9px}
+.yearCards,.yearBars{max-width:530px;margin:12px auto}
+.yearCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.yearCards>div{min-width:0;font-size:13px;line-height:1.5}
+.yearCards p{margin:6px 0;color:#ccd9ed}
+.yearCards strong,.yearData strong,.stronger{color:#ffcf65}
+.yearBars>div{display:grid;grid-template-columns:26px 1fr 42px 1fr 26px;text-align:center;align-items:center;font-size:13px;line-height:1.9}
+.yearBars meter{width:100%;min-width:0}
+.yearBars meter:first-of-type{direction:rtl}
+.yearData{line-height:1.65;font-size:13px;overflow-wrap:anywhere}
+.yearData p{margin:5px 0}
+.yearData small{color:#a6c5e0}

@@ -37,21 +37,21 @@ const Matches=(()=>{
    const c=all.get(String(slots[pos]));
    if(!c){errors.push(pos+(slots[pos]?' 卡牌已失效或等待名单载入':' 尚未选择'));continue}
    cards.push(c);
-   const key=athleteKey(c.data);
-   if(used.has(key))errors.push(c.id+' 与 '+used.get(key)+' 是同一球员');
-   used.set(key,c.id);
-   if(!eligiblePositions(c.data).includes(pos))errors.push(c.id+' 不能担任 '+pos);
+   const label=cardLabel(c.id),key=athleteKey(c.data);
+   if(used.has(key))errors.push(label+' 与 '+used.get(key)+' 是同一球员');
+   used.set(key,label);
+   if(!eligiblePositions(c.data).includes(pos))errors.push(label+' 不能担任 '+pos);
    const issue=rules[rule]?.[2]?.(c);
-   if(issue)errors.push(c.id+' · '+issue);
+   if(issue)errors.push(label+' · '+issue);
    const team=c.data[1];
-   if(rule===5&&teams.has(team))errors.push(teams.get(team)+' 与 '+c.id+' 同属'+team);
-   teams.set(team,c.id);
+   if(rule===5&&teams.has(team))errors.push(teams.get(team)+' 与 '+label+' 同属'+team);
+   teams.set(team,label);
   }
-  if(rule===8&&teams.size>1)errors.push('须为同一球队：'+cards.map(c=>c.id+'（'+c.data[1]+'）').join('、'));
+  if(rule===8&&teams.size>1)errors.push('须为同一球队：'+cards.map(c=>cardLabel(c.id)+'（'+c.data[1]+'）').join('、'));
   const total=cards.reduce((v,c)=>v+getOVR(c),0);
-  if(rule===2&&total>420)errors.push('总评分超出 '+(total-420)+' 分：'+cards.map(c=>c.id+' '+getOVR(c)).join('、'));
+  if(rule===2&&total>420)errors.push('总评分超出 '+(total-420)+' 分：'+cards.map(c=>cardLabel(c.id)+' '+getOVR(c)).join('、'));
   const goats=cards.filter(c=>c.rarity==='GOAT');
-  if(rule===3&&goats.length>1)errors.push('仅可保留一名 GOAT：'+goats.map(c=>c.id).join('、'));
+  if(rule===3&&goats.length>1)errors.push('仅可保留一名 GOAT：'+goats.map(c=>cardLabel(c.id)).join('、'));
   return {cards,total,errors,all};
  }
  function countdown(){
@@ -121,11 +121,11 @@ const Matches=(()=>{
    <h3>${weekly?'独立阵容 · 自动保存':'梦幻阵容'}　${v.total} OVR</h3>
    ${weekly?`<p>${rules[index][1]} · ${progress().wins[index]===shownWeek?'本周已领奖':'首胜 750 金币 + 8 钻石'}</p>
    ${index===10?'<p class="muted">采用 NBA Players 资料表的 country 栏，仅作游戏地区分类，未知不可用。</p>':''}
-   ${[6,7,9].includes(index)?'<p class="muted">无年份基础卡使用该队最早可核实赛季，2K 卡按对应结束年份核对。无可靠记录不可参赛。</p>':''}
+   ${[6,7,9].includes(index)?'<p class="muted">无年份基础卡使用该队最早可核实赛季，赛季卡按对应结束年份核对。无可靠记录不可参赛。</p>':''}
    ${btn('复制梦幻阵容','copy','secondary')} ${btn('清空本阵容','clear','secondary')}` :btn('编辑首发','edit','secondary')}
    <div class="matchSlots">${POS.map(pos=>{
     const c=v.all.get(String(slots[pos]));
-    const label=x=>esc(x.id)+' · '+getOVR(x)+' · '+x.rarity+' · '+x.data[1]+(weekly&&index===10?' · '+(region(x)||'未知地区'):'')+(weekly&&[6,7,9].includes(index)?(edition(x)?' · '+edition(x)[0]+' 年 / '+edition(x)[1]+' 岁':' · 资料缺失'):'');
+    const label=x=>esc(cardLabel(x.id))+' · '+getOVR(x)+' · '+x.rarity+' · '+x.data[1]+(weekly&&index===10?' · '+(region(x)||'未知地区'):'')+(weekly&&[6,7,9].includes(index)?(edition(x)?' · '+edition(x)[0]+' 年 / '+edition(x)[1]+' 岁':' · 资料缺失'):'');
     return `<label><b>${pos}</b>${weekly?`<select data-slot="${pos}"><option value="">选择球员</option>${options.filter(x=>eligiblePositions(x.data).includes(pos)||x===c).map(x=>{
       const invalid=rules[index][2]?.(x)||v.cards.some(y=>x!==c&&y!==c&&athleteKey(y.data)===athleteKey(x.data));
       return `<option value="${x.uid}" ${x===c?'selected':''} ${invalid&&x!==c?'disabled':''}>${label(x)}${invalid?' · 不可用':''}</option>`;
@@ -152,7 +152,11 @@ const Matches=(()=>{
   game.underdog=underdog;
   game.starters=v.cards.map(c=>c.uid);
   game.teams[0].effects=links(v.cards).effects;
-  game.teams[0].players.forEach((p,i)=>p.tier=v.cards[i].rarity);
+  game.teams[0].players.forEach((p,i)=>{
+   const card=v.cards[i],profile=Versions.lookup(card.id);
+   p.cardId=card.id;p.name=cardLabel(card.id);p.tier=card.rarity;
+   if(profile)p.profile={...Versions.ratings(profile,card.level),trigger:profile.trigger,trait:profile.trait};
+  });
   root.scrollIntoView({block:'start'});
   if(quick)finishFast();
   else{render();timer=setInterval(tick,480)}

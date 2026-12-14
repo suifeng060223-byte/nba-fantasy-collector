@@ -4,6 +4,16 @@
  const panel=el('credits'),search=el('creditFilter'),rows=el('creditRows'),more=el('moreCredits');
  let limit=24;
  function render(){
+  if(packaged.pixelOnly){
+   rows.replaceChildren();
+   for(const v of seasonCards.filter(v=>photoKey(v.name).includes(photoKey(search.value)))){
+    const item=document.createElement('p');
+    item.textContent=v.name+' · '+v.season+' · '+v.imageId;
+    rows.append(item);
+   }
+   more.hidden=true;
+   return;
+  }
   const people=[...localPhotos.values()].filter(p=>photoKey(p.name).includes(photoKey(search.value)));
   rows.replaceChildren();
   for(const p of people.slice(0,limit)){

@@ -14,7 +14,10 @@ const Album=(()=>{
   const [teams,eras,draft,country,mvp]=career(p);
   const year=p[9]||matchEditions[p[0]]?.[0];
   const champ=classicTeams.filter(t=>t.five.some(([n])=>photoKey(n)===athleteKey(p)));
-  const info={teams,eras,draft,country,mvp,champ,year};
+  const v=Versions.lookup(p[0]);
+  const info=v?{teams:[v.team],eras:[Math.floor(v.year/10)*10],draft,country,year,
+   mvp:v.honors.includes('常规赛 MVP'),champ:v.honors.includes('总冠军')?[{year:v.year,code:v.teamCode}]:[]}
+   :{teams,eras,draft,country,mvp,champ,year};
   counts.set(p[0],info);
   return info;
  }
@@ -57,11 +60,13 @@ const Album=(()=>{
      ${won?`<button class="secondary" data-equip="${i}">${state.badge===i?'正在展示 · 取下':'展示称号'}</button>`:`<button data-claim="${i}" ${n<target?'disabled':''}>领取</button>`}</div>`;
    }).join('')}</div></details>
    <div role="status" id="albumStatus"></div></div>
+   <details class="panel" id="seasonCompare"><summary>像素赛季对比 · 首批 20 张</summary><div id="yearPair"></div></details>
    <div class="albumFilters">${select('club','球队',nbaClubs)}${select('era','年代',[2020,2010,2000,1990,1980,1970,1960,1950,1940])}
     ${select('rarity','初始品质',Object.keys(RANK))}${select('draft','选秀年份',drafts)}${select('award','荣誉',['冠军','MVP'])}${select('have','版本',['已获得','未获得'])}</div>
-    <p class="muted">按生涯球队与年代筛选，另含卡面球队。冠军仅收录历史征服 12 支冠军队的代表首发。MVP 为常规赛。无可靠资料时不参与对应筛选。</p>
+    <p class="muted">像素版本按当季记录筛选。其余卡按生涯和卡面球队筛选，冠军限历史征服代表首发。MVP 为常规赛。无可靠资料时不参与对应筛选。</p>
     <div id="albumPages" class="action-row"></div><div class="grid" id="albumCards"></div>`;
   const root=document.getElementById('album');
+  Versions.compare(document.getElementById('yearPair'));
   root.onchange=e=>{if(e.target.dataset.filter){filters[e.target.dataset.filter]=e.target.value;page(0)}};
   root.onclick=e=>{
    if(e.target.dataset.equip!=null){

@@ -74,7 +74,7 @@ const ShaperGame=(()=>{
    await new Promise(resolve=>requestAnimationFrame(resolve));
    if(check!==revision||reported||document.hidden||saveBlocked)return;
    if(!photoCatalogReady||DB.length!==packaged.rosterCount||
-      !localPhotos.size||localPhotos.size!==packaged.players.length||
+      (packaged.pixelOnly?seasonCards.length!==20:!localPhotos.size)||localPhotos.size!==packaged.players.length||
       !byId('recent').childElementCount||!document.querySelector('.view.active')||
       !document.querySelector('button[data-tab="matches"]')||
       (state.guide==='start'&&!byId('guideNext'))||typeof Matches==='undefined'||

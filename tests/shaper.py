@@ -21,12 +21,14 @@ with ZipFile(next(root.glob('FC-*-Shaper.zip'))) as archive:
 photos = {k for k in files if k.startswith('images/players/')}
 assert len(photos) == 200
 assert all(re.fullmatch(r'images/players/(?:portraits/)?[\w.-]+\.(?:jpg|png|webp|jpeg)', k) for k in photos)
-assert all(k in ('index.html', 'style.css') or re.fullmatch(r'[a-z]+\.js', k) for k in files.keys()-photos)
+pixels = {k for k in files if k.startswith('images/pixel/')}
+assert len(pixels)==20
+assert all(k in ('index.html', 'style.css') or re.fullmatch(r'[a-z]+\.js', k) for k in files.keys()-photos-pixels)
 html = files['index.html'].decode()
 skills = re.search(r'id="colorbox-skill-usage">([^<]+)</script>', html)
 assert set(json.loads(skills[1])['skills']) == {'colorbox-fullscreen-safe-top','colorbox-security-check-audit'}
 assert not re.search(r'\son\w+=|<script>|javascript:', html, flags=re.I)
-assert not any(b'credentials.json' in files[k] or b'nbaFCsave_test' in files[k] for k in files.keys()-photos)
+assert not any(b'credentials.json' in files[k] or b'nbaFCsave_test' in files[k] for k in files.keys()-photos-pixels)
 
 
 def serve(route):
@@ -109,8 +111,8 @@ with sync_playwright() as pw:
               return [localPhotos.size, DB.filter(p=>photoOptions(p[6],true,p[0]).length).length,
                 top.filter(p=>photoOptions(p[6],true,p[0]).some(x=>x.action)).length,top.length];
             }""")
-            assert stats==[193,408,117,117],stats
-            print('PASS decoded 200 files. Players, cards, premium action cards, premium cards',stats,flush=True)
+            assert stats==[193,410,117,117],stats
+            print('PASS decoded 200 files. Photo catalog players, cards with illustration or photo, premium action cards, premium cards',stats,flush=True)
         for _ in range(3):
             page.click('#guideNext')
         assert '赛前球探报告' in page.inner_text('#matches .scout')
