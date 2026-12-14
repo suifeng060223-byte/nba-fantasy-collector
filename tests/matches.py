@@ -77,26 +77,42 @@ with sync_playwright() as pw:
     fits()
     click('go:0')
     fits()
+    assert '麦克海尔' in page.inner_text('.scout')
+    assert '外线三分' in page.inner_text('.scout')
+    click('tactic:4')
+    assert '对位不利' in page.inner_text('#playHint')
+    click('tactic:0')
     assert js('Matches.check(state.lineup,-1).errors') == []
     click('live')
     page.wait_for_function("document.querySelector('.commentary div')")
     click('pause')
     click('tactic:2')
+    assert '对位有利' in page.inner_text('#playHint')
     fits()
     click('quick')
+    assert '战术克制改变投篮结果' in page.inner_text('.tacticRecap')
     assert '全场最佳' in page.inner_text('#matches')
     fits()
     page.set_viewport_size({'width':1280,'height':850})
     fits()
     js("""() => {
-      state.coins=2400;state.gems=65;delete state.matches;save();
+      state.coins=2400;state.gems=65;delete state.matches;delete state.career;save();
     }""")
-    for margin, ast, expected in [(1,10,1),(10,19,2),(10,20,3),(20,23,3),(1,10,3)]:
+    coins,gems=2400,65
+    # Base + daily entries, incremental stars, career tiers and daily assist goal.
+    rounds=[(1,10,1,830,7),(10,19,2,680,5),(10,20,3,1180,11),
+            (20,23,3,80,0),(1,10,3,1030,11)]
+    for margin,ast,expected,c,d in rounds:
+        coins+=c
+        gems+=d
         reload()
         click('go:0')
         fixed_win(margin,ast)
-        assert js('[state.coins,state.gems,state.matches.stars[0]]') == [2400+300*expected,65+2*expected,expected]
+        assert js('[state.coins,state.gems,state.matches.stars[0]]') == [coins,gems,expected]
     reload()
+    assert js('state.career')==dict(played=5,wins=5,assists=82,upsets=0)
+    assert js('state.matches.skills.claimed')==['pass']
+    assert js('[state.coins,state.gems]')==[coins,gems]
     assert page.locator('#matches article.locked').count()==10
     assert js("""() => {
       const v=state.lineup;
@@ -132,26 +148,30 @@ with sync_playwright() as pw:
             assert page.input_value('#matches [data-slot="PG"]')==''
             page.select_option('#matches [data-slot="PG"]','1')
         fixed_win(10,20)
-        assert js('[state.coins,state.gems,state.matches.wins[5]]')==[3800,76,1001]
+        coins+=80+(750 if attempt==0 else 0)
+        gems+=8 if attempt==0 else 0
+        assert js('[state.coins,state.gems,state.matches.wins[5]]')==[coins,gems,1001]
     click('back')
     js('window.weekNumber=()=>1004')
     click('weekly')
     click('go:5')
     assert page.input_value('#matches [data-slot="PG"]')=='1'
     fixed_win(1,0)
-    assert js('[state.coins,state.gems,state.matches.wins[5]]')==[4300,81,1004]
+    coins+=830
+    gems+=8
+    assert js('[state.coins,state.gems,state.matches.wins[5]]')==[coins,gems,1004]
     js("""() => {
-      sessionStorage.setItem(SESSION_KEY,ACCESS_HASH);
+      sessionStorage.setItem(SESSION_KEY,'test');
       localStorage.setItem('nbaFCsave_test_v34',JSON.stringify({...fresh(),owned:state.owned,lineup:state.lineup}))
     }""")
     reload()
     assert js('isTestMode()&&state.matches.stars.length===0&&!state.matches.wins[5]')
     click('go:0')
     fixed_win(10,20)
-    assert js('state.coins===1900&&state.gems===126')
+    assert js('state.coins===2780&&state.gems===135&&state.career.played===1')
     js("sessionStorage.removeItem(SESSION_KEY)")
     reload()
-    assert js('state.coins===4300&&state.gems===81&&state.matches.stars[0]===3&&state.pulls===32')
+    assert js('[state.coins,state.gems,state.matches.stars[0],state.pulls,state.career.played]')==[coins,gems,3,32,8]
     # Recreate pre-bonus history and a week one win short of the chest.
     js("""() => {
       state.matches.stars=[3,3,3,2];
@@ -166,12 +186,16 @@ with sync_playwright() as pw:
         click('go:5')
         fixed_win(1,0)
         fits()
-        assert js('[state.coins,state.gems,state.matches.sweep]')==[5300,96,1004]
+        coins+=980 if attempt else 1630
+        gems+=10 if attempt else 20
+        assert js('[state.coins,state.gems,state.matches.sweep]')==[coins,gems,1004]
         assert ('本周全胜宝箱' in page.inner_text('.prizeResult')) == (attempt==0)
     reload()
     click('go:3')
     fixed_win(10,20)
-    assert js('[state.coins,state.gems]')==[6800,117]
+    coins+=2330
+    gems+=27
+    assert js('[state.coins,state.gems]')==[coins,gems]
     assert '第 1 章 6 星' in page.inner_text('.prizeResult')
     assert '第 1 章通关' in page.inner_text('.prizeResult')
     assert '第 1 章 12 星' in page.inner_text('.prizeResult')
@@ -180,12 +204,33 @@ with sync_playwright() as pw:
     js("state.matches.daily.day='2000-01-01'")
     fixed_win(-4,10)
     assert '今日出赛 1/3' in page.inner_text('.prizeResult')
-    assert js('[state.coins,state.gems]')==[6900,117]
-    for n in [2,3,3]:
+    coins+=530 # 150 assists reached even on a loss
+    gems+=4
+    assert js('[state.coins,state.gems]')==[coins,gems]
+    for n,delta in [(2,180),(3,180),(3,30)]:
+        coins+=delta
         reload()
         click('go:4')
         fixed_win(-4,10)
-        assert js('[state.coins,state.gems,state.matches.daily.count]')==[6800+100*n,117,n]
+        assert js('[state.coins,state.gems,state.matches.daily.count]')==[coins,gems,n]
+    assert not errors, errors
+    # Win with a favourable majority and ten threes. Replays only pay base coins.
+    for i in range(3):
+        reload()
+        click('go:0')
+        if i==2:
+            js("state.matches.skills.day='2000-01-01'")
+        js('''() => { window.playPossession=g=>{
+          const t=g.teams[0];t.points=30;g.mvp=t.players[0];g.mvp.trey=10;
+          t.favorable=51;t.attackCount=100;g.done=true;
+        }}''')
+        click('quick')
+        coins+=80+(350 if i!=1 else 0)
+        gems+=5 if i!=1 else 0
+        assert js('[state.coins,state.gems]')==[coins,gems]
+    reload()
+    assert js('state.career.played===18&&state.career.wins===14')
+    assert js('state.matches.skills.claimed')==['three','coach']
     assert not errors, errors
     print('Reward checks passed')
     print('PASS: 100 games, OT, tactics, rules, saves, rewards, mode isolation, 320/375/1280 layouts')

@@ -45,7 +45,7 @@ with sync_playwright() as pw:
           const ids=['Wilt Chamberlain · 2K18','Wilt Chamberlain · 2K26','Wilt Chamberlain · 2K26',
                      'Stephen Curry','Michael Jordan','LeBron James','Luka Dončić','Luka Doncic','Alaa Abdelnaby'];
           const owned=ids.map((id,i)=>({id,uid:i+1,locked:i===0}));
-          sessionStorage.setItem(SESSION_KEY,mode==='test'?ACCESS_HASH:'');
+          sessionStorage.setItem(SESSION_KEY,mode==='test'?'test':'');
           localStorage.setItem(mode==='test'?'nbaFCsave_test_v34':'nbaFCsave',
             JSON.stringify({...fresh(),coins:321,owned,lineup:{C:1,PF:'2',PG:4,SG:5,SF:6}}));
         }""",mode)

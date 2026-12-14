@@ -35,3 +35,34 @@ assert.equal(new Set(Array.from({length:11},(_,i)=>weekIds(weekNumberAtRotation+
 assert(classicTeams.every(t=>t.five.length===5&&historyNotes[t.year]));
 console.log('PASS: tactic counters, rotation and 12 historical summaries');
 `);
+
+eval(src+`
+for(const [i,t] of classicTeams.entries()){
+ const def=classicSide(t,historyLevel(i)).tactic;
+ assert(scouts[t.year][1]&&def===scouts[t.year][0]&&def>0);
+ assert(historyLevel(i)>77+2*i&&(!i||historyLevel(i)>historyLevel(i-1)));
+ assert(matchup(counters.indexOf(def),def)*.006<=.02);
+}
+const home=classicSide(classicTeams[10],87),away=classicSide(classicTeams[10],90);
+home.tactic=3;
+const g=newGame(home,away);
+while(!g.done)playPossession(g);
+assert(home.favorable===home.attackCount&&away.favorable===0&&away.tipped===0);
+assert.equal(home.tipped,g.log.filter(e=>e.text.includes('战术克制')).length);
+console.log('PASS 12 scouting reports, matchup cap and real shot tracking');
+`);
+eval(fs.readFileSync('matches/career.js','utf8')+`
+const state={},prizes=[];
+const pay=(name,c,d)=>prizes.push([name,c,d]);
+Career.record(state,{win:true,assists:80,upset:true},pay);
+assert.equal(prizes.length,5);
+assert(Career.valid(state.career));
+for(let i=2;i<=300;i++)Career.record(state,{win:false},pay);
+const played=prizes.filter(([name])=>name.startsWith('累计出赛'));
+assert.equal(played.length,17);
+assert.equal(new Set(played.map(p=>p[0])).size,17);
+assert(played.every((p,i)=>!i||i>=15&&p[1]===played[14][1]||
+ (p[1]>played[i-1][1]&&p[2]>played[i-1][2])));
+assert.equal(state.career.played,300);
+console.log('PASS career 300 games, multi-tier stacking, repeat thresholds and payout cap');
+`);

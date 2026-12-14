@@ -4,7 +4,27 @@ const tactics=['均衡进攻','内线强攻','外线三分','防守反击','压�
 const counters=[-1,4,1,2,3];
 const tacticNotes=['按各位置能力分配球权','主攻内线，克制压低节奏','增加三分，拉开内线防守','施压抢断，克制外线三分，体力消耗较快','减少失误和回合数，限制防守反击'];
 function matchup(off,def){
- return counters[off]===def?3:counters[def]===off?-3:0;
+ return counters[off]===def?3.3:counters[def]===off?-3.3:0;
+}
+// Season-specific game plans used by both the scouting panel and the simulation.
+const scouts={
+ 1986:[1,'伯德在高位分球，麦克海尔和帕里什轮流要位。拉开空间，迫使双塔离开篮下。'],
+ 1987:[3,'魔术师拿到篮板就找沃西快下。少打冒险传球，别给湖人连续起速的机会。'],
+ 1989:[4,'托马斯控制节奏，杜马斯消耗外线持球人。尽早落低位，别让每次进攻拖到最后。'],
+ 1996:[3,'乔丹和皮蓬联手压迫持球人，断球后直冲篮筐。落好阵地再出球。'],
+ 1999:[1,'邓肯和罗宾逊守住禁区，进攻从低位发起。用外线投射调动双塔。'],
+ 2001:[1,'奥尼尔深位接球，科比惩罚夹击。进攻时把大个子拉出禁区，寻找空位三分。'],
+ 2004:[4,'比卢普斯稳住半场节奏，华莱士组合保护禁区。提前卡位，争取二次进攻。'],
+ 2008:[3,'加内特协防，隆多抢断后迅速推进。稳住球权，让对手多打半场进攻。'],
+ 2013:[3,'詹姆斯和韦德夹击后直奔前场。减少横传，拖慢回合，保护退防。'],
+ 2014:[2,'帕克突分带动连续转移，侧翼在底角等球。压迫第一传，争取直接反击。'],
+ 2017:[2,'库里和汤普森绕掩护接球，杜兰特能在弱侧终结。提前干扰传球，提速反击。'],
+ 2023:[1,'约基奇在肘区策应，穆雷绕掩护，戈登空切。拉开空间，用三分回应内线得分。']
+};
+function historyLevel(i){return [85,87,88,89,90,91,93,94,96,98,100,102][i]}
+function tacticalHint(chosen,opponent){
+ const edge=matchup(chosen,opponent);
+ return (edge>0?'对位有利':edge<0?'对位不利':'常规对位')+' · '+tacticNotes[chosen];
 }
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function pick(list,weight){
@@ -17,10 +37,13 @@ function squad(roster,tactic,chem){
   name,score,boards,pass,def,three,i,energy:100,form:Math.round(Math.random()*6-3),
   clutch:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0,fg:0,fga:0,trey:0,tpa:0
  }));
- return {players,tactic,chem,points:0};
+ return {players,tactic,chem,points:0,attackCount:0,favorable:0,tipped:0};
+}
+function classicRoster(team,level){
+ return team.five.map(([name,...stats])=>[name,...stats.map(x=>level+x-6)]);
 }
 function classicSide(team,level){
- return squad(team.five.map(([name,...stats])=>[name,...stats.map(x=>level+x-6)]),team.year%5,3);
+ return squad(classicRoster(team,level),scouts[team.year][0],3);
 }
 function newGame(home,away){
  return {teams:[home,away],period:1,time:720,ball:0,log:[],done:false};
@@ -48,11 +71,14 @@ function playPossession(g){
    +(shot3?fx.cut||0:big?fx.inside||0:fx.drive||0)
    +(screen?(fx.pick||0)+(fx.lob||0):0);
  const skill=(shot3?shooter.three:shooter.score)+Math.min(4,extra+situational);
- const edge=skill+shooter.form-marker.form+matchup(t,opp.tactic)-marker.def-(defenseFx.def||0)+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
+ const advantage=matchup(t,opp.tactic);
+ off.attackCount++;
+ if(advantage>0)off.favorable++;
+ const edge=skill+shooter.form-marker.form+advantage-marker.def-(defenseFx.def||0)+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
  const stop=opp.tactic===3;
  let event;
  g.ball=1-side;
- if(Math.random()<clamp(.12+(marker.def+(defenseFx.def||0)-passer.pass-(fx.steady||0))*.002+(stop?.035:0)+(slow?-.032:fast?.025:0),.04,.25)){
+ if(Math.random()<clamp(.12+(marker.def+(defenseFx.def||0)-passer.pass-(fx.steady||0))*.002+(stop?.031:0)+(slow?-.012:fast?.011:0),.04,.25)){
   shooter.to++;
   const steal=Math.random()<.65;
   if(steal)marker.stl++;
@@ -62,11 +88,16 @@ function playPossession(g){
   shooter.fga++;
   if(shot3)shooter.tpa++;
   const block=!shot3 && Math.random()<clamp(.032+(marker.i>=3?.03:0)+(marker.def-skill)*.001,.01,.13);
-  const chance=(shot3?.368:.585)+edge*.006+(stop?.018:0)+(fast&&g.breakaway?.15:0)
-   +(slow?.015:0)+(t===1&&shooter.i>=3?.03:0)-(100-shooter.energy)*.0009;
+  const chance=(shot3?.368:.585)+edge*.006+(stop?.006:0)+(fast&&g.breakaway?.15:0)
+   +(slow?.002:0)+(t===1&&shooter.i>=3?.041:0)-(100-shooter.energy)*.0009;
   g.breakaway=false;
   const move=screen&&fx.lob?'空接':screen&&fx.pick?'挡拆顺下':shot3?'外线出手':t===1?'背身强打':fast?'快攻上篮':'突破抛投';
-  if(!block&&Math.random()<clamp(chance,.18,.82)){
+  // Compare the very same roll with and without the direct matchup modifier.
+  const roll=block?1:Math.random();
+  const hit=roll<clamp(chance,.18,.82);
+  const tipped=hit!==(roll<clamp(chance-advantage*.006,.18,.82));
+  if(tipped)(hit?off:opp).tipped++;
+  if(hit){
    const points=shot3?3:2;
    if(clutch)shooter.clutch+=points;
    off.points+=points;shooter.pts+=points;shooter.fg++;
@@ -82,9 +113,10 @@ function playPossession(g){
    rebound.reb++;
    event=shooter.name+' '+move+(block?'被 '+marker.name+' 封盖':'未中')+' · '+rebound.name+' 篮板';
   }
+  if(tipped)event+=hit?' · 战术克制破局':' · 战术克制干扰';
  }
  for(const team of g.teams)for(const p of team.players){
-  p.energy=Math.max(15,p.energy-(team.tactic===4?.21:team.tactic===3?.47:.32)-(p===shooter?.32:0));
+  p.energy=Math.max(15,p.energy-(team.tactic===4?.30:team.tactic===3?.35:.32)-(p===shooter?.32:0));
  }
  g.log.unshift({side,text:clockText(g)+' · '+event});
  if(!g.time){

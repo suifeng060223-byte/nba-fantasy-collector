@@ -1,17 +1,17 @@
 const Matches=(()=>{
  const root=document.getElementById('matches');
  const rules=[
-  ['平民之战','仅限普通卡',c=>c.rarity!=='普通'&&'不是普通卡',77],
-  ['紫金王朝','仅限湖人球员',c=>c.data[1]!=='湖人'&&'不属于湖人',90],
-  ['薪资专家','首发总评分 ≤ 420',null,82],
-  ['单核带队','最多一张 GOAT 卡',null,92],
-  ['稀有军团','仅限普通、稀有卡',c=>RANK[c.rarity]>2&&'品质超过稀有',80],
-  ['百花齐放','五名首发来自不同球队',c=>c.data[1]==='NBA历史'&&'缺少球队记录',88],
-  ['复古篮球','赛季结束年份早于 2000',c=>!edition(c)?'赛季未核实':edition(c)[0]>=2000&&'版本不早于 2000 年',85],
-  ['青春风暴','赛季年龄 ≤ 23 岁',c=>!Number.isInteger(edition(c)?.[1])?'缺少可核实的赛季年龄':edition(c)[1]>23&&'年龄超过 23 岁',83],
-  ['一城一队','五张卡须标注同一支球队',c=>c.data[1]==='NBA历史'&&'缺少版本球队',87],
-  ['九十年代','仅赛季结束年 1990–1999 的版本',c=>!edition(c)?'赛季未核实':(edition(c)[0]<1990||edition(c)[0]>1999)&&'不是 90 年代版本',86],
-  ['国际纵队','地区资料明确且不为美国的球员',c=>!region(c)?'缺少地区记录':region(c)==='USA'&&'地区记录为美国',82]
+  ['平民之战','仅限普通卡',c=>c.rarity!=='普通'&&'不是普通卡',79],
+  ['紫金王朝','仅限湖人球员',c=>c.data[1]!=='湖人'&&'不属于湖人',93],
+  ['薪资专家','首发总评分 ≤ 420',null,85],
+  ['单核带队','最多一张 GOAT 卡',null,95],
+  ['稀有军团','仅限普通、稀有卡',c=>RANK[c.rarity]>2&&'品质超过稀有',83],
+  ['百花齐放','五名首发来自不同球队',c=>c.data[1]==='NBA历史'&&'缺少球队记录',91],
+  ['复古篮球','赛季结束年份早于 2000',c=>!edition(c)?'赛季未核实':edition(c)[0]>=2000&&'版本不早于 2000 年',88],
+  ['青春风暴','赛季年龄 ≤ 23 岁',c=>!Number.isInteger(edition(c)?.[1])?'缺少可核实的赛季年龄':edition(c)[1]>23&&'年龄超过 23 岁',86],
+  ['一城一队','五张卡须标注同一支球队',c=>c.data[1]==='NBA历史'&&'缺少版本球队',90],
+  ['九十年代','仅赛季结束年 1990–1999 的版本',c=>!edition(c)?'赛季未核实':(edition(c)[0]<1990||edition(c)[0]>1999)&&'不是 90 年代版本',89],
+  ['国际纵队','地区资料明确且不为美国的球员',c=>!region(c)?'缺少地区记录':region(c)==='USA'&&'地区记录为美国',85]
  ];
  const region=c=>Album.facts(c.data).country;
  const edition=c=>matchEditions[c.id];
@@ -69,11 +69,11 @@ const Matches=(()=>{
   (weekly?`<div class="matchNote">每周一 00:00 UTC 轮换 · 本周 ${count}/3<br>距离轮换 <b id="matchClock">${countdown()}</b></div>
    ${inactive.length?`<details><summary>管理未开放挑战的阵容 · ${inactive.length}</summary><p>清空后可解除这些卡的阵容保护，卡牌保留。</p>${inactive.map(i=>btn('清空「'+rules[i][0]+'」','release:'+i,'secondary')).join(' ')}</details>`:''}
    ${track('本周全胜宝箱',count,sweep[0],m.sweep===shownWeek?'✓ 已到账':'三项首胜额外获得 '+money(sweep[1],sweep[2]))}
-   <div class="chapters">${ids.map(i=>`<article class="panel"><span class="eyebrow">WEEKLY / ${String(i+1).padStart(2,'0')}</span><h3>${rules[i][0]}</h3><p>${rules[i][1]}</p><p>${m.wins[i]===shownWeek?'✓ 已获首胜奖励':'本周首胜 · 500 金币 + 5 钻石'}</p>${btn('配置挑战阵容','go:'+i)}</article>`).join('')}</div>`:
-   `<div class="matchNote">总星数 ${m.stars.reduce((a,b)=>a+(b||0),0)} / 36 · 每颗新星 200 金币 + 2 钻石<br>★ 获胜　★★ 净胜 10 分　★★★ 净胜 10 分且助攻 20 次</div>`+
+   <div class="chapters">${ids.map(i=>`<article class="panel"><span class="eyebrow">WEEKLY / ${String(i+1).padStart(2,'0')}</span><h3>${rules[i][0]}</h3><p>${rules[i][1]}</p><p>${m.wins[i]===shownWeek?'✓ 已获首胜奖励':'本周首胜 · 750 金币 + 8 钻石'}</p>${btn('配置挑战阵容','go:'+i)}</article>`).join('')}</div>`:
+   `<div class="matchNote">总星数 ${m.stars.reduce((a,b)=>a+(b||0),0)} / 36 · 每颗新星 300 金币 + 3 钻石<br>★ 获胜　★★ 净胜 10 分　★★★ 净胜 10 分且助攻 20 次</div>`+
    ['1986–1996 · 王朝序章','1999–2008 · 世纪交锋','2013–2023 · 现代巅峰'].map((chapter,k)=>`<h3>第 ${k+1} 章 · ${chapter}</h3>${chapterTrack(m,k)}<div class="chapters">${classicTeams.slice(k*4,k*4+4).map((t,j)=>{
     const i=k*4+j,locked=i>0&&!m.stars[i-1],n=m.stars[i]||0;
-    return `<article class="panel ${locked?'locked':''}">${logo(t)}<div class="eyebrow">${season(t)}</div><h3>${t.name}</h3>难度 ${i+1}/12 · <b class="stars">${stars(n)}</b><p>${n===3?'奖励已领完':'剩余 '+(3-n)*200+' 金币 · '+(3-n)*2+' 钻石'}</p>${btn(locked?'🔒 先赢上一关':n?'再次挑战':'查看对阵','go:'+i,'',locked)}</article>`;
+    return `<article class="panel ${locked?'locked':''}">${logo(t)}<div class="eyebrow">${season(t)}</div><h3>${t.name}</h3>难度 ${i+1}/12 · <b class="stars">${stars(n)}</b><p>${n===3?'星奖已领完':'剩余 '+(3-n)*300+' 金币 · '+(3-n)*3+' 钻石'}</p>${btn(locked?'🔒 先赢上一关':n?'再次挑战':'查看对阵','go:'+i,'',locked)}</article>`;
    }).join('')}</div>`).join(''));
  }
  function opponent(){
@@ -82,14 +82,42 @@ const Matches=(()=>{
  function choices(){
   return tactics.map((s,i)=>btn(s,'tactic:'+i,tactic===i?'':'secondary')).join('');
  }
+ function prepare(v){
+  let chem=0;
+  const roster=v.cards.map((c,i)=>{
+   const p=c.data,a=cardAttributes(c,p);
+   chem+=v.cards.slice(i+1).filter(x=>p[1]!=='NBA历史'&&x.data[1]===p[1]).length;
+   if(p[2]===POS[i])chem+=.4;
+   const boosts=[[0,-7,7,0,3],[3,-5,2,0,6],[2,0,0,2,2],[1,5,-2,3,-2],[3,8,-4,6,-9]][i];
+   return [c.id,...a.map((x,j)=>x+boosts[j])];
+  });
+  chem=Math.min(7,chem);
+  const level=weekly?rules[index][3]:historyLevel(index);
+  const defense=classicRoster(opponent(),level);
+  // Same five attributes and chemistry for both teams, before temporary bonuses.
+  const power=(rows,bonus)=>Math.round(rows.reduce((n,p)=>n+p.slice(1).reduce((a,b)=>a+b,0),0)/25+bonus);
+  const away=power(defense,3),home=power(roster,chem);
+  return {roster,chem,defense,home,away,underdog:away-home>=3};
+ }
+ function scouting(t,v){
+  const [plan,notes]=scouts[t.year];
+  const strength=v.errors.length?null:prepare(v);
+  return `<div class="scout"><div class="eyebrow">赛前球探报告</div>
+   <strong>对手 · ${tactics[plan]}</strong><div>${notes}</div>
+   <b>建议应对 · ${tactics[counters.indexOf(plan)]}</b>
+   <small>克制能小幅提高命中率并干扰对方投篮。体力、阵容和手感仍会影响结果。</small>
+   ${strength?`<small>综合实力（五项属性均值 + 默契）　我方 ${strength.home} / 对手 ${strength.away}<br>${strength.underdog?'★ 本场获胜计入「以弱胜强」':'落后至少 3 点并获胜可累积「以弱胜强」'}</small>`:''}</div>`;
+ }
+ function hint(){return tacticalHint(tactic,scouts[opponent().year][0])}
  function preview(){
   const t=opponent(),slots=layout(),v=check(slots,weekly?index:-1);
   const options=[...v.all.values()].sort((a,b)=>getOVR(b)-getOVR(a));
   return `${btn('‹ 返回赛程','back','secondary')}
    <h2>${weekly?rules[index][0]:'第 '+(index+1)+' 关 · 历史征服'}</h2>
    <div class="panel opponent">${logo(t)}<b>${season(t)} ${t.name}</b><p>${historyNotes[t.year]}</p><p>${t.five.map((p,i)=>POS[i]+' '+p[0]).join(' · ')}</p><details><summary>查看其他赛季出场球员</summary>${t.others.join('、')}</details></div>
+   ${scouting(t,v)}
    <h3>${weekly?'独立阵容 · 自动保存':'梦幻阵容'}　${v.total} OVR</h3>
-   ${weekly?`<p>${rules[index][1]} · ${progress().wins[index]===shownWeek?'本周已领奖':'首胜 500 金币 + 5 钻石'}</p>
+   ${weekly?`<p>${rules[index][1]} · ${progress().wins[index]===shownWeek?'本周已领奖':'首胜 750 金币 + 8 钻石'}</p>
    ${index===10?'<p class="muted">采用 NBA Players 资料表的 country 栏，仅作游戏地区分类，未知不可用。</p>':''}
    ${[6,7,9].includes(index)?'<p class="muted">无年份基础卡使用该队最早可核实赛季，2K 卡按对应结束年份核对。无可靠记录不可参赛。</p>':''}
    ${btn('复制梦幻阵容','copy','secondary')} ${btn('清空本阵容','clear','secondary')}` :btn('编辑首发','edit','secondary')}
@@ -103,7 +131,7 @@ const Matches=(()=>{
    }).join('')}</div>
    <p class="issues">${v.errors.map(esc).join('<br>')||'✓ 符合参赛条件'}</p>
    <p>经典组合 · ${links(v.cards).active.map(g=>g.title).join(' / ')||'暂未激活'}</p>
-   <h3>首发战术</h3><p>对方战术 · ${tactics[t.year%5]}</p><div class="action-row" id="matchTactics">${choices()}</div><small id="playHint">${tacticNotes[tactic]}</small>
+   <h3>首发战术</h3><div class="action-row" id="matchTactics">${choices()}</div><small id="playHint" aria-live="polite">${hint()}</small>
    <div class="action-row">${btn('动态比赛','live','',!!v.errors.length)}${btn('快速模拟','quick','secondary',!!v.errors.length)}</div>`;
  }
  function render(){
@@ -117,17 +145,9 @@ const Matches=(()=>{
   }
   const v=check(layout(),weekly?index:-1);
   if(v.errors.length){render();return}
-  let chem=0;
-  const roster=v.cards.map((c,i)=>{
-   const p=c.data,a=cardAttributes(c,p);
-   chem+=v.cards.slice(i+1).filter(x=>p[1]!=='NBA历史'&&x.data[1]===p[1]).length;
-   if(p[2]===POS[i])chem+=.4;
-   const boosts=[[0,-7,7,0,3],[3,-5,2,0,6],[2,0,0,2,2],[1,5,-2,3,-2],[3,8,-4,6,-9]][i];
-   return [c.id,...a.map((x,j)=>x+boosts[j])];
-  });
-  const level=weekly?rules[index][3]:77+2*index;
-  game=newGame(squad(roster,tactic,Math.min(7,chem)),classicSide(opponent(),level));
-
+  const {roster,chem,defense,underdog}=prepare(v);
+  game=newGame(squad(roster,tactic,chem),squad(defense,scouts[opponent().year][0],3));
+  game.underdog=underdog;
   game.starters=v.cards.map(c=>c.uid);
   game.teams[0].effects=links(v.cards).effects;
   game.teams[0].players.forEach((p,i)=>p.tier=v.cards[i].rarity);
@@ -137,23 +157,33 @@ const Matches=(()=>{
  }
  const dailyCount=m=>m.daily?.day===today()?m.daily.count:0;
  const today=()=>new Date().toISOString().slice(0,10);
- const prizes=[[6,300,5],[12,600,10]];
- const sweep=[3,500,10];
- const money=(coins,gems)=>coins+' 金币'+(gems?' · '+gems+' 钻石':'');
+ const prizes=[[6,450,6],[12,900,12]];
+ const sweep=[3,800,12];
+ const money=Career.amount;
  const chapterStars=(m,k)=>m.stars.slice(k*4,k*4+4).reduce((sum,n)=>sum+(n||0),0);
  function track(label,value,max,detail){
   return `<div class="prizeTrack"><strong>${label}</strong><b>${value} / ${max}</b>
    <progress value="${value}" max="${max}" aria-label="${label}"></progress><small>${detail}</small></div>`;
  }
+ const goals=[
+  ['pass','单场 20 助攻',150,2,(_,assists)=>assists>=20],
+  ['three','单场命中 10 记三分',150,2,team=>team.players.reduce((n,p)=>n+p.trey,0)>=10],
+  ['coach','过半进攻回合对位有利并获胜',200,3,(team,_,win)=>win&&team.favorable>team.attackCount/2]
+ ];
+ const skills=m=>m.skills?.day===today()?m.skills.claimed:[];
  function dailyTrack(m){
-  const n=dailyCount(m);
-  return track('每日出赛',n,3,n===3?'✓ 今日 300 金币已到账':'两种模式共享 · 前 3 场每场 100 金币，胜负均可 · UTC 零点刷新');
+  const n=dailyCount(m),done=skills(m);
+  return track('每日出赛',n,3,'每场胜利 80 金币，落败 30 金币。'+(n===3?'今日出赛加奖已领完。':'前 3 场每场另得 150 金币。'))+
+   `<details class="goals"><summary>每日技术挑战 · ${done.length}/3</summary>
+    ${goals.map(([key,label,c,d])=>`<div>${label}<b>${done.includes(key)?'✓ 已到账':money(c,d)}</b></div>`).join('')}
+    <small>历史征服与限制挑战共享，每项每天一次，可同时达成。UTC 零点刷新。</small></details>
+   <details class="goals"><summary>比赛生涯 · ${Career.upcoming(state)}</summary>${Career.board(state)}</details>`;
  }
  const cleared=(m,k)=>[0,1,2,3].every(j=>m.stars[k*4+j]>0);
  function chapterTrack(m,k){
   const n=chapterStars(m,k);
   return track(n===12?'🏆 章节满星':'章节星奖',n,12,prizes.map(([target,c,g])=>
-   target+' 星 '+(m.bonuses?.[k+':'+target]?'✓ 已领':money(c,g)+(n>=target?'（下场结算）':''))).join('　')+'　四关全胜 '+(m.bonuses?.[k+':clear']?'✓ 已领':money(400,4)+(cleared(m,k)?'（下场结算）':'')));
+   target+' 星 '+(m.bonuses?.[k+':'+target]?'✓ 已领':money(c,g)+(n>=target?'（下场结算）':''))).join('　')+'　四关全胜 '+(m.bonuses?.[k+':clear']?'✓ 已领':money(600,6)+(cleared(m,k)?'（下场结算）':'')));
  }
  function settle(){
   const g=game;
@@ -164,19 +194,30 @@ const Matches=(()=>{
   const lines=[];
   let coins=0,gems=0,hint='';
   function add(label,c,d){
-   lines.push(`<li>${label}<strong>+${money(c,d)}</strong></li>`);
+   lines.push(`<li><span>${label}</span><strong>+${money(c,d)}</strong></li>`);
    coins+=c;gems+=d;
   }
   if(weekly&&shownWeek!==weekNumber()){g.result='本周已结束，未发放奖励';return}
+  const win=margin>0,upset=win&&g.underdog;
+  add(win?'赢球奖励':'完赛奖励',win?80:30,0);
+  Career.record(state,{win,upset,assists},add);
+  const claimed=skills(m);
+  for(const [key,label,c,d,test] of goals){
+   if(!claimed.includes(key)&&test(home,assists,win)){
+    claimed.push(key);
+    add('每日 · '+({coach:'战术制胜',pass:'20 助攻',three:'10 记三分'})[key],c,d);
+   }
+  }
+  m.skills={day:today(),claimed};
   const count=dailyCount(m);
   if(count<3){
    m.daily={day:today(),count:count+1};
-   add('今日出赛 '+(count+1)+'/3',100,0);
+   add('今日出赛 '+(count+1)+'/3',150,0);
   }
   if(weekly){
    if(earned&&m.wins[index]!==shownWeek){
     m.wins[index]=shownWeek;
-    add('挑战首胜',500,5);
+    add('挑战首胜',750,8);
    }
    const left=weekIds(shownWeek).filter(i=>m.wins[i]!==shownWeek);
    if(!left.length&&m.sweep!==shownWeek){
@@ -189,14 +230,14 @@ const Matches=(()=>{
    if(earned>best){
     const delta=earned-best;
     m.stars[index]=earned;
-    add('新增 '+delta+' 星',delta*200,delta*2);
+    add('新增 '+delta+' 星',delta*300,delta*3);
    }
    m.bonuses??={};
    for(let k=0;k<3;k++){
     const key=k+':clear';
     if(cleared(m,k)&&!m.bonuses[key]){
      m.bonuses[key]=true;
-     add('第 '+(k+1)+' 章通关',400,4);
+     add('第 '+(k+1)+' 章通关',600,6);
     }
    }
    for(let k=0;k<3;k++)for(const [target,c,d] of prizes){
@@ -216,13 +257,13 @@ const Matches=(()=>{
    if(!best&&earned&&index<11)hint+=' <br>已解锁 '+season(classicTeams[index+1])+' '+classicTeams[index+1].name;
   }
   const leader=home.players.reduce((a,b)=>a.pts>=b.pts?a:b);
-  g.result=`<div class="prizeResult" role="status"><strong>${earned?'胜利':'再接再厉'} ${weekly?'':stars(earned)}</strong>
+  g.result=`<div class="prizeResult" role="status"><strong>${upset?'以弱胜强':earned?'胜利':'再接再厉'} ${weekly?'':stars(earned)}</strong>
    ${coins?`<div class="payout">已到账　+${money(coins,gems)}</div><ul>${lines.join('')}</ul>`:''}
+   <div class="nextGoal">${Career.upcoming(state)}</div>
+   <div class="tacticRecap">我方有利对位 ${home.favorable} / ${home.attackCount} 个进攻回合<br>战术克制改变投篮结果<br>我方获益 ${home.tipped} 球 / 对手获益 ${away.tipped} 球</div>
    ${!earned?'队内得分王 · '+esc(leader.name)+' '+leader.pts+' 分<br>':''}${hint}</div>`;
-  if(coins){
-   state.coins+=coins;state.gems+=gems;
-   save();
-  }
+  state.coins+=coins;state.gems+=gems;
+  save();
  }
  function tick(){
   playPossession(game);
@@ -253,7 +294,7 @@ const Matches=(()=>{
   return `<div class="scoreboard"><div class="eyebrow">${g.done?'FINAL':'● LIVE'}　${clockText(g)}</div>
    <div class="scoreRow"><div><strong>FC</strong>梦幻首发</div><b>${a.points} : ${b.points}</b><div>${logo(t)}${t.name}</div></div>
    <small>${season(t)} · 对手战术 / ${tactics[b.tactic]}</small>
-   ${g.done?'':`<p id="playHint">${tacticNotes[tactic]}</p>
+   ${g.done?'':`<p id="playHint" aria-live="polite">${hint()}</p>
    <small>${weekly?rules[index][0]:'实时目标 · 净胜 '+(a.points-b.points)+' / 10　助攻 '+a.players.reduce((s,p)=>s+p.ast,0)+' / 20'}</small>`}</div>
    ${g.done?`<div class="matchNote">${g.result}<p>全场最佳 · ${esc(g.mvp.name)}　${g.mvp.pts} 分 / ${g.mvp.reb} 篮板 / ${g.mvp.ast} 助攻</p>${!weekly&&a.points>b.points&&index<11?btn('下一关','go:'+(index+1)):''} ${btn('返回赛程','back','secondary')} ${btn('再战一场','again','secondary')} ${btn('生成战报','report')}</div>`:
    `<div id="matchTactics" class="action-row">${choices()}${btn('快速结束','quick')}${btn(g.paused?'继续':'暂停','pause','secondary')}</div>`}
@@ -293,7 +334,7 @@ const Matches=(()=>{
     game.teams[0].tactic=tactic;
     game.log.unshift({text:clockText(game)+' · 我方调整为'+tactics[tactic]});
    }
-   document.getElementById('playHint').textContent=tacticNotes[tactic];
+   document.getElementById('playHint').textContent=hint();
    document.getElementById('matchTactics').querySelectorAll('[data-op^="tactic:"]').forEach((b,i)=>b.classList.toggle('secondary',i!==tactic));
    return;
   }

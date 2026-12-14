@@ -99,9 +99,14 @@ function restoreData(data){
  if(![value.lineup,value.tasks,value.achievements].every(record)||!Array.isArray(value.exchangeSelection))throw Error('阵容或任务格式错误');
  if(!Array.isArray(value.market)||value.market.some(c=>!player(c.id)||!valid(c.price)||!/^\w+$/.test(c.slot)||c.rarity!==rarityByOVR(player(c.id)[3])))throw Error('市场数据异常');
  if(value.album&&(!record(value.album)||Object.values(value.album).some(n=>!valid(n)||n>99)))throw Error('历史图鉴数据异常');
+ if(value.clubBest!==undefined&&(!record(value.clubBest)||!valid(value.clubBest.cards)||!valid(value.clubBest.legends)||
+  value.clubBest.legends>value.clubBest.cards))throw Error('收藏成就格式错误');
+ if(value.career!==undefined&&!Career.valid(value.career))throw Error('生涯记录异常');
  if(value.matches){
   if(value.matches.ballot&&(!Array.isArray(value.matches.ballot)||value.matches.ballot.some(x=>!Array.isArray(x)||typeof x[0]!=="string"||!valid(x[1])||x[1]>10)))throw Error("评分记录异常");
   const m=value.matches;
+  if(m.skills&&(!record(m.skills)||typeof m.skills.day!=='string'||!Array.isArray(m.skills.claimed)||
+   m.skills.claimed.some(k=>!['pass','three','coach'].includes(k))))throw Error('技术挑战记录异常');
   if(!Array.isArray(m.stars)||m.stars.length>12||m.stars.some(n=>n!=null&&(!valid(n)||n>3))||!record(m.wins)||!record(m.squads)||
     (m.daily&&!([0,1,2,3].includes(m.daily.count)))||(m.bonuses&&!record(m.bonuses)))throw Error('比赛记录异常');
  }
