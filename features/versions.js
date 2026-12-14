@@ -47,16 +47,27 @@ const Versions=(()=>{
     '<p>当季荣誉 · '+(v.honors.join(' · ')||'暂无收录')+'</p><small>'+v.source+'<br>'+v.verification+'<br>AI 像素插画 · '+v.imageId+'</small>';
   box.nextElementSibling.replaceWith(panel);
  }
+ const groups=new Map();
+ seasonCards.forEach((card,i)=>{
+  if(!groups.has(card.playerId))groups.set(card.playerId,[]);
+  groups.get(card.playerId).push(i);
+ });
  function compare(root,start=0){
-  const values=seasonCards.slice(start,start+2);
-  root.innerHTML=`<div class="section-head"><h2>同一球星，两种打法</h2><span class="muted">${new Set(seasonCards.map(v=>v.playerId)).size} 人 · ${seasonCards.length} 版</span></div>
-  <div class="action-row">${seasonCards.map((v,i)=>i%2?'':`<button data-year-pair="${i}" class="${start===i?'':'secondary'}">${v.name.split(' ').at(-1)+(seasonCards.filter(x=>x.playerId===v.playerId).length>2?' '+v.year:'')}</button>`).join('')}</div>
+  const active=seasonCards[start];
+  const indices=groups.get(active.playerId);
+  const second=indices[(indices.indexOf(start)+1)%indices.length];
+  const values=second===start?[active]:[active,seasonCards[second]];
+  root.innerHTML=`<div class="section-head"><h2>赛季卡对比</h2><span class="muted">${groups.size} 人 · ${seasonCards.length} 版</span></div>
+  <div class="action-row"><select aria-label="选择球员" id="yearPlayer">${[...groups.values()].map(([i])=>`<option value="${i}" ${indices[0]===i?'selected':''}>${seasonCards[i].name}</option>`).join('')}</select>
+  ${indices.map(i=>`<button data-year-pair="${i}" class="${start===i?'':'secondary'}">${seasonCards[i].season}</button>`).join('')}</div>
   <p class="muted">点击卡片查看当季数据与荣誉。下方为初始游戏估值，金色数字表示该项更高。</p>
   <div class="yearCards">${values.map(v=>`<div>${cardHTML({id:v.cardId,data:player(v.cardId),rarity:rarityByOVR(player(v.cardId)[3])})}<p>${v.team} #${v.number} · ${v.age} 岁<br>${v.positions.join(' / ')}</p><strong>${v.trait}</strong><p>${effects[v.trigger]}</p></div>`).join('')}</div>
   <div class="yearBars">${Object.entries(axes).map(([key,label])=>{
    const [a,b]=values.map(v=>v.attributes[key]);
+   if(b===undefined)return `<div><b>${a}</b><meter min="0" max="100" value="${a}"></meter>${label}</div>`;
    return `<div><b class="${a>b?'stronger':''}">${a}</b><meter min="0" max="100" value="${a}"></meter>${label}<meter min="0" max="100" value="${b}"></meter><b class="${b>a?'stronger':''}">${b}</b></div>`;
   }).join('')}</div>`;
+  root.querySelector('#yearPlayer').onchange=e=>compare(root,Number(e.target.value));
   root.onclick=e=>{const key=e.target.dataset.yearPair;if(key!=null)compare(root,+key)};
  }
  return {register,lookup:id=>catalog.get(id),label:id=>labels.get(id)||id,art,detail,compare,ratings};

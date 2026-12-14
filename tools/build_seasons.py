@@ -96,20 +96,113 @@ Michael_Jordan 1991 CHI 23 26 99 97 94 99 91 98 85 76 drive 空中拉杆
 Michael_Jordan 1998 CHI 23 11 94 99 84 94 95 89 81 72 clutch 最后一投
 Kareem_Abdul-Jabbar 1980 LAL 33 24 98 95 89 98 95 79 94 30 pass 高位传导
 Kareem_Abdul-Jabbar 1974 MIL 33 08 97 94 86 97 94 84 96 30 guard 长臂护筐
+Allen_Iverson 2005 PHI 3 24 94 91 95 80 65 97 62 84 pass 穿缝分球
+Bill_Russell 1958 BOS 6 12 88 65 66 98 94 95 99 30 guard 高点封阻
+Bill_Russell 1965 BOS 6 19 85 70 93 99 97 88 99 30 pass 防反发牌
+Bill_Russell 1963 BOS 6 - 90 69 85 99 96 91 99 30 run 纵贯快下
+Damian_Lillard 2020 POR 0 15 91 96 94 72 75 94 65 99 deep 超远急停
+Dirk_Nowitzki 2018 DAL 41 18 75 94 72 67 85 52 77 96 deep 高位外拆
+Dirk_Nowitzki 2002 DAL 41 26 91 93 72 79 76 86 92 92 run 长腿快下
+Dirk_Nowitzki 2007 DAL 41 - 92 99 84 81 86 78 90 96 mid 高点跳投
+Dwyane_Wade 2012 MIA 3 12 96 89 87 96 88 94 78 66 drive 强侧突袭
+Giannis_Antetokounmpo 2017 MIL 34 11 94 76 86 91 87 98 88 65 cut 长臂空接
+Giannis_Antetokounmpo 2023 MIL 34 23 99 80 90 94 99 93 97 63 pass 夹击分球
+Giannis_Antetokounmpo 2020 MIL 34 - 98 81 88 99 97 96 99 73 guard 扫荡护筐
+Hakeem_Olajuwon 1986 HOU 34 13 98 84 69 96 92 92 96 35 cut 高空接力
+Hakeem_Olajuwon 1997 HOU 34 25 94 95 82 94 97 78 90 43 mid 转身跳投
+Hakeem_Olajuwon 1993 HOU 34 - 97 94 82 99 95 88 98 50 post 虚晃勾手
+James_Harden 2026 CLE 1 26 85 89 96 73 91 73 72 90 pass 挡拆喂球
+Jayson_Tatum 2022 BOS 0 08 93 92 85 91 86 91 87 90 drive 长步切入
+Jayson_Tatum 2024 BOS 0 24 94 94 89 93 91 87 91 94 deep 侧翼干拔
+Jerry_West 1970 LAL 44 - 94 99 93 93 74 96 67 80 clutch 关键跳投
+Joel_Embiid 2023 PHI 21 06 99 97 82 95 99 79 94 82 mid 面筐跳投
+Joel_Embiid 2021 PHI 21 12 97 94 73 97 98 80 96 87 post 强侧要位
+Julius_Erving 1981 PHI 6 13 99 88 86 93 87 98 85 62 run 飞跃禁区
+Julius_Erving 1983 PHI 6 17 97 91 84 94 90 93 84 65 drive 拉杆挑篮
+Kareem_Abdul-Jabbar 1977 LAL 33 12 99 95 84 98 94 80 97 30 post 高点勾手
+Kareem_Abdul-Jabbar 1987 LAL 33 16 93 94 77 82 88 58 72 30 cut 顺下接球
+Kevin_Durant 2008 SEA 35 06 88 87 71 72 63 94 70 79 drive 新秀长步
+Kevin_Durant 2012 OKC 35 12 96 97 80 86 76 96 88 94 deep 急停拔起
+Kevin_Durant 2022 BRK 7 - 92 99 91 84 84 83 83 92 mid 错位单打
+Kobe_Bryant 2008 LAL 24 21 96 98 91 96 87 95 82 89 clutch 迎防强投
+Larry_Bird 1981 BOS 33 10 89 93 88 88 83 86 97 74 run 抢板推进
+Larry_Bird 1988 BOS 33 22 92 99 96 82 89 76 91 97 pass 弱侧穿针
+Larry_Bird 1985 BOS 33 - 94 98 94 90 88 82 95 95 mid 脚步错位
+Luka_Doncic 2019 DAL 77 10 88 86 92 71 85 88 86 82 drive 节奏突破
+Luka_Doncic 2021 DAL 77 21 94 92 98 75 91 85 89 89 deep 后撤远射
+Luka_Doncic 2025 LAL 77 25 91 94 97 76 93 80 88 88 clutch 末节变速
+Luka_Doncic 2024 DAL 77 - 96 97 99 79 94 82 92 96 pass 牵制长传
+Moses_Malone 1982 HOU 24 10 98 81 62 87 98 80 99 35 cut 前场冲抢
+Moses_Malone 1983 PHI 2 25 97 83 67 93 99 78 99 34 post 禁区卡位
+Nikola_Jokic 2017 DEN 15 14 90 89 95 73 89 75 93 82 pass 新星策应
+Nikola_Jokic 2026 DEN 15 26 97 98 99 84 98 65 98 91 mid 高弧抛投
+Oscar_Robertson 1962 CIN 14 10 96 94 99 83 91 93 95 70 drive 全能突破
+Magic_Johnson 1980 LAL 32 19 96 84 94 90 85 98 91 57 run 疾速推进
+Magic_Johnson 1984 LAL 32 26 92 87 99 86 88 96 88 60 pass 不看人妙传
+Magic_Johnson 1989 LAL 32 - 93 95 99 83 92 89 90 82 clutch 决胜控场
+LeBron_James 2006 CLE 23 06 99 87 90 83 92 99 84 83 run 全场加速
+LeBron_James 2023 LAL 6 23 96 89 96 83 98 83 89 78 pass 指挥落位
+Michael_Jordan 1987 CHI 23 14 99 92 83 96 86 99 78 60 drive 空中折叠
+Nikola_Jokic 2023 DEN 15 - 99 96 99 86 97 72 97 90 pass 冠军中枢
+Oscar_Robertson 1971 MIL 1 14 87 96 96 80 93 82 74 72 mid 稳健急停
+Shai_Gilgeous-Alexander 2021 OKC 2 21 94 91 88 80 76 94 70 95 drive 变速切入
+Shaquille_O’Neal 1994 ORL 32 24 99 56 69 95 97 87 99 30 cut 腾空砸扣
+Stephen_Curry 2012 GSW 30 12 80 95 88 73 60 93 52 98 pass 绕挡突分
+Stephen_Curry 2024 GSW 30 24 88 98 89 76 81 89 67 99 clutch 关键远射
+Stephen_Curry 2021 GSW 30 - 93 99 92 79 78 94 76 99 deep 超远抢投
+Tim_Duncan 2010 SAS 21 10 94 90 84 95 97 70 95 40 mid 正面打板
+Tim_Duncan 1999 SAS 21 17 97 88 77 98 92 85 97 44 cut 强侧顺下
+Tim_Duncan 2007 SAS 21 21 96 91 86 99 97 75 94 38 guard 篮下协防
+Tim_Duncan 2002 SAS 21 - 99 93 83 97 95 81 99 50 post 转身擦板
+Wilt_Chamberlain 1964 SFW 13 18 99 86 81 95 99 91 99 30 post 长臂挑射
+Wilt_Chamberlain 1968 PHI 13 22 96 74 99 98 99 85 99 30 pass 内线发牌
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
-finals={'LAL2020','LAL2009','CHI1996','LAL2001','GSW2022','GSW2017','MIA2006'}
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 teams.update(PHW="费城勇士",MIL="雄鹿")
 teams.update(UTA="爵士",POR="开拓者")
+teams.update(SEA="超音速",BRK="篮网",CIN="辛辛那提皇家",SFW="旧金山勇士")
+extra_honors={
+    "总冠军": set("""jamesle01-lal-2020 bryanko01-lal-2000 bryanko01-lal-2009 jordami01-chi-1996
+        onealsh01-lal-2001 curryst01-gsw-2022 duranke01-gsw-2017 wadedw01-mia-2006
+        wadedw01-mia-2013 duncati01-sas-2003 duncati01-sas-2014 nowitdi01-dal-2011
+        garneke01-bos-2008 chambwi01-phi-1967 chambwi01-lal-1972 antetgi01-mil-2021
+        johnsma02-lal-1987 birdla01-bos-1986 birdla01-bos-1984 olajuha01-hou-1995
+        olajuha01-hou-1994 russebi01-bos-1962 russebi01-bos-1969 leonaka01-tor-2019
+        robinda01-sas-1999 allenra02-bos-2008 bryanko01-lal-2001 bryanko01-lal-2010
+        onealsh01-lal-2000 onealsh01-mia-2006 jordami01-chi-1997 jamesle01-mia-2012
+        abdulka01-mil-1971 abdulka01-lal-1985 jordami01-chi-1991 jordami01-chi-1998
+        abdulka01-lal-1980 russebi01-bos-1965 russebi01-bos-1963 wadedw01-mia-2012
+        tatumja01-bos-2024 ervinju01-phi-1983 abdulka01-lal-1987 birdla01-bos-1981
+        malonmo01-phi-1983 johnsma02-lal-1980 jokicni01-den-2023 roberos01-mil-1971
+        duncati01-sas-1999 duncati01-sas-2007""".split()),
+    "总决赛 MVP": set("""jamesle01-lal-2020 bryanko01-lal-2009 jordami01-chi-1996 onealsh01-lal-2001
+        curryst01-gsw-2022 duranke01-gsw-2017 wadedw01-mia-2006 duncati01-sas-2003
+        nowitdi01-dal-2011 chambwi01-lal-1972 antetgi01-mil-2021 johnsma02-lal-1987
+        birdla01-bos-1986 birdla01-bos-1984 olajuha01-hou-1995 olajuha01-hou-1994
+        leonaka01-tor-2019 bryanko01-lal-2010 onealsh01-lal-2000 jordami01-chi-1997
+        jamesle01-mia-2012 abdulka01-mil-1971 abdulka01-lal-1985 jordami01-chi-1991
+        jordami01-chi-1998 malonmo01-phi-1983 johnsma02-lal-1980 jokicni01-den-2023
+        duncati01-sas-1999""".split()),
+    "得分王": set("""jordami01-chi-1988 jordami01-chi-1996 onealsh01-orl-1995 curryst01-gsw-2016
+        duranke01-okc-2014 mcgratr01-orl-2003 iversal01-phi-2001 hardeja01-hou-2018
+        chambwi01-phw-1962 anthoca01-nyk-2013 bryanko01-lal-2006 onealsh01-lal-2000
+        gervige01-sas-1980 gervige01-sas-1982 jordami01-chi-1997 jordami01-chi-1990
+        abdulka01-mil-1971 jordami01-chi-1991 jordami01-chi-1998 iversal01-phi-2005
+        westje01-lal-1970 embiijo01-phi-2023 duranke01-okc-2012 doncilu01-dal-2024
+        jordami01-chi-1987 curryst01-gsw-2021 chambwi01-sfw-1964""".split()),
+    "助攻王": set("""jamesle01-lal-2020 roberos01-cin-1962 johnsma02-lal-1984""".split()),
+    "抢断王": set("""jordami01-chi-1988 curryst01-gsw-2016 iversal01-phi-2001""".split()),
+    "最佳第六人": set("""hardeja01-okc-2012""".split()),
+}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
         for r in csv.DictReader(io.TextIOWrapper(reader,encoding='utf-8-sig')):
-            if r.get('lg','NBA')=='NBA' and int(r['season'])<=2022:
+            if r.get('lg','NBA')=='NBA' and int(r['season'])<=2026:
                 yield r
 def key(r):
-    return r["player"].replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
+    return r["player"].replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
 honors={}
@@ -132,23 +225,16 @@ for row in spec.strip().splitlines():
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
     awards=honors.get((r['player_id'],y),[])[:]
-    if (n,y) in [("Kobe_Bryant","2010"),("Shaquille_O’Neal","2000"),("Michael_Jordan","1997"),("Michael_Jordan","1991"),("Michael_Jordan","1998"),("LeBron_James","2012"),("Kareem_Abdul-Jabbar","1971"),("Kareem_Abdul-Jabbar","1985")] or (t+y in finals and (n,y) not in [("Shaquille_O’Neal","2006"),("Kobe_Bryant","2001")]) or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994","TOR2019"]: awards+=["总冠军","总决赛 MVP"]
-    if (n,y) in [("Shaquille_O’Neal","2006"),("Kobe_Bryant","2001")] or t+y in ["LAL1980","PHI1967","BOS1962","BOS1969","SAS1999","SAS2014","BOS2008","MIA2013"]: awards+=['总冠军']
-    if (n,y)==("Kobe_Bryant","2000"): awards.append("总冠军")
-    if (n,y)==("Shaquille_O’Neal","2000"): awards.append("得分王")
-    if t+y in ["LAL2006","SAS1980","SAS1982","CHI1997","CHI1990","CHI1991","CHI1998","MIL1971","PHW1962",'ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
-    if t+y=='LAL2020': awards+=['助攻王']
-    if t+y in ['PHI2001','CHI1988','GSW2016']: awards+=['抢断王']
-    if t+y=="OKC2012": awards.append("最佳第六人")
-    if t+y in ["HOU2018","NYK2013"]: awards.append("得分王")
+    image_id=r['player_id']+'-'+t.lower()+'-'+y
+    awards.extend(title for title,ids in extra_honors.items() if image_id in ids)
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
-    if y=="2020": alt=['SF']
+    if n=="LeBron_James" and y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
     print(n,y,r['pos'],alt,awards,per['pts'])
     cards.append(dict(cardId=cid,playerId=''.join(c for c in name.lower() if c.isalpha()),name=name,
         season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=int(jersey),positions=[r['pos']]+alt,
         perGame=per,games=int(r['g']),honors=awards,attributes=dict(zip('finish shot pass def strength speed boards three'.split(),map(int,rest[:8]))),
-        trigger=rest[8],trait=rest[9],imageId=r['player_id']+'-'+t.lower()+'-'+y,
+        trigger=rest[8],trait=rest[9],imageId=image_id,
         source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
 assert len(cards)==len({c['imageId'] for c in cards})==len(spec.strip().splitlines())
 with open('data/seasons.js','w') as f:

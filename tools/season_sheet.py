@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     page.goto('https://game.test/')
     page.evaluate("""() => {
       const pairs=[];
-      for(let i=0;i<seasonCards.length;i+=2){
+      for(let i=0;i<88;i+=2){
         const vs=seasonCards.slice(i,i+2);
         const strip=vs.map(v=>`<article>
           <img src="${assetURL(Versions.art(v.cardId).url)}">
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
       const box=document.createElement('main');
       box.id='sheet';
       box.innerHTML=`<div id="eyeline">FANTASY COLLECTOR　 /　 SEASONS　　 +　　 VOL. 01　　 /　　 V4.8</div>
-       <h1>同一球星，两种打法 <span>像素赛季　01 — ${seasonCards.length}</span></h1>
+       <h1>同一球星，两种打法 <span>像素赛季　01 — 88</span></h1>
        <div id="figures">${pairs.join('')}</div>
        <div id="foot">首批原创像素插画　·　每组数字对应左右两版，较高值以金色标出。属性为游戏估值，非官方评分。</div>`;
       document.body.replaceChildren(box);

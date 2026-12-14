@@ -10,13 +10,20 @@ ids.push(...`mingya01-hou-2003 mingya01-hou-2009 duncati01-sas-2003 duncati01-sa
 ids.push(...`chambwi01-phw-1962 chambwi01-phi-1967 chambwi01-lal-1972 chambwi01-lal-1973 antetgi01-mil-2019 antetgi01-mil-2021 jokicni01-den-2021 jokicni01-den-2022 johnsma02-lal-1987 johnsma02-lal-1990 birdla01-bos-1986 birdla01-bos-1984 olajuha01-hou-1995 olajuha01-hou-1994 russebi01-bos-1962 russebi01-bos-1969`.split(" "));
 ids.push(...`malonka01-uta-1990 malonka01-uta-1997 leonaka01-sas-2016 leonaka01-tor-2019 barklch01-phi-1987 barklch01-pho-1993 pippesc01-chi-1994 pippesc01-por-2000 robinda01-sas-1992 robinda01-sas-1999 stockjo01-uta-1990 stockjo01-uta-1997 allenra02-mil-2001 allenra02-bos-2008 anthoca01-den-2007 anthoca01-nyk-2013`.split(" "));
 ids.push(...`bryanko01-lal-2006 bryanko01-lal-2001 bryanko01-lal-2010 bryanko01-lal-2014 onealsh01-lal-2000 onealsh01-lal-1998 onealsh01-mia-2006 onealsh01-bos-2011 gervige01-sas-1980 gervige01-sas-1982 jordami01-chi-1997 jordami01-chi-1990 jamesle01-mia-2012 jamesle01-cle-2018 abdulka01-mil-1971 abdulka01-lal-1985 jordami01-chi-1991 jordami01-chi-1998 abdulka01-lal-1980 abdulka01-mil-1974`.split(" "));
+ids.push(...`iversal01-phi-2005 russebi01-bos-1958 russebi01-bos-1965 russebi01-bos-1963 lillada01-por-2020 nowitdi01-dal-2018 nowitdi01-dal-2002 nowitdi01-dal-2007 wadedw01-mia-2012 antetgi01-mil-2017 antetgi01-mil-2023 antetgi01-mil-2020 olajuha01-hou-1986 olajuha01-hou-1997 olajuha01-hou-1993 hardeja01-cle-2026`.split(" "));
+ids.push(...`tatumja01-bos-2022 tatumja01-bos-2024 westje01-lal-1970 embiijo01-phi-2023 embiijo01-phi-2021 ervinju01-phi-1981 ervinju01-phi-1983 abdulka01-lal-1977 abdulka01-lal-1987 duranke01-sea-2008 duranke01-okc-2012 duranke01-brk-2022 bryanko01-lal-2008 birdla01-bos-1981 birdla01-bos-1988 birdla01-bos-1985`.split(" "));
+ids.push(...`doncilu01-dal-2019 doncilu01-dal-2021 doncilu01-lal-2025 doncilu01-dal-2024`.split(" "));
+ids.push(...`malonmo01-hou-1982 malonmo01-phi-1983 jokicni01-den-2017 jokicni01-den-2026`.split(" "));
+ids.push(...`roberos01-cin-1962 johnsma02-lal-1980 johnsma02-lal-1984 johnsma02-lal-1989`.split(" "));
+ids.push(...`jamesle01-cle-2006 jamesle01-lal-2023 jordami01-chi-1987 jokicni01-den-2023`.split(" "));
+ids.push(...`roberos01-mil-1971 gilgesh01-okc-2021 onealsh01-orl-1994 curryst01-gsw-2012 curryst01-gsw-2024 curryst01-gsw-2021 duncati01-sas-2010 duncati01-sas-1999 duncati01-sas-2007 duncati01-sas-2002 chambwi01-sfw-1964 chambwi01-phi-1968`.split(" "));
 if(new Set(ids).size!==cards.length || cards.some(v=>!ids.includes(v.imageId))) throw Error("Check atlas IDs");
-for(const [n,file,start] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84]]){
+for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12]]){
   const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+file+'.png'));
-  const size=src.width/n, scale=(size-6)/174;
-  for(let i=0;i<n*n;i++){
+  const size=src.width/n, scale=(size-(start>=88?14:6))/174;
+  for(let i=0;i<count;i++){
     const card=new PNG({width:160,height:174});
-    const cx=(i%n+.5)*size, cy=(Math.floor(i/n)+.5)*size;
+    const cx=(i%n+.5)*size, cy=(Math.floor(i/n)+.5)*src.height/n;
     for(let y=0;y<174;y++)for(let x=0;x<160;x++){
       const sy=Math.floor(cy+(y-86.5)*scale), sx=Math.floor(cx+(x-79.5)*scale);
       const offset=(sy*src.width+sx)*4;
