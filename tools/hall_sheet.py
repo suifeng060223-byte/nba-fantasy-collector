@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'))
     page=b.new_page(viewport={'width':1360,'height':900})
     page.route('**/*',lambda r:r.fulfill(body=(root/'FC-V4.8-Pixel.html').read_bytes(),content_type='text/html; charset=utf-8') if r.request.url=='https://game.test/' else r.abort())
-    page.goto('https://game.test/',timeout=60000)
+    page.goto('https://game.test/',timeout=180000)
     page.evaluate("""async start => {
       const cards=start ? seasonCards.slice(start).map(c=>({...c,ovr:player(c.cardId)[3]})) : rarityPool('殿堂').map(p=>({...Versions.lookup(p.cardId),ovr:p[3]}))
         .sort((a,b)=>a.name.localeCompare(b.name)||a.year-b.year);

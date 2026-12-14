@@ -204,6 +204,10 @@ Dwyane_Wade 2009 MIA 3 - 99 93 94 95 90 98 76 79 drive 闪电变向
 Jayson_Tatum 2023 BOS 0 - 94 96 86 91 89 90 92 91 run 侧翼推进
 Joel_Embiid 2022 PHI 21 - 98 96 83 93 99 78 98 86 post 低位翻身
 Kevin_Garnett 2003 MIN 21 - 95 95 92 98 90 90 98 77 guard 扑防扫荡
+Devin_Booker 2016 PHO 1 16 79 86 75 63 65 85 53 84 cut 弱侧接应
+Dwyane_Wade 2016 MIA 3 16 91 90 86 82 87 83 74 56 clutch 读秒抛投
+Dwight_Howard 2020 LAL 39 20 94 44 54 91 96 71 95 33 cut 顺下接力
+Steve_Nash 2011 PHO 13 11 82 97 99 61 62 83 55 93 mid 蛇形急停
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -250,6 +254,9 @@ extra_honors={
     "最佳第六人": set("""hardeja01-okc-2012""".split()),
 }
 extra_honors["最佳新秀"]={"wembavi01-sas-2024"}
+extra_honors["总冠军"].add("howardw01-lal-2020")
+extra_honors["助攻王"].add("nashst01-pho-2011")
+extra_honors.setdefault("最佳新秀阵容一阵",set()).add("bookede01-pho-2016")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:

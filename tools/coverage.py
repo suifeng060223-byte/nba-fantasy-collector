@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     page=browser.new_page()
     page.route("**/*",lambda route:route.fulfill(body=(root/"FC-V4.8-Pixel.html").read_bytes(),content_type="text/html; charset=utf-8") if route.request.url=="https://game.test/" else route.abort())
     page.add_init_script("window.ShaperPerformance={markReady(){window.ready=true}}")
-    page.goto("https://game.test/")
+    page.goto("https://game.test/", timeout=180000)
     page.wait_for_function("window.ready")
     rows=page.evaluate("""DB.map(p=>{
       const v=seasonCards.find(x=>x.cardId===p.cardId);
