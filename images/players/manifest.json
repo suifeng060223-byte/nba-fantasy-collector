@@ -5,7 +5,9 @@
       "nbaId": 201939,
       "action": {
         "file": "action-201939.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Stephen_Curry_shooting.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Stephen_Curry_shooting.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -13,7 +15,17 @@
       "nbaId": 2544,
       "action": {
         "file": "action-2544.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_18112009_1.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_18112009_1.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "actionByCard": {
+        "LeBron James · 2012–13": {
+          "file": "action-james-heat.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_bringing_ball_up_the_court.jpg",
+          "credit": "Keith Allison / CC BY-SA 2.0",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
       }
     },
     {
@@ -21,7 +33,9 @@
       "nbaId": 893,
       "action": {
         "file": "action-893.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Jordan_by_Lipofsky_16577_%28high_quality%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Jordan_by_Lipofsky_16577_%28high_quality%29.jpg",
+        "credit": "Steve Lipofsky · Basketballphoto.com / CC BY-SA 3.0",
+        "license": "http://creativecommons.org/licenses/by-sa/3.0/"
       }
     },
     {
@@ -29,7 +43,9 @@
       "nbaId": 977,
       "action": {
         "file": "action-977.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_mask_%28cropped%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kobe_Bryant_mask_%28cropped%29.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -37,7 +53,9 @@
       "nbaId": 406,
       "action": {
         "file": "action-406.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal_Free_Throw.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Shaquille_O%27Neal_Free_Throw.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -45,7 +63,9 @@
       "nbaId": 201142,
       "action": {
         "file": "action-201142.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Durant_dunk.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Durant_dunk.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -53,7 +73,9 @@
       "nbaId": 203507,
       "action": {
         "file": "action-203507.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2839004611954%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Giannis_Antetokounmpo_%2839004611954%29.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -61,7 +83,9 @@
       "nbaId": 203999,
       "action": {
         "file": "action-203999.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_Jump_Shot.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Nikola_Jokic_Jump_Shot.jpg",
+        "credit": "Jose Garcia / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -69,7 +93,9 @@
       "nbaId": 1629029,
       "action": {
         "file": "action-1629029.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:DoncicVsWizards01May2021.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:DoncicVsWizards01May2021.jpg",
+        "credit": "Jappaji4 / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0"
       }
     },
     {
@@ -77,7 +103,9 @@
       "nbaId": 1628369,
       "action": {
         "file": "action-1628369.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Jayson_Tatum_%2840666256774%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Jayson_Tatum_%2840666256774%29.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -85,7 +113,9 @@
       "nbaId": 203954,
       "action": {
         "file": "action-203954.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Joel_Embiid_layup_2019_%28cropped%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Joel_Embiid_layup_2019_%28cropped%29.jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -93,7 +123,9 @@
       "nbaId": 203081,
       "action": {
         "file": "action-203081.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Damian_Lillard_%2851657204562%29_%28cropped%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Damian_Lillard_%2851657204562%29_%28cropped%29.jpg",
+        "credit": "Erik Drost / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
@@ -105,7 +137,9 @@
       "nbaId": 1628983,
       "action": {
         "file": "action-1628983.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Shai_Gilgeous-Alexander_%2851815871018%29_%28cropped%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Shai_Gilgeous-Alexander_%2851815871018%29_%28cropped%29.jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -126,7 +160,13 @@
     },
     {
       "name": "Klay Thompson",
-      "nbaId": 202691
+      "nbaId": 202691,
+      "action": {
+        "file": "action-klaythompson.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Klay_Thompson_(cropped2).jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
     },
     {
       "name": "Draymond Green",
@@ -157,7 +197,9 @@
       "nbaId": 1717,
       "action": {
         "file": "action-1717.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:NowitzkiFadeaway.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:NowitzkiFadeaway.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -165,7 +207,9 @@
       "nbaId": 1495,
       "action": {
         "file": "action-1495.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Duncan_Wallace.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Duncan_Wallace.jpg",
+        "credit": "Dave Hogg / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
@@ -173,7 +217,9 @@
       "nbaId": 947,
       "action": {
         "file": "action-947.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Allen_Iverson_v_DeShawn_Stevenson.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Allen_Iverson_v_DeShawn_Stevenson.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -181,7 +227,9 @@
       "nbaId": 2548,
       "action": {
         "file": "action-2548.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:2004_Got_Milk_Rookie_Challenge_-_Dwyane_Wade.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:2004_Got_Milk_Rookie_Challenge_-_Dwyane_Wade.jpg",
+        "credit": "Amin Eshaiker / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
@@ -190,14 +238,15 @@
       "action": {
         "file": "action-77142.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Magic_johnson_lakers_1980_02.jpg",
-        "credit": "湖人时期 · El Gráfico 第 3152 期 · 摄影者不详 / Public domain"
+        "credit": "Unknown author / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Magic_johnson_lakers_1980_02.jpg#Licensing"
       },
       "actionByCard": {
         "Magic Johnson · 2K15": {
           "file": "action-77142-2k15.jpg",
           "source": "https://commons.wikimedia.org/wiki/File:1987_NBA_Finals_Lipofsky.jpg",
-          "credit": "1987 年 NBA 总决赛 · 湖人对凯尔特人 · Steve Lipofsky www.Basketballphoto.com / CC BY 3.0",
-          "license": "https://creativecommons.org/licenses/by/3.0/"
+          "credit": "Steve Lipofsky · Basketballphoto.com / CC BY 3.0",
+          "license": "https://creativecommons.org/licenses/by/3.0"
         }
       }
     },
@@ -206,7 +255,9 @@
       "nbaId": 1449,
       "action": {
         "file": "action-1449.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Abdul_jabbar_v_larry_bird_1987.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Abdul_jabbar_v_larry_bird_1987.jpg",
+        "credit": "Douglas C. Pizac / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Abdul_jabbar_v_larry_bird_1987.jpg#Licensing"
       }
     },
     {
@@ -215,7 +266,8 @@
       "action": {
         "file": "action-165.jpg",
         "source": "https://commons.wikimedia.org/wiki/File:Hakeem_at_University_of_Houston.jpg",
-        "credit": "休斯敦大学对杜克大学 · Dwight Andrews, The Daily Cougar (1984) / Public domain"
+        "credit": "Dwight Andrews / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Hakeem_at_University_of_Houston.jpg#Licensing"
       }
     },
     {
@@ -223,7 +275,9 @@
       "nbaId": 76003,
       "action": {
         "file": "action-76003.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kareem-Abdul-Jabbar_Lipofsky_%28HQ%29.jpg",
+        "credit": "Steve Lipofsky · Basketballphoto.com / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0"
       }
     },
     {
@@ -231,7 +285,9 @@
       "nbaId": 78049,
       "action": {
         "file": "action-78049.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_Bill_Russell_2.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_Bill_Russell_2.jpg",
+        "credit": "New York World-Telegram and the Sun / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_Bill_Russell_2.jpg#Licensing"
       }
     },
     {
@@ -239,7 +295,9 @@
       "nbaId": 76375,
       "action": {
         "file": "action-76375.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_1967.jpeg"
+        "source": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_1967.jpeg",
+        "credit": "Unknown author / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain_1967.jpeg#Licensing"
       }
     },
     {
@@ -247,7 +305,9 @@
       "nbaId": 600015,
       "action": {
         "file": "action-600015.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Oscar_Robertson1971.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Oscar_Robertson1971.jpg",
+        "credit": "Walter Iooss Jr. for Sports Illustrated / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Oscar_Robertson1971.jpg#Licensing"
       }
     },
     {
@@ -255,31 +315,50 @@
       "nbaId": 76681,
       "action": {
         "file": "action-76681.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:JuliusErvingSlamDunk1981.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:JuliusErvingSlamDunk1981.jpg",
+        "credit": "Jim Accordino at https://www.flickr.com/photos/jimmyack205/ / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
       "name": "Charles Barkley",
-      "nbaId": 787
+      "nbaId": 787,
+      "action": {
+        "file": "action-charlesbarkley.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Barkley_Lipofsky.jpg",
+        "context": "76人 · 1991",
+        "credit": "Steve Lipofsky · Basketballphoto.com / CC BY 3.0",
+        "license": "https://creativecommons.org/licenses/by/3.0"
+      }
     },
     {
       "name": "Karl Malone",
       "nbaId": 252,
       "action": {
         "file": "action-252.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Karl_Malone_1988-89.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Karl_Malone_1988-89.jpg",
+        "credit": "United States Forest Service / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Karl_Malone_1988-89.jpg#Licensing"
       }
     },
     {
       "name": "John Stockton",
-      "nbaId": 304
+      "nbaId": 304,
+      "action": {
+        "file": "action-johnstockton.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:John_Stockton_Lipofskydotcom-32245.jpg",
+        "credit": "Cavic / CC BY-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
     },
     {
       "name": "Scottie Pippen",
       "nbaId": 937,
       "action": {
         "file": "action-937.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Lipofsky_Pippen.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Lipofsky_Pippen.jpg",
+        "credit": "Steve Lipofsky · Basketballphoto.com / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
       }
     },
     {
@@ -288,7 +367,14 @@
     },
     {
       "name": "David Robinson",
-      "nbaId": 764
+      "nbaId": 764,
+      "action": {
+        "file": "action-davidrobinson.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:David_Robinson_1992_Summer_Olympics.jpg",
+        "context": "美国队 · 1992 奥运会",
+        "credit": "Ken Hackman, U.S. Air Force / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:David_Robinson_1992_Summer_Olympics.jpg#Licensing"
+      }
     },
     {
       "name": "Reggie Miller",
@@ -307,7 +393,9 @@
       "nbaId": 708,
       "action": {
         "file": "action-708.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Garnett_with_the_Minnesota_Timberwolves_dunking%2C_2007_%28cropped%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kevin_Garnett_with_the_Minnesota_Timberwolves_dunking%2C_2007_%28cropped%29.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -319,7 +407,9 @@
       "nbaId": 1503,
       "action": {
         "file": "action-1503.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:TracyMcGrady.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:TracyMcGrady.jpg",
+        "credit": "Keith Allison / CC BY-SA 3.0",
+        "license": "http://creativecommons.org/licenses/by-sa/3.0/"
       }
     },
     {
@@ -328,7 +418,13 @@
     },
     {
       "name": "Yao Ming",
-      "nbaId": 2397
+      "nbaId": 2397,
+      "action": {
+        "file": "action-yaoming.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:YaoMingonoffense2.jpg",
+        "credit": "Keith Allison / CC BY-SA 3.0",
+        "license": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
     },
     {
       "name": "Manu Ginobili",
@@ -355,7 +451,9 @@
       "nbaId": 201935,
       "action": {
         "file": "action-201935.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:James_Harden_%2830852408515%29.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:James_Harden_%2830852408515%29.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     },
     {
@@ -363,7 +461,9 @@
       "nbaId": 202695,
       "action": {
         "file": "action-202695.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Kawhi_Leonard_Dunk_cropped.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Kawhi_Leonard_Dunk_cropped.jpg",
+        "credit": "Jose Garcia from Orlando FL, USA / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
       }
     },
     {
@@ -440,11 +540,25 @@
     },
     {
       "name": "Moses Malone",
-      "nbaId": 77449
+      "nbaId": 77449,
+      "action": {
+        "file": "action-mosesmalone.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Larry_Bird_layup.jpg",
+        "context": "76人 · 伯德身后防守，面部被遮挡",
+        "credit": "Steven Carter from Northern New England, USA / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
     },
     {
       "name": "George Gervin",
-      "nbaId": 76804
+      "nbaId": 76804,
+      "action": {
+        "file": "action-georgegervin.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:George_Gervin_TDK_Manresa.jpg",
+        "context": "西班牙联赛 · 曼雷萨",
+        "credit": "Flickr 14032301@N02 / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
     },
     {
       "name": "Elgin Baylor",
@@ -455,7 +569,9 @@
       "nbaId": 78497,
       "action": {
         "file": "action-78497.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Jerry_West_and_Jeff_Mullins.jpeg"
+        "source": "https://commons.wikimedia.org/wiki/File:Jerry_West_and_Jeff_Mullins.jpeg",
+        "credit": "Barry Bregman / Public domain",
+        "license": "https://commons.wikimedia.org/wiki/File:Jerry_West_and_Jeff_Mullins.jpeg#Licensing"
       }
     },
     {
@@ -2102,19 +2218,31 @@
       "name": "Jason Kidd",
       "action": {
         "file": "action-467.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Jason_Kidd_mavs_allison.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Jason_Kidd_mavs_allison.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "portrait": {
         "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Jason%20Kidd.png",
         "credit": "NBA Headshots · Addison-McGhee",
         "file": "portraits/jasonkidd.webp"
+      },
+      "actionByCard": {
+        "Jason Kidd": {
+          "file": "action-kidd-nets.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:KiddFTline.jpg",
+          "credit": "photo taken by flickr user The CJM / CC BY 2.0",
+          "license": "https://creativecommons.org/licenses/by/2.0"
+        }
       }
     },
     {
       "name": "Brandon Roy",
       "action": {
         "file": "action-200750.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Brandon_Roy_Wizards.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Brandon_Roy_Wizards.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       },
       "portrait": {
         "source": "https://github.com/Addison-McGhee/NBA_Headshots/blob/63ba6320ac388db5ae5565e27f2b65bbf820a3e4/headshots/Brandon%20Roy.png",
@@ -2126,7 +2254,9 @@
       "name": "Patrick Ewing",
       "action": {
         "file": "action-121.jpg",
-        "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_ca._1995_cropped.jpg"
+        "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_ca._1995_cropped.jpg",
+        "credit": "User:Seidenstud ( Seidenstud on the English Wikipedia) / CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
       },
       "portrait": {
         "source": "https://commons.wikimedia.org/wiki/File:Patrick_Ewing_2021_(cropped).jpg",
@@ -5945,6 +6075,51 @@
         "credit": "jan fante / CC BY-SA 2.0",
         "license": "https://creativecommons.org/licenses/by-sa/2.0",
         "file": "portraits/mickaelgelabale.webp"
+      }
+    },
+    {
+      "name": "Blake Griffin",
+      "portrait": {
+        "file": "portraits/blakegriffin.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Blake_Griffin_2.jpg",
+        "credit": "Keith Allison / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-blakegriffin.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Blake_Griffin_with_ball_20131118_Clippers_v_Grizzles.jpg",
+        "credit": "Verse Photography / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    {
+      "name": "DeAndre Jordan",
+      "portrait": {
+        "file": "portraits/deandrejordan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeAndre_Jordan_crop.jpg",
+        "credit": "Verse Photography / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-deandrejordan.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:DeAndre_Jordan_free_throw.jpg",
+        "credit": "LWY / CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    {
+      "name": "Jamal Murray",
+      "portrait": {
+        "file": "portraits/jamalmurray.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jamal_Murray_2020_(cropped).jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
+      },
+      "action": {
+        "file": "action-jamalmurray.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Jamal_Murray_free_throw_(cropped).jpg",
+        "credit": "All-Pro Reels / CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0"
       }
     }
   ]

@@ -1,6 +1,11 @@
 // A possession advances both clocks. Live and instant playback use the same steps.
 const tactics=['均衡进攻','内线强攻','外线三分','防守反击','压低节奏'];
-const courtRoles=['PG','SG','SF','PF','C'];
+// Small matchup edge. Balance has no fixed counter.
+const counters=[-1,4,1,2,3];
+const tacticNotes=['按各位置能力分配球权','主攻内线，克制压低节奏','增加三分，拉开内线防守','施压抢断，克制外线三分，体力消耗较快','减少失误和回合数，限制防守反击'];
+function matchup(off,def){
+ return counters[off]===def?3:counters[def]===off?-3:0;
+}
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 function pick(list,weight){
  const weights=list.map(weight);
@@ -9,8 +14,8 @@ function pick(list,weight){
 }
 function squad(roster,tactic,chem){
  const players=roster.map(([name,score,boards,pass,def,three],i)=>({
-  name,score,boards,pass,def,three,i,energy:100,
-  pts:0,reb:0,ast:0,stl:0,blk:0,to:0,fg:0,fga:0,trey:0,tpa:0
+  name,score,boards,pass,def,three,i,energy:100,form:Math.round(Math.random()*6-3),
+  clutch:0,pts:0,reb:0,ast:0,stl:0,blk:0,to:0,fg:0,fga:0,trey:0,tpa:0
  }));
  return {players,tactic,chem,points:0};
 }
@@ -34,12 +39,20 @@ function playPossession(g){
  const marker=defense[shooter.i];
  const passer=pick(attack.filter(p=>p!==shooter),p=>(p.pass-45)*(p.i===0?2.3:1));
  const shot3=Math.random() < [0.33,0.1,0.68,0.29,0.24][t]*(shooter.i===4?0.42:1);
- const skill=shot3?shooter.three:shooter.score;
- const edge=skill-marker.def+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
+ const fx=off.effects||{},defenseFx=opp.effects||{};
+ const clutch=g.period>=4&&g.time<=120&&Math.abs(off.points-opp.points)<=5;
+ const big=shooter.i>=3;
+ const screen=big&&passer.i===0&&!shot3;
+ const extra=(shot3?fx.three:fx.score)||0;
+ const situational=(clutch?fx.clutch||0:0)+(fast||g.breakaway?fx.break||0:0)
+   +(shot3?fx.cut||0:big?fx.inside||0:fx.drive||0)
+   +(screen?(fx.pick||0)+(fx.lob||0):0);
+ const skill=(shot3?shooter.three:shooter.score)+Math.min(4,extra+situational);
+ const edge=skill+shooter.form-marker.form+matchup(t,opp.tactic)-marker.def-(defenseFx.def||0)+off.chem-opp.chem+(shooter.energy-marker.energy)*0.13;
  const stop=opp.tactic===3;
  let event;
  g.ball=1-side;
- if(Math.random()<clamp(.12+(marker.def-passer.pass)*.002+(stop?.035:0)+(slow?-.032:fast?.025:0),.04,.25)){
+ if(Math.random()<clamp(.12+(marker.def+(defenseFx.def||0)-passer.pass-(fx.steady||0))*.002+(stop?.035:0)+(slow?-.032:fast?.025:0),.04,.25)){
   shooter.to++;
   const steal=Math.random()<.65;
   if(steal)marker.stl++;
@@ -52,13 +65,14 @@ function playPossession(g){
   const chance=(shot3?.368:.585)+edge*.006+(stop?.018:0)+(fast&&g.breakaway?.15:0)
    +(slow?.015:0)+(t===1&&shooter.i>=3?.03:0)-(100-shooter.energy)*.0009;
   g.breakaway=false;
-  const move=shot3?'外线出手':t===1?'背身强打':fast?'快攻上篮':'突破抛投';
+  const move=screen&&fx.lob?'空接':screen&&fx.pick?'挡拆顺下':shot3?'外线出手':t===1?'背身强打':fast?'快攻上篮':'突破抛投';
   if(!block&&Math.random()<clamp(chance,.18,.82)){
    const points=shot3?3:2;
+   if(clutch)shooter.clutch+=points;
    off.points+=points;shooter.pts+=points;shooter.fg++;
    if(shot3)shooter.trey++;
    event=shooter.name+' '+move+'命中 +'+points;
-   if(Math.random()<clamp(.60+(passer.pass-80)*.004+off.chem*.012,.4,.87)){
+   if(Math.random()<clamp(.60+(passer.pass+(fx.pass||0)-80)*.004+off.chem*.012,.4,.87)){
     passer.ast++;event+=' · '+passer.name+' 助攻';
    }
   }else{
@@ -92,6 +106,10 @@ function starsFor(margin,assists){
 function weekNumber(now=Date.now()){
  return Math.floor((now-Date.UTC(1970,0,5))/604800000);
 }
+const weekNumberAtRotation=weekNumber(Date.UTC(2026,11,14));
 function weekIds(w=weekNumber()){
- return [0,1,2].map(i=>(3*w+i)%8);
+ // Keep the previous week's progress intact across the migration.
+ const first=weekNumberAtRotation;
+ if(w<first)return [0,1,2].map(i=>(3*w+i)%8);
+ return [0,1,2].map(i=>(8+3*(w-first)+i)%11);
 }

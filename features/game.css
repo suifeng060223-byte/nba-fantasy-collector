@@ -1,0 +1,69 @@
+#saveWarning{position:sticky;bottom:0;z-index:900;background:#882d1a;color:white;padding:12px}
+.rookie{background:radial-gradient(ellipse at top right,#184670,#121c31 65%);border-color:#407698}
+.rookie h2{margin:7px 0}
+.rookie p{color:#cad8ec;font-size:14px}
+.giftStrip{display:flex;overflow-x:auto;gap:8px;margin:12px 0;padding-bottom:8px}
+.giftStrip>div{flex:none;width:94px;padding:6px;background:#081524;border-radius:12px}
+.giftStrip .portrait{height:78px;width:100%;margin:0}
+.giftStrip b,.giftStrip small{display:block;font-size:12px;margin:4px;color:#ffda83}
+.giftStrip small{color:white}
+#tipoff:empty{display:none}
+#tipoff{margin:0 0 12px;scroll-margin-top:10px}
+#collectionGrid .card,.sell-item{content-visibility:auto;contain-intrinsic-size:auto 335px}
+.slot strong,.card .name,.panel,.market-product-info{overflow-wrap:anywhere;min-width:0}
+.action-row,footer{flex-wrap:wrap}
+footer button{margin:4px 0}
+@media(max-width:450px){
+ .hero{padding:15px}.hero h1{font-size:24px}
+ .action-row button{min-height:42px;padding:9px 12px}
+ .wallet{gap:5px;flex-wrap:wrap}
+ .wallet .pill{padding:7px;font-size:12px}
+ .section-head{flex-wrap:wrap}
+}
+.card .photo-caption{white-space:normal;line-height:1.25;height:auto;min-height:14px}
+.card .portrait img[src$="action-mosesmalone.jpg"]{object-position:55% 23%}
+.duos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,307px),1fr));gap:10px}
+.pair,.review{padding:13px;background:#0a162b;border-radius:15px;border:1px solid #314767;font-size:14px}
+.pair.lit{background:linear-gradient(115deg,#3c2c19,#182644);border-color:#dda955}
+.pair strong,.review strong{color:#ffda77}
+.pair p,#matches .review p{font-size:12px;line-height:1.65;color:#c6d6ef;margin:7px 0}
+#pairings summary,.reviews summary{padding:15px 0;color:#98ddff;cursor:pointer}
+.review{display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px}
+.review .portrait{width:64px;height:78px;border-radius:10px;margin:0}
+#matches .review label{display:inline-flex;gap:5px;margin-top:5px;padding:4px;font-size:12px}
+#matches .review select{width:68px;padding:6px 2px}
+.albumFilters{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:12px 0}
+.albumFilters select{padding:11px 6px;min-width:0;border-radius:10px;color:white;background:#132440;border:1px solid #355279}
+#album summary{cursor:pointer;padding:15px 0;color:#9ddfff}
+.albumItem{min-width:0;display:flex;flex-direction:column;gap:6px}
+.albumItem small{color:#b6c7de}
+.albumItem.owned small,#albumStatus{color:#ffda77}
+.albumItem:not(.owned) .card{filter:saturate(.48)}
+.albumItem .card{flex:1}
+.card.rarity-GOAT .edition-tag:before,.goat .door-wing:before{content:'♛';font-size:19px;color:var(--gem);text-shadow:0 1px #805a22,0 2px #6e4204,0 0 9px var(--gem)}
+.goat .door-wing:before{font-size:clamp(46px,11vw,106px)}
+[data-goat="公牛"]{--pattern:repeating-conic-gradient(from -20deg at 20% 130%,#ff451e77 0deg,transparent 7deg,#100008 14deg)}
+[data-goat="湖人"],[data-goat="雷霆"]{--pattern:repeating-linear-gradient(122deg,transparent 0 19px,var(--gem) 20px,transparent 22px 53px)}
+[data-goat="凯尔特人"]{--pattern:repeating-conic-gradient(from 20deg at 18% 15%,#88ffc877 0deg,transparent 22deg,#004331 44deg)}
+[data-goat="勇士"]{--pattern:radial-gradient(ellipse at top right,#fbd742aa,transparent 54%)}
+[data-goat="马刺"]{--pattern:repeating-linear-gradient(115deg,#c3c3ca55,#0006 22px,#fafaff99 24px,#22242c55 38px)}
+[data-goat="热火"]{--pattern:radial-gradient(ellipse at 35% 110%,#ffec33,#ff491488 31%,transparent 75%)}
+[data-goat="掘金"]{--pattern:repeating-radial-gradient(circle at bottom,#ffcb4666 0px,transparent 3px 29px)}
+.card.rarity-GOAT .foil{position:absolute;inset:0;pointer-events:none;background:var(--pattern,linear-gradient(35deg,transparent,var(--glow),transparent));opacity:.65;z-index:0}
+.card.rarity-GOAT>:not(.foil){position:relative;z-index:2}
+.card.rarity-GOAT:after,.card.rarity-GOAT:before,.goat .door-player .card:after{z-index:1;pointer-events:none}
+.card.rarity-GOAT .portrait{background-color:#08142b}
+.card.decorated .serial{border-bottom:2px solid #ffcf68}
+.lite *,.lite *:before,.lite *:after{animation:none!important;transition:none!important}
+.lite .door-sparks,.lite .card .foil{display:none}
+#teamName{min-width:0;max-width:100%;padding:10px 12px;background:#081526;color:white;border-radius:9px;border:1px solid #526780;font-size:16px}
+#posterDialog{padding:14px;background:#101a2b;color:#fff;width:min(92vw,515px);border-radius:16px;border:1px solid #41668c;max-height:94dvh}
+#posterDialog::backdrop{background:#020712e6}
+#posterDialog label{display:inline-flex;align-items:center;gap:5px}
+#posterDialog .action-row{align-items:center}
+#posterImage{width:100%;height:auto;border-radius:8px}
+#savePNG,footer a{color:#ffdb7d;text-decoration:underline;font-weight:bold;padding:7px}
+#matches .matchNote button{margin:3px 0}
+#matches #playHint{color:#b6e6ff;display:block;line-height:1.65}
+#playerBadge{display:block;color:#ffd473}
+.albumItem small{line-height:1.5;overflow-wrap:anywhere}
