@@ -72,7 +72,7 @@ const ShaperGame=(()=>{
    });
    await Promise.all(important.map(img=>img.decode()));
    await new Promise(resolve=>requestAnimationFrame(resolve));
-   if(check!==revision||reported||document.hidden||saveBlocked)return;
+   if(check!==revision||reported||document.hidden)return;
    if(!photoCatalogReady||DB.length!==packaged.rosterCount||
       (packaged.pixelOnly?!seasonCards.length || seasonCards.some(v=>!v.imageId):!localPhotos.size)||localPhotos.size!==packaged.players.length||
       !byId('recent').childElementCount||!document.querySelector('.view.active')||

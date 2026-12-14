@@ -44,9 +44,9 @@ function firstGame(){
  }
 }
 function starterGift(){
- if(saveBlocked||state.giftClaimed)return;
+ if(state.giftClaimed)return;
  try{
-  if(JSON.parse(localStorage.getItem(SAVE_KEY)||'{}').giftClaimed)return location.reload();
+  if(!saveBlocked&&JSON.parse(localStorage.getItem(SAVE_KEY)||'{}').giftClaimed)return location.reload();
  }catch(error){if(error.name!=='SecurityError')return}
  const used=new Set(),cards=[];
  // This pack never calls rarityRoll or increments paid pull counters.
@@ -66,7 +66,7 @@ function starterGift(){
 }
 function showGuide(){
  const box=document.getElementById('tipoff');
- if((state.guide==='done'&&state.giftClaimed)||saveBlocked){box.replaceChildren();return}
+ if((state.guide==='done'&&state.giftClaimed)){box.replaceChildren();return}
  if(!state.guide||state.guide==='done'){
   box.innerHTML=state.giftClaimed?'':'<button class="secondary" onclick="starterGift()">领取一次性新手十连</button>';
   return;

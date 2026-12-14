@@ -76,6 +76,26 @@ Ray_Allen 2001 MIL 34 25 93 94 85 78 78 93 73 98 drive 加速切入
 Ray_Allen 2008 BOS 20 21 83 95 80 83 81 85 64 99 deep 无球绕出
 Carmelo_Anthony 2007 DEN 15 16 96 92 79 76 89 91 77 76 drive 强侧突破
 Carmelo_Anthony 2013 NYK 7 20 93 98 74 75 94 84 86 93 mid 三威胁干拔
+Kobe_Bryant 2006 LAL 8 - 96 99 85 93 87 96 76 89 mid 连续干拔
+Kobe_Bryant 2001 LAL 8 * 98 91 86 94 83 99 79 80 drive 滑翔突破
+Kobe_Bryant 2010 LAL 24 25 92 99 87 94 89 88 80 85 clutch 末节接管
+Kobe_Bryant 2014 LAL 24 14 77 85 90 72 82 68 73 65 pass 低位分球
+Shaquille_O’Neal 2000 LAL 34 - 99 66 82 97 99 78 99 30 post 禁区霸主
+Shaquille_O’Neal 1998 LAL 34 13 98 62 74 91 97 86 94 30 run 快下暴扣
+Shaquille_O’Neal 2006 MIA 32 17 96 60 76 88 98 64 89 30 post 低位强打
+Shaquille_O’Neal 2011 BOS 36 20 97 49 66 75 95 45 75 30 cut 掩护顺下
+George_Gervin 1980 SAS 44 13 98 95 76 73 69 96 73 78 drive 冰人挑篮
+George_Gervin 1982 SAS 44 08 95 98 74 70 72 91 68 60 mid 急停抛射
+Michael_Jordan 1997 CHI 23 - 97 99 86 96 94 93 84 89 mid 低位后仰
+Michael_Jordan 1990 CHI 23 22 99 95 90 97 90 99 87 87 run 长驱直入
+LeBron_James 2012 MIA 6 - 99 88 92 99 98 97 94 82 drive 坦克突破
+LeBron_James 2018 CLE 23 15 98 93 99 83 97 91 93 90 pass 跨场调度
+Kareem_Abdul-Jabbar 1971 MIL 33 20 99 93 78 95 91 86 98 30 post 无解天勾
+Kareem_Abdul-Jabbar 1985 LAL 33 - 95 96 84 85 90 65 80 30 clutch 老将定局
+Michael_Jordan 1991 CHI 23 26 99 97 94 99 91 98 85 76 drive 空中拉杆
+Michael_Jordan 1998 CHI 23 11 94 99 84 94 95 89 81 72 clutch 最后一投
+Kareem_Abdul-Jabbar 1980 LAL 33 24 98 95 89 98 95 79 94 30 pass 高位传导
+Kareem_Abdul-Jabbar 1974 MIL 33 08 97 94 86 97 94 84 96 30 guard 长臂护筐
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 finals={'LAL2020','LAL2009','CHI1996','LAL2001','GSW2022','GSW2017','MIA2006'}
@@ -112,9 +132,11 @@ for row in spec.strip().splitlines():
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
     awards=honors.get((r['player_id'],y),[])[:]
-    if t+y in finals or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994","TOR2019"]: awards+=["总冠军","总决赛 MVP"]
-    if t+y in ["PHI1967","BOS1962","BOS1969","SAS1999","SAS2014","BOS2008","MIA2013",'LAL2000']: awards+=['总冠军']
-    if t+y in ["PHW1962",'ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
+    if (n,y) in [("Kobe_Bryant","2010"),("Shaquille_O’Neal","2000"),("Michael_Jordan","1997"),("Michael_Jordan","1991"),("Michael_Jordan","1998"),("LeBron_James","2012"),("Kareem_Abdul-Jabbar","1971"),("Kareem_Abdul-Jabbar","1985")] or (t+y in finals and (n,y) not in [("Shaquille_O’Neal","2006"),("Kobe_Bryant","2001")]) or t+y in ["SAS2003","DAL2011","LAL1972","MIL2021","LAL1987","BOS1986","BOS1984","HOU1995","HOU1994","TOR2019"]: awards+=["总冠军","总决赛 MVP"]
+    if (n,y) in [("Shaquille_O’Neal","2006"),("Kobe_Bryant","2001")] or t+y in ["LAL1980","PHI1967","BOS1962","BOS1969","SAS1999","SAS2014","BOS2008","MIA2013"]: awards+=['总冠军']
+    if (n,y)==("Kobe_Bryant","2000"): awards.append("总冠军")
+    if (n,y)==("Shaquille_O’Neal","2000"): awards.append("得分王")
+    if t+y in ["LAL2006","SAS1980","SAS1982","CHI1997","CHI1990","CHI1991","CHI1998","MIL1971","PHW1962",'ORL1995','OKC2014','GSW2016','CHI1988','CHI1996','ORL2003','PHI2001']: awards+=['得分王']
     if t+y=='LAL2020': awards+=['助攻王']
     if t+y in ['PHI2001','CHI1988','GSW2016']: awards+=['抢断王']
     if t+y=="OKC2012": awards.append("最佳第六人")
