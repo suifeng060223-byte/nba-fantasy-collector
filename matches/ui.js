@@ -16,7 +16,9 @@ const Matches=(()=>{
  const region=c=>Album.facts(c.data).country;
  const edition=c=>matchEditions[c.id];
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- const logo=t=>`<img class="crest" src="matches/logos/${t.code}.svg" alt="${t.name}">`;
+ const logo=t=>document.documentElement.dataset.edition==='community'
+  ?`<span class="crest monogram" aria-label="${t.name}">${t.code}</span>`
+  :`<img class="crest" src="${assetURL('matches/logos/'+t.code+'.svg')}" alt="${t.name}">`;
  const season=t=>(t.year-1)+'–'+String(t.year).slice(-2);
  const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
  const btn=(text,cmd,cls='',disabled=false)=>`<button class="${cls}" data-op="${cmd}" ${disabled?'disabled':''}>${text}</button>`;
@@ -63,7 +65,7 @@ const Matches=(()=>{
   const count=ids.filter(i=>m.wins[i]===shownWeek).length;
   const inactive=rules.map((_,i)=>i).filter(i=>!ids.includes(i)&&Object.values(m.squads[i]||{}).some(Boolean));
   return `${m.ballot?.some(x=>x[1])?`<details><summary>上次我的评分 · 本机</summary>${m.ballot.filter(x=>x[1]).map(([name,n])=>esc(name)+' · '+Number(n)+' 分').join('<br>')}</details>`:''}
-  <div class="section-head"><h2>比赛中心</h2><span class="muted">${isTestMode()?'测试':'正常'}模式</span></div>
+  <div class="section-head"><h2>比赛中心</h2><span class="muted">历史征服 · 每周挑战</span></div>
    <div class="action-row">${btn('历史征服','history',weekly?'secondary':'')}${btn('限制阵容挑战','weekly',weekly?'':'secondary')}</div>`+
   dailyTrack(m)+
   (weekly?`<div class="matchNote">每周一 00:00 UTC 轮换 · 本周 ${count}/3<br>距离轮换 <b id="matchClock">${countdown()}</b></div>

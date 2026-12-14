@@ -116,12 +116,12 @@ with sync_playwright() as pw:
       return normal[0].url.endsWith('/jasonkidd.webp') && premium[0].action &&
         premium[1].url===normal[0].url && photoOptions('Vitor Luiz Faverani',false)[0].url.endsWith('/vitorluizfaverani.webp');
     }""")
-    for mode,key in [('normal','nbaFCsave'),('test','nbaFCsave_test_v34')]:
-        page.evaluate("""([mode,key])=>{
-          sessionStorage.setItem(SESSION_KEY,mode==='test'?'test':'');
-          localStorage.setItem(key, JSON.stringify({...fresh(),coins:4321, pulls:87,
+    for old_flag in [False,True]:
+        page.evaluate("""oldFlag=>{
+          sessionStorage.setItem('nbaFC_mode_v46',oldFlag?'test':'');
+          localStorage.setItem('nbaFCsave', JSON.stringify({...fresh(),coins:4321, pulls:87,
             owned:[{id:'Michael Jordan',uid:123,level:2,locked:true,rarity:'GOAT'}],lineup:{SG:123}}));
-        }""",[mode,key])
+        }""",old_flag)
         page.reload()
         page.wait_for_selector('#recent .action-photo img')
         assert page.evaluate("state.coins===4321 && state.pulls===87 && state.owned[0].locked && state.owned[0].level===2 && state.lineup.SG==123")

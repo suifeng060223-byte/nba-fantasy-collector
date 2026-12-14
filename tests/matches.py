@@ -47,7 +47,7 @@ with sync_playwright() as pw:
       const ids=['Stephen Curry','Michael Jordan','LeBron James','Tim Duncan','Nikola Jokic'];
       const old={coins:2400,gems:65,pulls:32,owned:ids.map((id,i)=>({id,uid:i+1,level:0,locked:true})),
        lineup:{PG:1,SG:2,SF:3,PF:4,C:5}};
-      localStorage.setItem(saveKey(),JSON.stringify(old));
+      localStorage.setItem(SAVE_KEY,JSON.stringify(old));
     }""")
     reload()
     assert js("new Set(Array.from({length:11},(_,i)=>weekIds(weekNumberAtRotation+i)).flat()).size===11")
@@ -161,16 +161,11 @@ with sync_playwright() as pw:
     gems+=8
     assert js('[state.coins,state.gems,state.matches.wins[5]]')==[coins,gems,1004]
     js("""() => {
-      sessionStorage.setItem(SESSION_KEY,'test');
+      sessionStorage.setItem('nbaFC_mode_v46','test');
       localStorage.setItem('nbaFCsave_test_v34',JSON.stringify({...fresh(),owned:state.owned,lineup:state.lineup}))
     }""")
     reload()
-    assert js('isTestMode()&&state.matches.stars.length===0&&!state.matches.wins[5]')
-    click('go:0')
-    fixed_win(10,20)
-    assert js('state.coins===2780&&state.gems===135&&state.career.played===1')
-    js("sessionStorage.removeItem(SESSION_KEY)")
-    reload()
+    assert js("!JSON.parse(localStorage.nbaFCsave_test_v34).matches")
     assert js('[state.coins,state.gems,state.matches.stars[0],state.pulls,state.career.played]')==[coins,gems,3,32,8]
     # Recreate pre-bonus history and a week one win short of the chest.
     js("""() => {
@@ -233,5 +228,5 @@ with sync_playwright() as pw:
     assert js('state.matches.skills.claimed')==['three','coach']
     assert not errors, errors
     print('Reward checks passed')
-    print('PASS: 100 games, OT, tactics, rules, saves, rewards, mode isolation, 320/375/1280 layouts')
+    print('PASS: 100 games, OT, tactics, rules, saves, rewards, retired save isolation, 320/375/1280 layouts')
     browser.close()
