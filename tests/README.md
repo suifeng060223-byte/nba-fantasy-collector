@@ -24,3 +24,5 @@ matches.py 使用固定结果检验结算边界，并模拟 100 场非固定结�
 ## V4.7 离线包
 
 按 [构建说明](../release/README.md) 生成文件。运行 `python tests/offline.py ../release47`。仅向浏览器提供入口 HTML，其他请求全部阻断并记录。Chromium 同时启用离线模拟，WebKit 保留入口文档拦截。逐张解码内嵌图片，验证全部殿堂及 GOAT 版本有动作照、首战、海报、署名和刷新读档。该测试不替代手机系统对 file 协议或 Shaper 容器存储的验证。
+
+`python tests/shaper.py ../release47` 直接从 Shaper ZIP 提供静态资源，验证非根目录、安全区、就绪事件、模拟队名审核、无 SDK、照片解码、正式存档与比赛。

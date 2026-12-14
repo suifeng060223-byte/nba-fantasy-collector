@@ -93,6 +93,9 @@ function restoreData(data){
  for(const c of data.owned){
   if(!record(c)||!player(c.id)||!/^\d+(\.\d+)?$/.test(String(c.uid))||ids.has(String(c.uid))||!valid(c.level??0)||(c.level??0)>5)
    throw Error('卡牌编号或等级异常，请确认球员名单已载入');
+  // A backup may contain cached display fields. Only the bundled roster supplies card text.
+  delete c.data;
+  normalizeCard(c);
   ids.add(String(c.uid));
  }
  const value=standardSave(data);
