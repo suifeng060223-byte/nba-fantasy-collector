@@ -156,14 +156,64 @@ Tim_Duncan 2007 SAS 21 21 96 91 86 99 97 75 94 38 guard 篮下协防
 Tim_Duncan 2002 SAS 21 - 99 93 83 97 95 81 99 50 post 转身擦板
 Wilt_Chamberlain 1964 SFW 13 18 99 86 81 95 99 91 99 30 post 长臂挑射
 Wilt_Chamberlain 1968 PHI 13 22 96 74 99 98 99 85 99 30 pass 内线发牌
+Victor_Wembanyama 2024 SAS 1 24 92 86 77 97 78 85 95 83 guard 长臂封锁
+Devin_Booker 2022 PHO 1 - 89 97 86 80 80 89 70 92 mid 掩护急停
+Donovan_Mitchell 2021 UTA 45 - 95 91 85 79 84 97 65 92 drive 弹射突破
+Elgin_Baylor 1967 LAL 22 - 97 91 79 84 89 93 95 57 run 飞跃前场
+Jason_Kidd 2002 NJN 5 - 80 81 99 95 84 93 86 82 pass 纵贯长传
+Anthony_Edwards 2024 MIN 5 - 97 89 84 88 90 98 75 88 drive 急速攻筐
+Kyrie_Irving 2016 CLE 2 - 96 94 86 75 72 96 56 88 clutch 决胜变向
+Pau_Gasol 2010 LAL 16 - 94 89 84 87 90 73 96 47 post 低位勾手
+Patrick_Ewing 1994 NYK 33 - 94 90 67 97 95 74 96 39 guard 篮下屏障
+Reggie_Miller 1995 IND 31 - 83 96 74 79 65 90 58 98 deep 绕掩护三分
+Paul_Pierce 2008 BOS 34 * 90 94 84 89 88 83 77 94 clutch 末节单打
+Russell_Westbrook 2017 OKC 0 - 97 87 98 82 89 99 93 84 run 篮板推进
+Paul_George 2014 IND 24 - 91 90 78 96 83 92 82 89 guard 侧翼锁防
+Ja_Morant 2022 MEM 12 - 98 85 93 73 73 99 75 81 drive 滞空拉杆
+Trae_Young 2022 ATL 11 - 89 95 98 61 59 94 57 95 pass 抛传二选一
+Jalen_Brunson 2024 NYK 11 - 92 96 91 76 84 88 60 95 mid 转身急停
+Dwight_Howard 2011 ORL 12 - 98 56 62 99 99 86 99 30 guard 篮下禁飞
+Dominique_Wilkins 1986 ATL 21 - 99 91 73 78 91 98 84 52 run 战斧快攻
+Jimmy_Butler 2023 MIA 22 23 95 90 89 96 92 89 78 79 clutch 强硬突分
+Manu_Ginobili 2005 SAS 20 - 94 89 88 89 79 92 70 89 drive 蛇形突破
+Tony_Parker 2007 SAS 9 - 98 89 92 76 71 99 55 75 drive 禁区抛投
+Penny_Hardaway 1996 ORL 1 - 95 88 96 86 82 95 67 80 pass 错位分球
+Tyrese_Haliburton 2024 IND 0 24 85 92 99 75 68 91 65 91 pass 快攻分配
+DeAaron_Fox 2023 SAC 5 - 95 94 89 78 77 99 65 79 clutch 变速绝杀
+Zion_Williamson 2021 NOP 1 - 99 73 80 73 99 92 83 65 drive 冲撞终结
+Shawn_Kemp 1996 SEA 40 - 98 81 69 91 96 94 95 52 cut 空中接力
+Gary_Payton 1996 SEA 20 - 89 86 93 99 86 93 68 81 guard 贴身抢断
+Jaylen_Brown 2024 BOS 7 14 95 91 78 92 91 94 76 85 cut 弱侧冲刺
+Dennis_Rodman 1996 CHI 91 13 81 49 74 98 94 86 99 35 guard 篮下缠斗
+Grant_Hill 1997 DET 33 17 96 86 96 87 86 96 91 67 run 持球推进
+Bam_Adebayo 2024 MIA 13 24 92 84 83 97 95 87 94 66 guard 全场换防
+LaMelo_Ball 2025 CHO 1 14 86 87 96 70 71 92 74 88 pass 跨场连线
+Chauncey_Billups 2004 DET 1 23 83 91 91 89 87 84 62 93 clutch 稳健攻坚
+Ben_Wallace 2004 DET 3 26 84 42 61 99 99 82 99 30 guard 铁壁封盖
+Klay_Thompson 2017 GSW 11 * 84 94 72 93 82 86 62 99 deep 接球速射
+Blake_Griffin 2014 LAC 32 * 99 82 85 81 97 93 91 64 cut 暴力空接
+Chris_Bosh 2012 MIA 1 - 91 93 73 90 87 82 86 68 mid 挡拆外弹
+Brandon_Roy 2009 POR 7 - 93 94 89 81 83 91 71 89 clutch 节奏急停
+Paolo_Banchero 2024 ORL 5 12 93 86 86 81 94 86 83 82 post 持球背打
+Chet_Holmgren 2024 OKC 7 15 92 87 73 94 74 82 85 89 guard 延误封盖
+Jamal_Murray 2023 DEN 27 * 88 95 89 80 79 91 67 94 deep 挡拆远投
+Yao_Ming 2007 HOU 11 - 97 94 73 94 96 59 91 35 guard 高点拦截
+Tracy_McGrady 2002 ORL 1 - 98 93 89 89 83 98 86 85 run 大步滑翔
+Allen_Iverson 2002 PHI 3 - 96 90 88 86 64 99 65 74 run 抢断加速
+Dwyane_Wade 2009 MIA 3 - 99 93 94 95 90 98 76 79 drive 闪电变向
+Jayson_Tatum 2023 BOS 0 - 94 96 86 91 89 90 92 91 run 侧翼推进
+Joel_Embiid 2022 PHI 21 - 98 96 83 93 99 78 98 86 post 低位翻身
+Kevin_Garnett 2003 MIN 21 - 95 95 92 98 90 90 98 77 guard 扑防扫荡
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 teams.update(PHW="费城勇士",MIL="雄鹿")
 teams.update(UTA="爵士",POR="开拓者")
 teams.update(SEA="超音速",BRK="篮网",CIN="辛辛那提皇家",SFW="旧金山勇士")
+teams.update(IND="步行者",MEM="灰熊",ATL="老鹰",SAC="国王",NOP="鹈鹕",DET="活塞",CHO="黄蜂",LAC="快船")
 extra_honors={
-    "总冠军": set("""jamesle01-lal-2020 bryanko01-lal-2000 bryanko01-lal-2009 jordami01-chi-1996
+    "总冠军": set("""irvinky01-cle-2016 gasolpa01-lal-2010 piercpa01-bos-2008 ginobma01-sas-2005 parketo01-sas-2007 brownja02-bos-2024 rodmade01-chi-1996 billuch01-det-2004 wallabe01-det-2004 thompkl01-gsw-2017 boshch01-mia-2012 murraja01-den-2023
+        jamesle01-lal-2020 bryanko01-lal-2000 bryanko01-lal-2009 jordami01-chi-1996
         onealsh01-lal-2001 curryst01-gsw-2022 duranke01-gsw-2017 wadedw01-mia-2006
         wadedw01-mia-2013 duncati01-sas-2003 duncati01-sas-2014 nowitdi01-dal-2011
         garneke01-bos-2008 chambwi01-phi-1967 chambwi01-lal-1972 antetgi01-mil-2021
@@ -176,7 +226,8 @@ extra_honors={
         tatumja01-bos-2024 ervinju01-phi-1983 abdulka01-lal-1987 birdla01-bos-1981
         malonmo01-phi-1983 johnsma02-lal-1980 jokicni01-den-2023 roberos01-mil-1971
         duncati01-sas-1999 duncati01-sas-2007""".split()),
-    "总决赛 MVP": set("""jamesle01-lal-2020 bryanko01-lal-2009 jordami01-chi-1996 onealsh01-lal-2001
+    "总决赛 MVP": set("""piercpa01-bos-2008 parketo01-sas-2007 brownja02-bos-2024 billuch01-det-2004
+        jamesle01-lal-2020 bryanko01-lal-2009 jordami01-chi-1996 onealsh01-lal-2001
         curryst01-gsw-2022 duranke01-gsw-2017 wadedw01-mia-2006 duncati01-sas-2003
         nowitdi01-dal-2011 chambwi01-lal-1972 antetgi01-mil-2021 johnsma02-lal-1987
         birdla01-bos-1986 birdla01-bos-1984 olajuha01-hou-1995 olajuha01-hou-1994
@@ -184,17 +235,21 @@ extra_honors={
         jamesle01-mia-2012 abdulka01-mil-1971 abdulka01-lal-1985 jordami01-chi-1991
         jordami01-chi-1998 malonmo01-phi-1983 johnsma02-lal-1980 jokicni01-den-2023
         duncati01-sas-1999""".split()),
-    "得分王": set("""jordami01-chi-1988 jordami01-chi-1996 onealsh01-orl-1995 curryst01-gsw-2016
+    "得分王": set("""westbru01-okc-2017 wilkido01-atl-1986 iversal01-phi-2002 wadedw01-mia-2009 embiijo01-phi-2022
+        jordami01-chi-1988 jordami01-chi-1996 onealsh01-orl-1995 curryst01-gsw-2016
         duranke01-okc-2014 mcgratr01-orl-2003 iversal01-phi-2001 hardeja01-hou-2018
         chambwi01-phw-1962 anthoca01-nyk-2013 bryanko01-lal-2006 onealsh01-lal-2000
         gervige01-sas-1980 gervige01-sas-1982 jordami01-chi-1997 jordami01-chi-1990
         abdulka01-mil-1971 jordami01-chi-1991 jordami01-chi-1998 iversal01-phi-2005
         westje01-lal-1970 embiijo01-phi-2023 duranke01-okc-2012 doncilu01-dal-2024
         jordami01-chi-1987 curryst01-gsw-2021 chambwi01-sfw-1964""".split()),
-    "助攻王": set("""jamesle01-lal-2020 roberos01-cin-1962 johnsma02-lal-1984""".split()),
-    "抢断王": set("""jordami01-chi-1988 curryst01-gsw-2016 iversal01-phi-2001""".split()),
+    "助攻王": set("""halibty01-ind-2024
+        jamesle01-lal-2020 roberos01-cin-1962 johnsma02-lal-1984""".split()),
+    "抢断王": set("""paytoga01-sea-1996 iversal01-phi-2002
+        jordami01-chi-1988 curryst01-gsw-2016 iversal01-phi-2001""".split()),
     "最佳第六人": set("""hardeja01-okc-2012""".split()),
 }
+extra_honors["最佳新秀"]={"wembavi01-sas-2024"}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -202,7 +257,7 @@ def rows(name):
             if r.get('lg','NBA')=='NBA' and int(r['season'])<=2026:
                 yield r
 def key(r):
-    return r["player"].replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
+    return r["player"].replace("Anfernee Hardaway","Penny Hardaway").replace("Ginóbili","Ginobili").replace("De'Aaron","DeAaron").replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
 honors={}

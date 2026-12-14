@@ -336,7 +336,7 @@ footer{text-align:center;color:#7186a4;font-size:11px;padding:24px}
 <body>
 <header><div class="brand">🧪 测试 <span>梦幻收藏家</span></div><div class="wallet"><div class="pill">🪙 <b id="coins">1200</b></div><div class="pill">💎 <b id="gems">120</b></div><div class="pill">⭐ Lv.<b id="level">1</b></div></div></header>
 <main>
-<div id="saveWarning" role="alert" hidden></div><section class="hero"><div class="action-row"><b>测试模式 · 独立存档 · 货币无限</b><button id="grantPixels">领取全部 148 张像素卡</button><span role="status" id="grantResult"></span></div><div class="eyebrow">FANTASY COLLECTOR · SEASON 01</div><h1>打造你的传奇阵容</h1><strong id="playerBadge"></strong><p>用你选的五人首发，挑战 1996 年公牛和 2017 年勇士。看赛前报告、换战术，赛后给每位球员打分。</p><div class="action-row"><button onclick="switchTab('recruit')">立即招募</button><button class="secondary" onclick="switchTab('lineup')">组建阵容</button><button id="openSeasons" class="secondary">像素赛季对比</button></div></section>
+<div id="saveWarning" role="alert" hidden></div><section class="hero"><div class="action-row"><b>测试模式 · 独立存档 · 货币无限</b><button id="grantPixels">领取全部像素卡</button><span role="status" id="grantResult"></span></div><div class="eyebrow">FANTASY COLLECTOR · SEASON 01</div><h1>打造你的传奇阵容</h1><strong id="playerBadge"></strong><p>用你选的五人首发，挑战 1996 年公牛和 2017 年勇士。看赛前报告、换战术，赛后给每位球员打分。</p><div class="action-row"><button onclick="switchTab('recruit')">立即招募</button><button class="secondary" onclick="switchTab('lineup')">组建阵容</button><button id="openSeasons" class="secondary">像素赛季对比</button></div></section>
 <nav>
 <button class="tab active" data-tab="home" onclick="switchTab('home')">🏠 大厅</button><button class="tab" data-tab="matches" onclick="switchTab('matches')">🏀 比赛</button><button class="tab" data-tab="recruit" onclick="switchTab('recruit')">🎁 球员招募</button><button class="tab" data-tab="collection" onclick="switchTab('collection')">📚 我的球员</button><button class="tab" data-tab="album" onclick="switchTab('album')">📖 历史图鉴</button><button class="tab" data-tab="lineup" onclick="switchTab('lineup')">🏆 梦幻阵容</button><button class="tab" data-tab="tasks" onclick="switchTab('tasks')">📅 每日任务</button><button class="tab" data-tab="market" onclick="switchTab('market')">🛒 球员市场</button><button class="tab" data-tab="club" onclick="switchTab('club')">💠 收藏中心</button><button class="tab" data-tab="arena" onclick="switchTab('arena')">⚔️ 竞技挑战</button>
 </nav>
@@ -1147,6 +1147,7 @@ function cleanLineup(){
 }
 // Keep the original progress key. No session flag can change the active save.
 let SAVE_KEY='nbaFCpixelSandbox48';
+document.getElementById("grantPixels").textContent=`领取全部 ${seasonCards.length} 张像素卡`;
 function isTestSave(data){return data?.saveMode==='test'}
 function testSave(data){return {...fresh(),...data,saveMode:'test'}}
 document.getElementById('grantPixels').addEventListener('click',()=>{
