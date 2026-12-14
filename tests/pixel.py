@@ -75,7 +75,13 @@ with sync_playwright() as pw:
           Versions.compare(box,0);
           return true;
         }""")
-        p.select_option('#yearPlayer','92')
+        # Select by current catalog membership, since new seasons change group sizes.
+        single = js('seasonCards.findIndex(v=>seasonCards.filter(o=>o.playerId===v.playerId).length===1)')
+        lillard = js("seasonCards.findIndex(v=>v.playerId==='damianlillard')")
+        assert single >= 0 and lillard >= 0
+        p.select_option('#yearPlayer',str(lillard))
+        assert p.locator('.yearCards .portrait').count()==2
+        p.select_option('#yearPlayer',str(single))
         assert p.locator('.yearCards .portrait').count()==1
         p.select_option('#yearPlayer','0')
         p.locator('[data-year-pair="0"]').evaluate('b=>b.click()')
