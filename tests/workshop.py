@@ -103,7 +103,7 @@ with sync_playwright() as pw:
         with page.expect_navigation():upload(data)
         ready()
         assert js('state.coins===3141&&state.owned.length===10')
-        js("sessionStorage.setItem(SESSION_KEY,ACCESS_HASH)")
+        js("sessionStorage.setItem(SESSION_KEY,'test')")
         page.reload()
         ready()
         js("starterGift()")
