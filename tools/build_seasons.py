@@ -208,6 +208,50 @@ Devin_Booker 2016 PHO 1 16 79 86 75 63 65 85 53 84 cut 弱侧接应
 Dwyane_Wade 2016 MIA 3 16 91 90 86 82 87 83 74 56 clutch 读秒抛投
 Dwight_Howard 2020 LAL 39 20 94 44 54 91 96 71 95 33 cut 顺下接力
 Steve_Nash 2011 PHO 13 11 82 97 99 61 62 83 55 93 mid 蛇形急停
+Anthony_Edwards 2022 MIN 1 22 93 84 75 78 87 96 69 87 run 抢先冲筐
+Bam_Adebayo 2020 MIA 13 20 91 77 86 95 91 83 93 42 pass 肘区手递手
+Carmelo_Anthony 2012 NYK 7 12 90 94 78 73 89 86 81 85 post 背身试探
+Chris_Paul 2014 LAC 3 * 87 95 99 96 73 92 65 88 guard 压迫持球
+DeAaron_Fox 2021 SAC 5 21 96 85 92 76 72 99 58 77 drive 闪切挑篮
+Devin_Booker 2020 PHO 1 20 91 95 88 70 78 88 67 90 clutch 园区绝杀
+Dirk_Nowitzki 2010 DAL 41 10 88 98 75 80 86 74 87 94 post 转身高投
+Donovan_Mitchell 2023 CLE 45 23 95 92 85 79 85 96 67 95 deep 超远拔起
+Dwyane_Wade 2019 MIA 3 19 87 86 85 75 82 78 69 78 pass 告别巡演
+Jayson_Tatum 2020 BOS 0 20 89 92 77 90 81 88 86 94 mid 侧撤干拔
+Joel_Embiid 2019 PHI 21 19 96 88 76 96 98 76 99 77 guard 禁区封锁
+John_Stockton 1998 UTA 12 * 84 91 99 88 69 84 51 91 cut 交叉反跑
+Karl_Malone 1998 UTA 32 * 97 93 82 92 99 83 95 52 post 铁肘背打
+Kawhi_Leonard 2021 LAC 2 21 94 97 84 96 92 86 83 92 pass 夹击分球
+Kevin_Durant 2023 PHO 35 23 93 99 84 86 82 84 81 97 cut 无球高点
+LeBron_James 2013 MIA 6 * 99 96 97 98 99 98 92 94 cut 底线空接
+Manu_Ginobili 2006 SAS 20 06 93 87 86 86 77 90 68 89 pass 穿针妙传
+Paul_George 2024 LAC 13 24 86 93 80 91 84 85 76 97 deep 侧翼冷箭
+Paul_Pierce 2013 BOS 34 13 84 91 86 80 87 73 79 90 pass 老将调度
+Ray_Allen 2010 BOS 20 10 86 94 73 80 75 85 58 96 cut 绕桩反切
+Russell_Westbrook 2012 OKC 0 * 97 86 87 82 87 99 71 74 drive 雷霆强突
+Scottie_Pippen 1996 CHI 33 * 94 86 92 99 90 94 84 87 pass 侧翼发牌
+Shai_Gilgeous-Alexander 2025 OKC 2 25 99 99 93 94 85 96 76 91 clutch 冠军节奏
+Stephen_Curry 2017 GSW 30 * 94 97 95 82 71 94 69 99 run 转换追身
+Tony_Parker 2014 SAS 9 * 95 93 94 75 70 96 49 87 mid 急停抛射
+Trae_Young 2021 ATL 11 21 88 91 99 57 59 94 58 90 clutch 客场消音
+Yao_Ming 2008 HOU 11 08 96 95 70 91 98 56 96 36 mid 罚球线高投
+Zion_Williamson 2023 NOP 1 23 99 72 83 78 99 92 84 65 run 重型快攻
+Damian_Lillard 2024 MIL 0 - 89 92 92 68 76 90 63 95 pass 挡拆喂球
+David_Robinson 1995 SAS 50 - 98 88 79 99 96 93 97 51 run 中锋一条龙
+Derrick_Rose 2010 CHI 1 - 96 88 87 75 78 99 61 66 run 风城快下
+James_Harden 2025 LAC 1 - 87 90 99 76 87 79 78 92 clutch 读秒点名
+Jimmy_Butler 2020 MIA 22 - 93 86 94 95 91 87 83 63 pass 强侧策应
+Julius_Erving 1980 PHI 6 - 99 85 83 92 89 97 87 58 cut 空中漫步
+Moses_Malone 1985 PHI 2 - 96 78 59 87 99 74 99 34 guard 禁区卡位
+Oscar_Robertson 1972 MIL 1 - 87 92 97 81 89 82 72 54 pass 高位串联
+Paul_Pierce 2002 BOS 34 - 94 93 76 86 87 90 82 95 drive 迎击突破
+Shai_Gilgeous-Alexander 2024 OKC 2 - 98 98 91 93 84 95 78 86 mid 节奏停顿
+Steve_Nash 2005 PHO 13 - 90 97 99 65 62 92 58 98 run 七秒推进
+Victor_Wembanyama 2025 SAS 1 - 95 88 82 99 81 86 97 90 deep 弧顶长炮
+Vince_Carter 2000 TOR 15 - 99 90 79 82 86 99 78 92 run 风车起飞
+Tyrese_Haliburton 2025 IND 0 - 87 91 99 78 71 93 64 93 clutch 逆转时刻
+Carmelo_Anthony 2014 NYK 7 - 92 97 76 77 93 82 90 96 deep 三威胁远射
+Charles_Barkley 1994 PHO 34 - 98 86 82 81 99 86 99 71 drive 冲撞禁区
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -257,6 +301,12 @@ extra_honors["最佳新秀"]={"wembavi01-sas-2024"}
 extra_honors["总冠军"].add("howardw01-lal-2020")
 extra_honors["助攻王"].add("nashst01-pho-2011")
 extra_honors.setdefault("最佳新秀阵容一阵",set()).add("bookede01-pho-2016")
+extra_honors["总冠军"].update("jamesle01-mia-2013 pippesc01-chi-1996 gilgesh01-okc-2025 curryst01-gsw-2017 parketo01-sas-2014".split())
+extra_honors["总决赛 MVP"].update({"jamesle01-mia-2013", "gilgesh01-okc-2025"})
+extra_honors["得分王"].add("gilgesh01-okc-2025")
+extra_honors["助攻王"].update({"paulch01-lac-2014", "nashst01-pho-2005"})
+extra_honors["抢断王"].add("paulch01-lac-2014")
+extra_honors["篮板王"]={"malonmo01-phi-1985"}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:

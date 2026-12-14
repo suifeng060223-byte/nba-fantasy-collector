@@ -21,8 +21,19 @@ ids.push(...`wembavi01-sas-2024 bookede01-pho-2022 mitchdo01-uta-2021 bayloel01-
 ids.push(...`howardw01-orl-2011 wilkido01-atl-1986 butleji01-mia-2023 ginobma01-sas-2005 parketo01-sas-2007 hardaan01-orl-1996 halibty01-ind-2024 foxde01-sac-2023 willizi01-nop-2021 kempsh01-sea-1996 paytoga01-sea-1996 brownja02-bos-2024 rodmade01-chi-1996 hillgr01-det-1997 adebaba01-mia-2024 ballla01-cho-2025`.split(" "));
 ids.push(...`billuch01-det-2004 wallabe01-det-2004 thompkl01-gsw-2017 griffbl01-lac-2014 boshch01-mia-2012 roybr01-por-2009 banchpa01-orl-2024 holmgch01-okc-2024 murraja01-den-2023 mingya01-hou-2007 mcgratr01-orl-2002 iversal01-phi-2002 wadedw01-mia-2009 tatumja01-bos-2023 embiijo01-phi-2022 garneke01-min-2003`.split(" "));
 ids.push("bookede01-pho-2016","wadedw01-mia-2016","howardw01-lal-2020","nashst01-pho-2011");
+ids.push("edwaran01-min-2022","adebaba01-mia-2020","anthoca01-nyk-2012","paulch01-lac-2014");
+ids.push("foxde01-sac-2021","bookede01-pho-2020","nowitdi01-dal-2010","mitchdo01-cle-2023");
+ids.push("wadedw01-mia-2019","tatumja01-bos-2020","embiijo01-phi-2019","stockjo01-uta-1998");
+ids.push("malonka01-uta-1998","leonaka01-lac-2021","duranke01-pho-2023","jamesle01-mia-2013");
+ids.push("ginobma01-sas-2006","georgpa01-lac-2024","piercpa01-bos-2013","allenra02-bos-2010");
+ids.push("westbru01-okc-2012","pippesc01-chi-1996","gilgesh01-okc-2025","curryst01-gsw-2017");
+ids.push("parketo01-sas-2014","youngtr01-atl-2021","mingya01-hou-2008","willizi01-nop-2023");
+ids.push("lillada01-mil-2024","robinda01-sas-1995","rosede01-chi-2010","hardeja01-lac-2025");
+ids.push("butleji01-mia-2020","ervinju01-phi-1980","malonmo01-phi-1985","roberos01-mil-1972");
+ids.push("piercpa01-bos-2002","gilgesh01-okc-2024","nashst01-pho-2005","wembavi01-sas-2025");
+ids.push("cartevi01-tor-2000","halibty01-ind-2025","anthoca01-nyk-2014","barklch01-pho-1994");
 if(new Set(ids).size!==cards.length || cards.some(v=>!ids.includes(v.imageId))) throw Error("Check atlas IDs");
-for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196]]){
+for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196],[2,"le",200],[2,"lf",204],[2,"lg",208],[2,"lh",212],[2,"li",216],[2,"lj",220],[2,"lk",224],[2,"ll",228],[2,"lm",232],[2,"ln",236],[2,"lo",240]]){
   const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+file+'.png'));
   const size=src.width/n, scale=(size-(start>=88?14:6))/174;
   for(let i=0;i<count;i++){
