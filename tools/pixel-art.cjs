@@ -32,8 +32,9 @@ ids.push("lillada01-mil-2024","robinda01-sas-1995","rosede01-chi-2010","hardeja0
 ids.push("butleji01-mia-2020","ervinju01-phi-1980","malonmo01-phi-1985","roberos01-mil-1972");
 ids.push("piercpa01-bos-2002","gilgesh01-okc-2024","nashst01-pho-2005","wembavi01-sas-2025");
 ids.push("cartevi01-tor-2000","halibty01-ind-2025","anthoca01-nyk-2014","barklch01-pho-1994");
+ids.push("gasolpa01-lal-2011","parketo01-sas-2011","ginobma01-sas-2012","leonaka01-lac-2020");
 if(new Set(ids).size!==cards.length || cards.some(v=>!ids.includes(v.imageId))) throw Error("Check atlas IDs");
-for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196],[2,"le",200],[2,"lf",204],[2,"lg",208],[2,"lh",212],[2,"li",216],[2,"lj",220],[2,"lk",224],[2,"ll",228],[2,"lm",232],[2,"ln",236],[2,"lo",240]]){
+for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196],[2,"le",200],[2,"lf",204],[2,"lg",208],[2,"lh",212],[2,"li",216],[2,"lj",220],[2,"lk",224],[2,"ll",228],[2,"lm",232],[2,"ln",236],[2,"lo",240],[2,"lp",244]]){
   const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+file+'.png'));
   const size=src.width/n, scale=(size-(start>=88?14:6))/174;
   for(let i=0;i<count;i++){

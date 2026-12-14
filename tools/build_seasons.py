@@ -252,6 +252,10 @@ Vince_Carter 2000 TOR 15 - 99 90 79 82 86 99 78 92 run 风车起飞
 Tyrese_Haliburton 2025 IND 0 - 87 91 99 78 71 93 64 93 clutch 逆转时刻
 Carmelo_Anthony 2014 NYK 7 - 92 97 76 77 93 82 90 96 deep 三威胁远射
 Charles_Barkley 1994 PHO 34 - 98 86 82 81 99 86 99 71 drive 冲撞禁区
+Pau_Gasol 2011 LAL 16 11 93 92 86 88 89 72 95 50 pass 高位分切
+Tony_Parker 2011 SAS 9 11 94 88 91 74 68 98 52 81 run 疾速推进
+Manu_Ginobili 2012 SAS 20 12 90 93 88 82 77 84 71 97 deep 左手追射
+Kawhi_Leonard 2020 LAC 2 - 95 98 83 97 93 87 86 91 mid 肘区急停
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
