@@ -544,6 +544,15 @@ Gilbert_Arenas 2006 WAS 0 - 90 92 86 74 78 94 62 91 clutch 决胜远投
 Kenneth_Faried 2014 DEN 35 - 93 62 59 78 90 84 94 30 cut 顺下暴扣
 Kentavious_Caldwell-Pope 2023 DEN 5 - 76 85 69 90 72 85 57 90 guard 外线追防
 Scottie_Barnes 2022 TOR 4 - 88 76 81 85 86 83 83 65 run 推进反击
+Boris_Diaw 2014 SAS 33 - 83 79 91 80 89 67 76 77 pass 高位分球
+Bradley_Beal 2021 WAS 3 - 94 95 82 68 74 91 67 84 drive 变向强突
+Danilo_Gallinari 2019 LAC 8 - 85 90 74 70 81 73 78 93 deep 外拆三分
+DeMarcus_Cousins 2016 SAC 15 - 95 82 78 86 98 70 96 76 post 强攻低位
+Doug_Christie 2003 SAC 13 - 76 83 85 97 77 84 68 85 guard 外线锁防
+Will_Barton 2018 DEN 5 - 85 83 80 73 65 91 74 83 run 反击上篮
+Grayson_Allen 2024 PHO 8 - 80 87 72 76 74 82 65 96 deep 底角接投
+Alec_Burks 2014 UTA 10 - 87 78 71 69 72 88 64 76 cut 弱侧切入
+Allen_Crabbe 2017 POR 23 - 76 85 62 71 66 81 59 94 deep 侧翼远投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -637,6 +646,7 @@ teams.update(WAS="奇才")
 extra_honors["总冠军"].add("caldwke01-den-2023")
 extra_honors["最佳新秀"].add("barnesc01-tor-2022")
 extra_honors["最佳新秀阵容一阵"].add("barnesc01-tor-2022")
+extra_honors["总冠军"].add("diawbo01-sas-2014")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
