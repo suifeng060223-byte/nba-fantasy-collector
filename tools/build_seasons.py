@@ -562,6 +562,15 @@ Andre_Drummond 2016 DET 0 - 91 41 56 89 98 73 99 25 post 禁区强攻
 Ayo_Dosunmu 2022 CHI 12 - 82 78 79 81 70 89 59 81 run 反击推进
 Deandre_Ayton 2021 PHO 22 - 94 78 59 88 93 74 94 31 cut 顺下空接
 Desmond_Bane 2023 MEM 22 - 85 88 81 78 87 82 68 92 drive 变向切入
+Eric_Bledsoe 2019 MIL 6 - 89 78 84 93 85 92 69 71 guard 后场压迫
+Jamal_Crawford 2014 LAC 11 - 85 92 81 60 61 89 49 86 clutch 末节单打
+Marc_Gasol 2013 MEM 33 - 86 85 87 98 95 60 84 38 guard 禁区指挥
+Mikal_Bridges 2022 PHO 25 - 87 85 71 96 74 88 64 84 cut 弱侧穿插
+Mookie_Blaylock 1997 ATL 10 - 78 83 91 96 66 92 71 87 run 抢断快推
+Nick_Anderson 1995 ORL 25 - 86 83 76 82 82 84 68 90 deep 侧翼射手
+Rafer_Alston 2008 HOU 12 - 77 77 88 80 61 92 59 81 pass 变向分球
+Tom_Chambers 1990 PHO 24 - 96 88 69 69 85 85 81 65 drive 长驱暴扣
+Vlade_Divac 2001 SAC 21 - 84 79 89 84 90 61 84 35 pass 高位策应
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -660,6 +669,8 @@ extra_honors["总冠军"].add("belinma01-sas-2014")
 extra_honors["盖帽王"].add("eatonma01-uta-1985")
 extra_honors["篮板王"].add("drumman01-det-2016")
 extra_honors.setdefault("最佳新秀阵容二阵",set()).add("dosunay01-chi-2022")
+extra_honors["最佳第六人"].add("crawfja01-lac-2014")
+extra_honors["抢断王"].add("blaylmo01-atl-1997")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
