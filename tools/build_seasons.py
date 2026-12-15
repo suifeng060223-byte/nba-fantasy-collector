@@ -284,6 +284,56 @@ LaMelo_Ball 2022 CHO 2 10 85 86 95 74 69 94 79 91 deep 追身远投
 Dwight_Howard 2013 LAL 12 16 96 50 59 94 99 81 98 29 post 背身重扣
 Donovan_Mitchell 2025 CLE 45 19 93 91 88 84 86 95 70 91 run 突袭前场
 Jalen_Brunson 2025 NYK 11 18 93 97 94 74 86 87 55 92 clutch 关键左手
+Allen_Iverson 2006 PHI 3 13 95 94 93 80 62 99 54 82 mid 急刹跳投
+Anthony_Edwards 2025 MIN 5 18 95 93 84 86 91 96 79 97 deep 弧顶拔射
+Carmelo_Anthony 2011 NYK 7 24 95 97 78 74 90 87 82 94 clutch 末攻三威胁
+Charles_Barkley 1995 PHO 34 24 96 88 84 83 99 82 99 75 cut 篮下补位
+Chris_Paul 2024 GSW 3 17 74 91 98 83 72 74 59 86 pass 二阵调度
+Damian_Lillard 2025 MIL 0 11 90 94 90 68 75 89 68 96 clutch 远距读秒
+David_Robinson 1994 SAS 50 20 99 90 88 98 97 94 98 54 post 左手背打
+DeAaron_Fox 2020 SAC 5 17 94 81 90 76 69 99 61 73 pass 极速分球
+Derrick_Rose 2009 CHI 1 13 95 83 89 72 75 99 62 62 pass 新秀突分
+Devin_Booker 2024 PHO 1 12 89 97 93 78 81 87 68 91 pass 双人包夹出球
+Donovan_Mitchell 2024 CLE 45 15 94 92 90 85 84 94 77 91 mid 横撤急停
+Dwyane_Wade 2011 MIA 3 23 99 89 86 95 92 97 85 75 run 双翼提速
+Elgin_Baylor 1963 LAL 22 23 99 95 84 83 91 95 98 55 cut 空中换手
+George_Gervin 1978 SAS 44 17 99 95 72 76 67 97 76 60 cut 长臂接应
+Hakeem_Olajuwon 1990 HOU 34 08 97 85 69 99 96 89 99 44 run 长步追击
+Ja_Morant 2023 MEM 12 18 98 85 95 76 75 99 75 78 run 腾空反击
+Jalen_Brunson 2023 NYK 11 14 93 94 89 72 82 88 59 95 drive 低身切入
+James_Harden 2024 LAC 1 22 85 89 98 78 88 83 76 93 drive 节奏突进
+Jayson_Tatum 2025 BOS 0 13 95 94 91 92 91 89 95 89 pass 强侧吸引
+Jimmy_Butler 2022 MIA 22 06 94 90 88 97 92 87 82 64 drive 对抗终结
+Joel_Embiid 2018 PHI 21 16 95 88 76 95 95 79 97 79 drive 面筐突破
+John_Stockton 1995 UTA 12 11 89 95 99 94 72 89 55 95 run 反击领航
+Julius_Erving 1977 PHI 6 21 98 84 83 89 87 98 88 58 post 低位转体
+Karl_Malone 1995 UTA 32 06 98 94 78 90 99 87 96 59 cut 掩护顺下
+Kawhi_Leonard 2024 LAC 2 14 93 98 80 96 91 85 84 96 deep 侧翼定点
+Kevin_Garnett 2010 BOS 5 16 89 94 84 94 89 81 86 48 mid 高位接投
+Larry_Bird 1987 BOS 33 25 93 99 98 87 86 78 93 98 post 背框巧投
+Luka_Doncic 2022 DAL 77 17 96 93 99 78 95 83 92 88 post 错位碾入
+Magic_Johnson 1988 LAL 32 22 95 89 99 85 92 91 86 59 post 小勾手
+Manu_Ginobili 2008 SAS 20 23 96 91 90 89 82 93 75 96 clutch 替补决胜
+Moses_Malone 1984 PHI 2 14 97 77 60 87 99 76 99 32 run 前场抢点
+Nikola_Jokic 2025 DEN 15 10 99 98 99 84 99 79 99 96 deep 外拆远投
+Oscar_Robertson 1974 MIL 1 18 82 90 95 80 88 75 66 55 post 高大后卫
+Patrick_Ewing 1993 NYK 33 15 95 92 67 98 97 75 98 39 mid 中距高投
+Pau_Gasol 2012 LAL 16 15 90 90 85 86 87 71 96 55 cut 沿底线切入
+Paul_George 2021 LAC 13 13 91 94 88 93 85 88 84 95 drive 换手攻框
+Paul_Pierce 2009 BOS 34 24 90 95 80 90 89 80 77 95 mid 罚球线后仰
+Penny_Hardaway 1997 ORL 1 10 94 92 92 87 81 92 69 82 mid 高位错投
+Ray_Allen 2009 BOS 20 17 87 97 76 79 77 87 62 98 mid 绕屏急停
+Reggie_Miller 1998 IND 31 18 84 96 74 81 66 89 58 97 cut 反向跑位
+Scottie_Pippen 1997 CHI 33 14 93 88 91 98 91 91 84 88 drive 长驱上篮
+Shai_Gilgeous-Alexander 2023 OKC 2 17 98 98 89 87 82 96 72 83 run 跨步提速
+Stephen_Curry 2015 GSW 30 06 95 97 97 84 70 95 68 99 drive 篮下高抛
+Steve_Nash 2007 PHO 13 19 91 99 99 65 63 91 58 99 clutch 关键罚球线跳投
+Tony_Parker 2013 SAS 9 26 97 96 96 78 73 97 54 85 clutch 末节抛射
+Tracy_McGrady 2005 HOU 1 14 95 95 90 87 84 96 82 88 drive 大幅过人
+Trae_Young 2020 ATL 11 10 88 93 98 54 57 95 62 91 drive 小个抛射
+Tyrese_Haliburton 2023 IND 0 08 87 91 99 76 70 92 63 96 deep 持球远投
+Vince_Carter 2002 TOR 15 17 95 91 76 81 86 94 75 91 deep 远端起跳
+Yao_Ming 2005 HOU 11 24 95 91 67 90 95 60 87 33 pass 内线回传
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -348,6 +398,14 @@ extra_honors["篮板王"].add("wallabe01-det-2003")
 extra_honors["总冠军"].update({"russebi01-bos-1961", "gasolpa01-lal-2009", "rodmade01-chi-1998"})
 extra_honors["篮板王"].update({"rodmade01-chi-1998", "howardw01-lal-2013"})
 extra_honors["年度最佳关键球员"]={"brunsja01-nyk-2025"}
+extra_honors["总冠军"].update({"johnsma02-lal-1988", "pippesc01-chi-1997", "curryst01-gsw-2015"})
+extra_honors["得分王"].update({"robinda01-sas-1994", "gervige01-sas-1978"})
+extra_honors["助攻王"].update({"stockjo01-uta-1995", "nashst01-pho-2007"})
+extra_honors["篮板王"].update({"olajuha01-hou-1990", "malonmo01-phi-1984"})
+extra_honors["盖帽王"]={"olajuha01-hou-1990"}
+extra_honors["最佳第六人"].add("ginobma01-sas-2008")
+extra_honors["最佳新秀"].add("rosede01-chi-2009")
+extra_honors["最佳新秀阵容一阵"].add("rosede01-chi-2009")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:

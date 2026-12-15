@@ -38,8 +38,21 @@ ids.push("westbru01-lac-2023","youngtr01-atl-2025","foxde01-sac-2025","allenra02
 ids.push("antetgi01-mil-2026","moranja01-mem-2026","mcgratr01-hou-2010","parketo01-sas-2015");
 ids.push("ewingpa01-nyk-1990","millere01-ind-2000","hardaan01-orl-1995","hillgr01-det-2000","irvinky01-dal-2024","wallabe01-det-2003","billuch01-det-2006","brownja02-bos-2023");
 ids.push("russebi01-bos-1961","bayloel01-lal-1962","gasolpa01-lal-2009","rodmade01-chi-1998","ballla01-cho-2022","howardw01-lal-2013","mitchdo01-cle-2025","brunsja01-nyk-2025");
+ids.push("iversal01-phi-2006","edwaran01-min-2025","anthoca01-nyk-2011","barklch01-pho-1995");
+ids.push("paulch01-gsw-2024","lillada01-mil-2025","robinda01-sas-1994","foxde01-sac-2020");
+ids.push("rosede01-chi-2009","bookede01-pho-2024","mitchdo01-cle-2024","wadedw01-mia-2011");
+ids.push("bayloel01-lal-1963","gervige01-sas-1978","olajuha01-hou-1990","moranja01-mem-2023");
+ids.push("brunsja01-nyk-2023","hardeja01-lac-2024","tatumja01-bos-2025","butleji01-mia-2022");
+ids.push("embiijo01-phi-2018","stockjo01-uta-1995","ervinju01-phi-1977","malonka01-uta-1995");
+ids.push("leonaka01-lac-2024","garneke01-bos-2010","birdla01-bos-1987","doncilu01-dal-2022");
+ids.push("johnsma02-lal-1988","ginobma01-sas-2008","malonmo01-phi-1984","jokicni01-den-2025");
+ids.push("roberos01-mil-1974","ewingpa01-nyk-1993","gasolpa01-lal-2012","georgpa01-lac-2021");
+ids.push("piercpa01-bos-2009","hardaan01-orl-1997","allenra02-bos-2009","millere01-ind-1998");
+ids.push("pippesc01-chi-1997","gilgesh01-okc-2023","curryst01-gsw-2015","nashst01-pho-2007");
+ids.push("parketo01-sas-2013","mcgratr01-hou-2005","youngtr01-atl-2020","halibty01-ind-2023");
+ids.push("cartevi01-tor-2002","mingya01-hou-2005");
 if(new Set(ids).size!==cards.length || cards.some(v=>!ids.includes(v.imageId))) throw Error("Check atlas IDs");
-for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196],[2,"le",200],[2,"lf",204],[2,"lg",208],[2,"lh",212],[2,"li",216],[2,"lj",220],[2,"lk",224],[2,"ll",228],[2,"lm",232],[2,"ln",236],[2,"lo",240],[2,"lp",244],[2,"lq",248],[2,"lr",252],[2,"ls",256],[2,"lt",260],[2,"lu",264],[2,"lv",268],[2,"lw",272]]){
+for(const [n,file,start,count=n*n] of [[4,16,0],[2,4,16],[4,"next",20],[4,"history",36],[4,"classics",52],[4,"lead",68],[2,"goat",84],[4,"ha",88],[4,"hb",104],[2,"hc",120],[2,"hd",124],[2,"he",128],[2,"hf",132],[4,"hg",136,12],[4,"la",148],[4,"lb",164],[4,"lc",180],[2,"ld",196],[2,"le",200],[2,"lf",204],[2,"lg",208],[2,"lh",212],[2,"li",216],[2,"lj",220],[2,"lk",224],[2,"ll",228],[2,"lm",232],[2,"ln",236],[2,"lo",240],[2,"lp",244],[2,"lq",248],[2,"lr",252],[2,"ls",256],[2,"lt",260],[2,"lu",264],[2,"lv",268],[2,"lw",272],[2,"batch326-00",276,4],[2,"batch326-01",280,4],[2,"batch326-02",284,4],[2,"batch326-03",288,4],[2,"batch326-04",292,4],[2,"batch326-05",296,4],[2,"batch326-06",300,4],[2,"batch326-07",304,4],[2,"batch326-08",308,4],[2,"batch326-09",312,4],[2,"batch326-10",316,4],[2,"batch326-11",320,4],[2,"batch326-12",324,2]]){
   const src=PNG.sync.read(fs.readFileSync(__dirname+'/atlas/'+file+'.png'));
   const size=src.width/n, scale=(size-(start>=88?14:6))/174;
   for(let i=0;i<count;i++){
