@@ -531,6 +531,15 @@ LaMarcus_Aldridge 2014 POR 12 - 90 95 72 82 89 73 95 47 mid 高位翻身
 Carlos_Boozer 2008 UTA 5 - 94 87 76 76 95 75 96 32 post 低位转身
 Channing_Frye 2016 CLE 9 - 74 83 66 72 78 65 74 87 deep 外拆远投
 Ryan_Anderson 2012 ORL 33 - 82 85 63 70 82 71 86 92 deep 弧顶牵制
+Festus_Ezeli 2015 GSW 31 - 84 45 48 85 91 67 84 25 guard 禁区协防
+Ian_Clark 2017 GSW 21 - 78 82 71 68 61 85 49 84 cut 弱侧溜底
+Jordan_Bell 2018 GSW 2 - 87 57 72 85 84 81 81 29 run 快下接力
+Michael_Beasley 2011 MIN 8 - 87 88 67 68 81 81 77 80 mid 左侧急停
+Quinn_Cook 2020 LAL 28 - 75 81 74 63 57 85 48 84 deep 弧顶接投
+Brad_Daugherty 1992 CLE 43 - 92 84 83 80 92 66 92 30 post 低位勾手
+Brandon_Bass 2012 BOS 30 - 86 87 58 79 89 72 78 30 mid 肘区接投
+Brent_Barry 2005 SAS 17 - 77 82 84 73 67 78 63 87 pass 快速分球
+Corey_Brewer 2014 MIN 13 - 85 71 68 83 66 95 62 67 run 抢断快下
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -619,6 +628,7 @@ extra_honors["最佳第六人"].add("armstda01-orl-1999")
 extra_honors["进步最快球员"]={"armstda01-orl-1999"}
 extra_honors["总冠军"].add("fryech01-cle-2016")
 extra_honors["进步最快球员"].add("anderry01-orl-2012")
+extra_honors["总冠军"].update("ezelife01-gsw-2015 clarkia01-gsw-2017 belljo01-gsw-2018 cookqu01-lal-2020 barrybr01-sas-2005".split())
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
