@@ -527,6 +527,10 @@ Darrell_Armstrong 1999 ORL 10 - 80 81 87 86 62 95 59 78 run 板凳快攻
 Darren_Collison 2018 IND 2 - 79 87 88 77 62 91 52 94 deep 弧顶冷箭
 Jared_Dudley 2012 PHO 3 - 77 83 72 80 82 73 70 86 cut 底线空切
 Kenny_Anderson 1994 NJN 7 - 84 80 96 78 65 94 58 70 pass 突分妙传
+LaMarcus_Aldridge 2014 POR 12 - 90 95 72 82 89 73 95 47 mid 高位翻身
+Carlos_Boozer 2008 UTA 5 - 94 87 76 76 95 75 96 32 post 低位转身
+Channing_Frye 2016 CLE 9 - 74 83 66 72 78 65 74 87 deep 外拆远投
+Ryan_Anderson 2012 ORL 33 - 82 85 63 70 82 71 86 92 deep 弧顶牵制
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -613,6 +617,8 @@ extra_honors["最佳新秀阵容一阵"].update(['ballla01-cho-2021', 'banchpa01
 extra_honors["总冠军"].update({"fraziwa01-nyk-1973", "cheekma01-phi-1983", "fishede01-lal-2001", "bowenbr01-sas-2005", "barneha02-gsw-2015"})
 extra_honors["最佳第六人"].add("armstda01-orl-1999")
 extra_honors["进步最快球员"]={"armstda01-orl-1999"}
+extra_honors["总冠军"].add("fryech01-cle-2016")
+extra_honors["进步最快球员"].add("anderry01-orl-2012")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
