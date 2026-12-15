@@ -264,6 +264,10 @@ Russell_Westbrook 2023 LAC 0 23 89 80 94 76 85 94 79 79 pass 突分调度
 Trae_Young 2025 ATL 11 25 86 89 99 60 61 92 57 92 deep 超远牵制
 DeAaron_Fox 2025 SAC 5 25 95 90 87 83 77 99 68 80 run 追风快下
 Ray_Allen 2011 BOS 20 - 84 96 74 79 76 84 61 99 clutch 读秒追射
+Giannis_Antetokounmpo 2026 MIL 34 26 99 83 90 89 99 92 95 75 post 转轴强起
+Ja_Morant 2026 MEM 12 26 88 76 95 69 72 95 59 61 pass 腾空送球
+Tracy_McGrady 2010 HOU 3 10 71 78 74 64 74 65 60 62 mid 试探急停
+Tony_Parker 2015 SAS 9 15 89 91 88 72 68 90 47 89 pass 突分找空位
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
