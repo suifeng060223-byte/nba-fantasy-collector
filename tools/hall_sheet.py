@@ -28,8 +28,8 @@ with sync_playwright() as pw:
     header{font-size:22px;margin:10px 0 24px;color:#86cfff}strong{font-size:36px;color:white}
     section{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
     section:has(> article:nth-child(50):last-child){grid-template-columns:repeat(5,1fr)}
-    section:has(> article:nth-child(77):last-child){grid-template-columns:repeat(7,1fr)}
-    section:has(> article:nth-child(77):last-child) img{width:160px}
+    section:has(> article:nth-child(103):last-child){grid-template-columns:repeat(7,1fr)}
+    section:has(> article:nth-child(103):last-child) img{width:160px}
     article{text-align:center;background:#102442;border:1px solid #7ba8d4;border-radius:12px;padding:10px 0}
     img{display:block;width:180px;margin:0 auto 10px;border-radius:6px;image-rendering:pixelated}
     b{font-size:15px;color:white;display:block;line-height:19px;min-height:38px}

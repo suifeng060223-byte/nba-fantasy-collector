@@ -14,8 +14,8 @@ with ZipFile(next(root.glob('*-Pixel-preview.zip'))) as z:
     assert not z.testzip()
     files={k:z.read(k) for k in z.namelist()}
 art={f for f in files if f.startswith('images/')}
-assert len(art)==403 and all(re.fullmatch(r'images/pixel/[a-z0-9-]+\.png',f) for f in art)
-assert len({hashlib.sha256(files[k]).digest() for k in art})==403
+assert len(art)==506 and all(re.fullmatch(r'images/pixel/[a-z0-9-]+\.png',f) for f in art)
+assert len({hashlib.sha256(files[k]).digest() for k in art})==506
 assert all(re.fullmatch(r'[a-z]+\.(js|html|css)',k) for k in files.keys()-art)
 url='https://game.test/demo/'
 webkit=os.environ.get('WEBKIT_BIN')
@@ -47,8 +47,8 @@ with sync_playwright() as pw:
           DB.filter(x=>x.imageId).length,new Set(seasonCards.map(v=>v.playerId)).size,
           DB.filter(p=>/^赛季待核/.test(p[7])).length]""")
         print(width,totals,flush=True)
-        print(js('Object.fromEntries(["GOAT","殿堂","传奇"].map(r=>[r,[rarityPool(r).filter(p=>p.imageId).length,rarityPool(r).length]]))'))
-        assert totals[:2]==[2029,2029] and totals[3:5]==[403,85]
+        print(js('Object.fromEntries(["GOAT","殿堂","传奇","史诗"].map(r=>[r,[rarityPool(r).filter(p=>p.imageId).length,rarityPool(r).length]]))'))
+        assert totals[:2]==[2029,2029] and totals[3:5]==[506,95]
         assert js("""seasonCards.every(v=>{
          const p=player(v.cardId);return p.imageId===v.imageId&&athleteKey(p)===v.playerId&&p[1]===v.team&&
           eligiblePositions(p).join()===v.positions.join()&&matchEditions[v.cardId][1]===v.age
@@ -56,6 +56,8 @@ with sync_playwright() as pw:
         assert js("""rarityPool('殿堂').length===83&&rarityPool('殿堂').every(p=>p.imageId)
            &&DB.filter(p=>rarityByOVR(p[3])==="传奇").length===282
            &&DB.filter(p=>rarityByOVR(p[3])==="传奇").every(p=>p.imageId)
+           &&DB.filter(p=>rarityByOVR(p[3])==="史诗").length===107
+           &&DB.filter(p=>rarityByOVR(p[3])==="史诗").every(p=>p.imageId)
            &&rarityPool('GOAT').length===34&&rarityPool('GOAT').every(p=>p.imageId)""")
         p.click('#openSeasons')
         assert js("""async()=>{
@@ -102,7 +104,7 @@ with sync_playwright() as pw:
         p.click('#grantPixels')
         p.click('#grantPixels')
         assert js("""() => {
-          if(state.owned.length!==403||state.saveMode!=='test'||state.coins===37)return false;
+          if(state.owned.length!==506||state.saveMode!=='test'||state.coins===37)return false;
           try{restoreData({...fresh(),saveMode:'normal'});return false}catch{}
           const rand=Math.random, reveal=showReveal;
           try{
@@ -120,13 +122,13 @@ with sync_playwright() as pw:
              lineup:{PG:9,SG:4,SF:1,PF:12,C:8},album:{[seasonCards[0].cardId]:97}})
         }""")
         p.reload()
-        assert js("""state.coins===4421 && state.owned.length===403 && state.owned.every(c=>c.id===c.cardId)
-         && lineupMetrics().chosen.length===5 && Object.keys(state.album).length===403 &&
-         restoreData(JSON.parse(localStorage[SAVE_KEY])).owned.length===403""")
+        assert js("""state.coins===4421 && state.owned.length===506 && state.owned.every(c=>c.id===c.cardId)
+         && lineupMetrics().chosen.length===5 && Object.keys(state.album).length===506 &&
+         restoreData(JSON.parse(localStorage[SAVE_KEY])).owned.length===506""")
         assert js("""() => {
           const prev=state.lineup;
           state.lineup={PG:2,SF:1};cleanLineup();
-          const ok=lineupMetrics().chosen.length===1 && state.owned.length===403;
+          const ok=lineupMetrics().chosen.length===1 && state.owned.length===506;
           state.lineup=prev;save();return ok;
         }""")
         p.click('[data-tab=matches]')
@@ -143,21 +145,21 @@ with sync_playwright() as pw:
         p.wait_for_function("posterImage.naturalWidth===1080")
         coins=js('state.coins')
         p.reload()
-        assert js('state.career.played===1 && state.owned.length===403') and js('state.coins')==coins
+        assert js('state.career.played===1 && state.owned.length===506') and js('state.coins')==coins
         assert js("JSON.parse(localStorage.nbaFCsave).coins===37")
-        assert js("""rarityPool('GOAT').every(p=>p.imageId)&&poolToggle.checked&&pixelPool.length===403&&
+        assert js("""rarityPool('GOAT').every(p=>p.imageId)&&poolToggle.checked&&pixelPool.length===506&&
          ['Kobe Bryant','Michael Jordan · 2K18','Shaquille O’Neal','George Gervin · 2K13'].every(id=>player(id).imageId)""")
         if width==390:
             js("localStorage[SAVE_KEY]='broken'")
             p.reload()
             p.wait_for_function('window.ready')
             p.click('#grantPixels')
-            assert js("localStorage.nbaFCpixelSandbox48==='broken'&&JSON.parse(localStorage[SAVE_KEY]).owned.length===403")
+            assert js("localStorage.nbaFCpixelSandbox48==='broken'&&JSON.parse(localStorage[SAVE_KEY]).owned.length===506")
             p.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('denied')}})")
             p.reload()
             p.wait_for_function('window.ready')
             p.click('#grantPixels')
-            assert js("saveBlocked&&state.owned.length===403&&getComputedStyle(document.querySelector('#saveWarning')).position!=='sticky'")
+            assert js("saveBlocked&&state.owned.length===506&&getComputedStyle(document.querySelector('#saveWarning')).position!=='sticky'")
         assert not errors and not denied,(errors,denied)
         ctx.close()
         print('PASS comparison, details, save, duplicate, tactics, report, no external loads',flush=True)

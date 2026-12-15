@@ -411,6 +411,109 @@ Tracy_McGrady 2006 HOU 1 25 91 94 85 82 82 92 81 86 cut 滑翔接应
 Trae_Young 2024 ATL 11 17 88 91 99 59 59 93 55 93 mid 掩护抛射
 Tyrese_Haliburton 2022 IND 0 13 85 89 96 78 69 91 67 96 run 早攻加速
 Zion_Williamson 2025 NOP 1 12 99 75 89 84 99 93 88 57 post 低位碾压
+Amare_Stoudemire 2005 PHO 32 - 99 89 64 82 94 76 87 40 drive 持球突破
+Dikembe_Mutombo 1995 DEN 55 - 87 52 64 95 97 76 99 35 guard 强侧封锁
+Franz_Wagner 2024 ORL 22 11 89 91 73 75 74 86 73 73 drive 持球突破
+Peja_Stojakovic 2004 SAC 16 - 84 96 66 76 74 86 77 99 deep 远投牵制
+Bam_Adebayo 2023 MIA 13 - 99 90 71 87 94 76 88 40 drive 持球突破
+Bam_Adebayo 2020 MIA 13 08 95 84 78 90 95 76 92 40 post 低位强攻
+Ben_Wallace 2004 DET 3 - 89 46 65 99 97 76 99 37 post 低位强攻
+Ben_Wallace 2003 DET 3 11 88 43 64 99 99 76 99 37 drive 持球冲框
+Carmelo_Anthony 2016 NYK 7 06 87 91 75 74 79 84 82 80 cut 空切终结
+Chauncey_Billups 2004 DET 1 - 78 94 81 73 72 93 66 86 mid 中距离急停
+Chauncey_Billups 2006 DET 1 06 77 92 92 72 72 93 65 96 deep 远投牵制
+Chet_Holmgren 2024 OKC 7 11 91 87 68 83 93 76 83 83 post 低位强攻
+Chris_Bosh 2013 MIA 1 * 96 88 65 80 92 76 79 68 post 低位强攻
+Chris_Paul 2024 GSW 3 13 75 86 85 74 72 84 68 85 deep 远投牵制
+DeAaron_Fox 2023 SAC 5 13 91 91 82 75 76 93 69 79 cut 空切终结
+Dennis_Rodman 1996 CHI 91 - 84 45 68 97 99 71 99 45 post 低位强攻
+Dennis_Rodman 1997 CHI 91 17 81 47 70 97 99 70 99 42 cut 空切终结
+Devin_Booker 2021 PHO 1 23 90 94 75 72 73 93 69 85 deep 远投牵制
+Donovan_Mitchell 2023 CLE 45 26 87 95 76 81 73 93 69 95 guard 强侧封锁
+Grant_Hill 1997 DET 33 - 91 87 90 82 77 86 87 45 pass 高位分球
+Grant_Hill 2000 DET 33 21 95 91 79 79 75 86 81 76 clutch 关键接管
+Jaylen_Brown 2024 BOS 7 - 92 87 72 77 74 86 74 84 drive 持球突破
+Jaylen_Brown 2023 BOS 7 18 91 91 72 75 75 86 79 87 deep 远投牵制
+Jimmy_Butler 2022 MIA 22 19 88 95 80 80 74 83 75 64 mid 中距离急停
+John_Stockton 1997 UTA 12 14 83 89 99 81 71 88 64 85 drive 持球突破
+Klay_Thompson 2019 GSW 11 20 87 90 68 76 72 93 67 94 drive 持球突破
+LaMelo_Ball 2022 CHO 2 - 81 95 88 79 75 93 78 92 mid 中距离急停
+LaMelo_Ball 2023 CHO 1 18 84 92 92 76 74 93 77 96 drive 持球突破
+Manu_Ginobili 2011 SAS 20 19 79 94 78 78 72 89 67 83 mid 中距离急停
+Paolo_Banchero 2024 ORL 5 06 96 88 80 75 92 76 79 80 drive 持球突破
+Penny_Hardaway 1997 ORL 1 25 85 90 80 83 73 93 70 77 guard 强侧封锁
+Ray_Allen 2010 BOS 20 13 80 92 68 75 72 88 65 84 guard 强侧封锁
+Tony_Parker 2009 SAS 9 22 94 89 86 72 75 93 65 57 cut 空切终结
+Tyrese_Haliburton 2023 IND 0 20 84 92 99 79 72 93 67 93 drive 持球突破
+Victor_Wembanyama 2024 SAS 1 12 95 90 74 95 95 76 93 80 drive 持球突破
+Zion_Williamson 2021 NOP 1 19 99 88 73 75 95 76 80 49 cut 空切终结
+Franz_Wagner 2025 ORL 22 26 90 97 77 77 74 86 75 76 mid 中距离急停
+Anthony_Edwards 2022 MIN 1 25 82 89 73 83 73 93 71 89 guard 强侧封锁
+Bam_Adebayo 2024 MIA 13 16 96 87 74 87 98 76 93 49 cut 空切终结
+Ben_Wallace 2006 DET 3 18 83 42 66 99 96 77 96 35 run 转换突袭
+Chauncey_Billups 2005 DET 1 15 77 91 81 73 72 96 66 91 run 转换突袭
+Chet_Holmgren 2026 OKC 7 - 89 88 65 80 97 76 87 81 cut 空切终结
+Chet_Holmgren 2025 OKC 7 19 88 85 66 83 93 76 83 83 drive 持球突破
+Chris_Paul 2024 GSW 3 - 78 86 85 74 72 84 68 82 drive 持球突破
+Dennis_Rodman 1998 CHI 91 24 80 46 70 97 99 72 99 42 run 转换突袭
+Derrick_Rose 2010 CHI 1 24 93 88 82 71 75 93 67 54 cut 空切终结
+Dwight_Howard 2020 LAL 39 06 83 74 61 74 92 71 84 37 clutch 关键接管
+Grant_Hill 1996 DET 33 08 89 88 86 81 77 86 90 42 guard 强侧封锁
+Jalen_Brunson 2023 NYK 11 25 88 92 83 72 72 96 66 90 run 转换突袭
+Ja_Morant 2023 MEM 12 10 91 90 90 75 74 93 78 77 clutch 关键接管
+Jaylen_Brown 2022 BOS 7 25 87 89 72 75 74 86 79 87 clutch 关键接管
+Klay_Thompson 2017 GSW 11 16 82 95 66 73 72 93 67 97 mid 中距离急停
+Kyrie_Irving 2025 DAL 11 18 86 95 79 77 73 90 71 93 pass 高位分球
+LaMelo_Ball 2025 CHO 1 25 82 93 88 75 73 93 75 91 clutch 关键接管
+Manu_Ginobili 2014 SAS 20 * 77 88 75 74 72 89 64 80 run 转换突袭
+Paolo_Banchero 2023 ORL 5 - 90 87 73 73 95 76 79 74 cut 空切终结
+Paolo_Banchero 2025 ORL 5 16 95 89 77 74 92 76 84 80 clutch 关键接管
+Patrick_Ewing 1996 NYK 33 26 99 89 66 86 95 72 93 45 drive 持球突破
+Pau_Gasol 2009 LAL 16 26 99 88 72 75 94 76 89 35 drive 持球突破
+Paul_George 2021 LAC 13 20 83 93 82 75 75 85 78 95 pass 高位分球
+Paul_Pierce 2005 BOS 34 16 84 91 75 83 75 86 78 82 guard 强侧封锁
+Reggie_Miller 2000 IND 31 10 82 93 67 74 72 88 64 89 drive 持球突破
+Russell_Westbrook 2024 LAC 0 11 79 81 76 75 73 87 75 69 clutch 关键接管
+Trae_Young 2023 ATL 11 13 86 95 99 73 72 96 64 82 run 转换突袭
+Vince_Carter 2002 TOR 15 08 90 91 74 84 73 93 73 87 guard 强侧封锁
+DeAndre_Jordan 2014 LAC 6 * 87 72 62 90 98 76 99 35 guard 强侧封锁
+Franz_Wagner 2023 ORL 22 - 84 90 72 73 72 86 69 85 deep 远投牵制
+Franz_Wagner 2022 ORL 22 15 82 89 70 74 76 86 70 80 cut 空切终结
+Jrue_Holiday 2024 BOS 4 26 76 87 77 97 74 89 74 91 guard 强侧封锁
+Chet_Holmgren 2026 OKC 7 26 89 91 65 80 94 76 87 81 mid 中距离急停
+DeAaron_Fox 2024 SAC 5 08 88 90 80 82 73 93 70 93 deep 远投牵制
+James_Harden 2012 OKC 13 * 77 90 73 73 72 96 69 86 run 转换突袭
+Jason_Kidd 2011 DAL 2 * 71 87 91 83 73 85 70 81 guard 强侧封锁
+Jimmy_Butler 2020 MIA 22 15 84 90 82 82 78 85 78 65 cut 空切终结
+Klay_Thompson 2016 GSW 11 - 82 93 66 74 72 93 70 98 clutch 关键接管
+Klay_Thompson 2018 GSW 11 24 82 91 68 73 72 96 67 98 run 转换突袭
+Manu_Ginobili 2007 SAS 20 15 79 90 72 81 73 93 70 86 guard 强侧封锁
+Paolo_Banchero 2026 ORL 5 23 93 89 82 73 93 76 85 75 pass 高位分球
+Penny_Hardaway 1996 ORL 1 21 88 89 86 83 73 93 72 75 clutch 关键接管
+Tony_Parker 2012 SAS 9 18 89 88 89 76 71 93 64 63 guard 强侧封锁
+Tyrese_Haliburton 2024 IND 0 16 81 94 99 78 72 93 68 89 mid 中距离急停
+Zion_Williamson 2023 NOP 1 15 99 89 76 76 92 76 83 52 clutch 关键接管
+Draymond_Green 2017 GSW 23 23 82 82 86 99 93 76 83 75 guard 强侧封锁
+Franz_Wagner 2026 ORL 22 22 85 90 71 73 73 86 76 80 clutch 关键接管
+Jrue_Holiday 2025 BOS 4 22 75 89 74 93 73 91 69 82 run 转换突袭
+Kemba_Walker 2019 CHO 15 - 85 93 82 76 73 93 70 93 deep 远投牵制
+Rudy_Gobert 2024 MIN 27 16 90 53 63 95 97 74 99 35 guard 强侧封锁
+Bam_Adebayo 2022 MIA 13 12 96 87 72 89 95 76 94 37 clutch 关键接管
+Ben_Wallace 2005 DET 3 14 86 43 65 99 96 75 99 37 clutch 关键补篮
+Chauncey_Billups 2007 DET 1 11 81 91 87 75 72 92 66 81 drive 持球突破
+Dennis_Rodman 1996 CHI 91 20 88 45 68 97 99 71 99 45 drive 持球冲框
+Grant_Hill 1998 DET 33 24 91 88 85 83 79 86 82 42 cut 空切终结
+Jaylen_Brown 2021 BOS 7 21 88 93 72 77 74 93 76 92 mid 中距离急停
+Klay_Thompson 2015 GSW 11 12 82 93 70 81 72 93 65 98 guard 强侧封锁
+LaMelo_Ball 2021 CHO 2 21 80 86 82 82 74 93 75 82 guard 强侧封锁
+Brook_Lopez 2023 MIL 11 10 87 87 63 86 92 71 78 84 guard 强侧封锁
+Draymond_Green 2016 GSW 23 19 85 83 91 93 94 76 89 83 pass 高位分球
+Jrue_Holiday 2024 BOS 4 - 76 87 77 94 74 89 74 94 deep 远投牵制
+Jrue_Holiday 2025 BOS 4 11 75 92 74 93 73 88 69 82 mid 中距离急停
+Rudy_Gobert 2023 MIN 27 12 92 53 63 95 96 75 97 35 post 低位强攻
+Chet_Holmgren 2024 OKC 7 22 88 87 68 83 93 76 83 86 deep 远投牵制
+Chris_Paul 2024 GSW 3 24 75 86 85 74 75 84 68 82 cut 空切终结
+Paolo_Banchero 2024 ORL 5 19 94 88 80 78 92 76 79 80 guard 强侧封锁
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -489,6 +592,11 @@ extra_honors["抢断王"].update({"iversal01-phi-2003", "butleji01-mia-2021"})
 extra_honors["篮板王"].add("robinda01-sas-1991")
 extra_honors["最佳新秀"].add("cartevi01-tor-1999")
 extra_honors["最佳新秀阵容一阵"].update({"hardaan01-orl-1994", "cartevi01-tor-1999", "edwaran01-min-2021", "tatumja01-bos-2018"})
+extra_honors["盖帽王"].update(['mutomdi01-den-1995'])
+extra_honors["总冠军"].update(['boshch01-mia-2013', 'ginobma01-sas-2007', 'ginobma01-sas-2014', 'greendr01-gsw-2017', 'holidjr01-bos-2024', 'holmgch01-okc-2025', 'kiddja01-dal-2011', 'rodmade01-chi-1997', 'thompkl01-gsw-2015', 'thompkl01-gsw-2018'])
+extra_honors["篮板王"].update(['jordade01-lac-2014', 'rodmade01-chi-1997'])
+extra_honors["最佳新秀"].update(['ballla01-cho-2021', 'banchpa01-orl-2023'])
+extra_honors["最佳新秀阵容一阵"].update(['ballla01-cho-2021', 'banchpa01-orl-2023', 'wagnefr01-orl-2022'])
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -496,7 +604,7 @@ def rows(name):
             if r.get('lg','NBA')=='NBA' and int(r['season'])<=2026:
                 yield r
 def key(r):
-    return r["player"].replace("Anfernee Hardaway","Penny Hardaway").replace("Ginóbili","Ginobili").replace("De'Aaron","DeAaron").replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
+    return r["player"].replace("Amar’e","Amare").replace("Amar'e","Amare").replace("Stojaković","Stojakovic").replace("Anfernee Hardaway","Penny Hardaway").replace("Ginóbili","Ginobili").replace("De'Aaron","DeAaron").replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
 honors={}
@@ -525,7 +633,7 @@ for row in spec.strip().splitlines():
     # A second legacy key can represent a different play style in the same season.
     # Keep the real statistics and awards, and give the artwork a stable variant ID.
     if image_id in used_seasons:
-        image_id += '-'+('duo' if s=='*' else 'v'+s)
+        image_id += '-'+('duo' if s=='*' else 'base' if s=="-" else 'v'+s)
         season += ' · '+rest[9]
     else:
         used_seasons.add(image_id)
