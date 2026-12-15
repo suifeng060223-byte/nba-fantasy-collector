@@ -580,6 +580,15 @@ Thomas_Bryant 2020 WAS 13 - 90 77 64 74 88 72 87 83 post 篮下强打
 Yogi_Ferrell 2018 DAL 11 - 74 81 78 72 56 92 58 86 run 反击推进
 Zach_Collins 2023 SAS 23 - 85 80 79 79 87 69 83 79 pass 高位分球
 Antonio_Daniels 1999 SAS 33 - 79 71 80 73 76 87 52 59 drive 换手突进
+James_Edwards 1990 DET 53 - 88 83 62 76 90 58 66 25 post 翻身跳投
+Keyon_Dooling 2009 NJN 55 - 78 80 78 76 69 86 49 84 deep 弧顶接投
+Khem_Birch 2019 ORL 24 - 85 49 59 82 87 72 81 26 cut 顺下空接
+Mark_Blount 2004 BOS 30 - 84 76 61 84 85 66 84 28 guard 护筐协防
+Rodrigue_Beaubois 2011 DAL 3 - 82 78 71 72 59 94 49 70 drive 变速切入
+Seth_Curry 2021 PHI 31 - 79 90 76 64 59 80 52 96 deep 绕掩护远投
+Shareef_Abdur-Rahim 2002 ATL 3 - 92 86 77 79 86 82 90 69 mid 肘区单打
+Shawn_Bradley 2001 DAL 44 - 79 70 54 94 72 49 80 30 guard 高位封盖
+Speedy_Claxton 2003 SAS 10 - 78 74 82 80 57 96 55 34 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -681,6 +690,7 @@ extra_honors.setdefault("最佳新秀阵容二阵",set()).add("dosunay01-chi-202
 extra_honors["最佳第六人"].add("crawfja01-lac-2014")
 extra_honors["抢断王"].add("blaylmo01-atl-1997")
 extra_honors["总冠军"].update({"buechju01-chi-1998","daniean01-sas-1999"})
+extra_honors["总冠军"].update({"edwarja01-det-1990","beaubro01-dal-2011","claxtsp01-sas-2003"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
