@@ -553,6 +553,15 @@ Will_Barton 2018 DEN 5 - 85 83 80 73 65 91 74 83 run 反击上篮
 Grayson_Allen 2024 PHO 8 - 80 87 72 76 74 82 65 96 deep 底角接投
 Alec_Burks 2014 UTA 10 - 87 78 71 69 72 88 64 76 cut 弱侧切入
 Allen_Crabbe 2017 POR 23 - 76 85 62 71 66 81 59 94 deep 侧翼远投
+Malik_Beasley 2024 MIL 5 - 76 86 64 71 73 83 62 92 deep 侧翼接投
+Marco_Belinelli 2014 SAS 3 - 78 88 74 67 65 81 61 93 deep 绕掩护远投
+Mark_Aguirre 1984 DAL 24 - 93 92 79 69 90 82 75 73 post 背身翻转
+Mark_Eaton 1985 UTA 53 - 77 51 62 99 99 49 94 25 guard 篮下封盖
+Raymond_Felton 2013 NYK 2 - 80 78 87 76 82 84 53 78 pass 突分调度
+Andre_Drummond 2016 DET 0 - 91 41 56 89 98 73 99 25 post 禁区强攻
+Ayo_Dosunmu 2022 CHI 12 - 82 78 79 81 70 89 59 81 run 反击推进
+Deandre_Ayton 2021 PHO 22 - 94 78 59 88 93 74 94 31 cut 顺下空接
+Desmond_Bane 2023 MEM 22 - 85 88 81 78 87 82 68 92 drive 变向切入
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -647,6 +656,10 @@ extra_honors["总冠军"].add("caldwke01-den-2023")
 extra_honors["最佳新秀"].add("barnesc01-tor-2022")
 extra_honors["最佳新秀阵容一阵"].add("barnesc01-tor-2022")
 extra_honors["总冠军"].add("diawbo01-sas-2014")
+extra_honors["总冠军"].add("belinma01-sas-2014")
+extra_honors["盖帽王"].add("eatonma01-uta-1985")
+extra_honors["篮板王"].add("drumman01-det-2016")
+extra_honors.setdefault("最佳新秀阵容二阵",set()).add("dosunay01-chi-2022")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
