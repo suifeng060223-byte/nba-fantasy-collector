@@ -260,6 +260,10 @@ Karl_Malone 1999 UTA 32 - 95 94 84 95 99 79 96 45 guard 强侧封堵
 George_Gervin 1979 SAS 44 - 99 96 73 71 68 97 72 64 run 飞身挑筐
 Scottie_Pippen 1992 CHI 33 - 96 88 91 98 88 97 86 62 cut 底线暴扣
 John_Stockton 1992 UTA 12 - 88 92 99 96 72 94 57 90 guard 贴身断球
+Russell_Westbrook 2023 LAC 0 23 89 80 94 76 85 94 79 79 pass 突分调度
+Trae_Young 2025 ATL 11 25 86 89 99 60 61 92 57 92 deep 超远牵制
+DeAaron_Fox 2025 SAC 5 25 95 90 87 83 77 99 68 80 run 追风快下
+Ray_Allen 2011 BOS 20 - 84 96 74 79 76 84 61 99 clutch 读秒追射
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -319,6 +323,7 @@ extra_honors["总冠军"].add("pippesc01-chi-1992")
 extra_honors["得分王"].add("gervige01-sas-1979")
 extra_honors["助攻王"].add("stockjo01-uta-1992")
 extra_honors["抢断王"].add("stockjo01-uta-1992")
+extra_honors["助攻王"].add("youngtr01-atl-2025")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
