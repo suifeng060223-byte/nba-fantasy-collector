@@ -31,7 +31,7 @@ matches.py 使用固定结果检验结算边界，并模拟 100 场非固定结�
 
 本地离线预览可直接运行 `python tools/local_pixel.py ../release48`，代替下方 build_shaper.py 和 pixel_preview.py 两步。此入口不执行 Shaper 发布扫描，仅供本地测试。再运行 tools/coverage.py 和 tools/pixel_progress.py，均传入 ../release48。
 
-从仓库根目录运行下列命令。仓库中已经存放 532 份 PNG。仅重绘素材需要 Node.js 的 pngjs 模块。使用自己解压的 Shaper 技能包副本，不要将其中的凭证提交到仓库。最新构建会将同目录原有 h5 文件夹备份。
+从仓库根目录运行下列命令。仓库中已经存放 536 份 PNG。仅重绘素材需要 Node.js 的 pngjs 模块。使用自己解压的 Shaper 技能包副本，不要将其中的凭证提交到仓库。最新构建会将同目录原有 h5 文件夹备份。
 
 ```sh
 node tools/pixel-art.cjs
@@ -42,4 +42,4 @@ node tests/version-effects.cjs
 python tools/season_sheet.py ../release48
 ```
 
-`--pixel-only` 仅打包 532 张原创图，其他卡片显示姓名缩写。单文件可在允许本地脚本和存档的浏览器中试用。预览包和正式发行版分开，不要将素材 ZIP 作为应用包上传。
+`--pixel-only` 仅打包 536 张原创图，其他卡片显示姓名缩写。单文件可在允许本地脚本和存档的浏览器中试用。预览包和正式发行版分开，不要将素材 ZIP 作为应用包上传。
