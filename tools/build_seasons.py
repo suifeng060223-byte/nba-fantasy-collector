@@ -334,6 +334,83 @@ Trae_Young 2020 ATL 11 10 88 93 98 54 57 95 62 91 drive 小个抛射
 Tyrese_Haliburton 2023 IND 0 08 87 91 99 76 70 92 63 96 deep 持球远投
 Vince_Carter 2002 TOR 15 17 95 91 76 81 86 94 75 91 deep 远端起跳
 Yao_Ming 2005 HOU 11 24 95 91 67 90 95 60 87 33 pass 内线回传
+Dirk_Nowitzki 2011 DAL 41 * 92 99 85 79 87 73 88 93 pass 高位引防
+Kevin_Durant 2012 OKC 35 * 97 98 78 85 80 97 87 94 clutch 雷霆终结
+Kevin_Garnett 2008 BOS 5 * 94 95 83 98 96 80 95 62 post 强侧背打
+Nikola_Jokic 2023 DEN 15 * 99 97 98 85 99 77 99 91 clutch 决胜策应
+Allen_Iverson 2003 PHI 3 20 95 91 90 89 65 99 66 78 guard 抢断压迫
+Damian_Lillard 2024 MIL 0 19 92 93 91 69 77 91 62 96 run 快下追投
+Ja_Morant 2022 MEM 12 22 99 84 91 75 75 99 77 79 cut 飞身空接
+Joel_Embiid 2023 PHI 21 23 99 96 82 94 99 79 97 89 clutch 末节接管
+Julius_Erving 1982 PHI 6 08 98 89 84 94 87 96 86 64 mid 飘移抛投
+Karl_Malone 1992 UTA 32 15 99 88 79 89 99 91 98 44 drive 重心突进
+Kevin_Garnett 2009 BOS 5 23 90 95 83 97 93 83 94 52 cut 空接震筐
+Moses_Malone 1986 PHI 2 21 93 79 60 84 98 71 97 38 mid 禁区短投
+Oscar_Robertson 1973 MIL 1 25 85 91 94 83 89 81 69 56 guard 强身卡位
+Paul_Pierce 2008 BOS 34 08 92 96 87 90 90 85 79 93 deep 后撤远投
+Tracy_McGrady 2007 HOU 1 22 91 95 95 85 83 89 80 89 clutch 挡拆收官
+Victor_Wembanyama 2026 SAS 1 20 97 91 85 99 87 88 99 91 post 长臂翻身
+Yao_Ming 2006 HOU 11 20 97 93 68 89 97 61 94 34 run 中路跟进终结
+Anthony_Edwards 2023 MIN 1 14 95 87 83 86 90 97 79 88 mid 变速跳投
+Charles_Barkley 1996 PHO 34 12 96 88 87 82 99 80 99 70 pass 篮下分球
+Damian_Lillard 2025 MIL 0 26 90 95 93 69 74 89 63 94 mid 掩护中投
+David_Robinson 1996 SAS 50 06 97 87 81 99 96 92 98 45 mid 面筐高投
+George_Gervin 1981 SAS 44 24 98 96 76 75 71 95 74 63 clutch 冰人收官
+Kyrie_Irving 2025 DAL 11 26 94 96 90 75 76 94 68 96 deep 交叉远投
+Luka_Doncic 2023 DAL 77 13 98 96 98 79 96 84 93 89 mid 步伐定点
+Paul_George 2020 LAC 13 08 87 93 81 94 85 87 82 95 cut 侧翼绕切
+Russell_Westbrook 2024 LAC 0 19 90 76 92 82 88 95 85 69 cut 反跑冲框
+Scottie_Pippen 1993 CHI 33 21 94 85 92 98 87 96 85 72 mid 翻身擦板
+Shai_Gilgeous-Alexander 2020 OKC 2 13 91 87 81 81 74 92 76 84 cut 空当突袭
+Tim_Duncan 2014 SAS 21 * 92 90 87 96 94 67 96 40 pass 高低位联动
+Victor_Wembanyama 2024 SAS 1 08 96 84 85 99 78 87 97 84 cut 超高接力
+Zion_Williamson 2024 NOP 1 06 99 76 87 82 99 93 82 55 pass 强攻吸引
+Devin_Booker 2023 PHO 1 06 92 98 88 80 80 90 69 90 drive 直切挑筐
+Donovan_Mitchell 2026 CLE 45 11 95 94 87 84 87 95 71 94 clutch 决胜突投
+Dwight_Howard 2022 LAL 39 24 88 48 54 84 93 66 92 38 run 纵深快下
+Jalen_Brunson 2026 NYK 11 22 92 96 95 75 86 88 58 94 pass 低位引防
+Jayson_Tatum 2018 BOS 0 16 86 89 70 85 76 89 76 94 cut 后门突袭
+John_Stockton 1994 UTA 12 18 86 92 99 93 71 90 57 84 mid 运球急停
+Julius_Erving 1979 PHI 6 24 98 84 87 92 86 98 90 55 pass 空中分球
+Karl_Malone 1998 UTA 32 11 96 94 87 93 99 84 95 51 pass 顺下再分
+Kawhi_Leonard 2023 LAC 2 17 94 98 82 94 92 86 84 94 drive 强侧长步
+Kevin_Garnett 2012 BOS 5 19 89 96 84 95 89 78 90 47 run 拖后跟进
+Kyrie_Irving 2023 DAL 2 15 96 97 89 76 75 95 65 92 drive 变向挑篮
+Moses_Malone 1985 PHI 2 17 97 81 62 88 99 76 99 32 drive 篮下二次攻
+Oscar_Robertson 1974 MIL 1 21 83 92 97 81 90 76 68 54 clutch 控场收官
+Patrick_Ewing 1992 NYK 33 23 96 91 68 98 96 79 97 35 cut 弱侧高接
+Pau_Gasol 2013 LAL 16 23 88 86 87 83 86 69 90 59 guard 长臂干扰
+Paul_George 2023 LAC 13 17 90 94 89 92 85 86 81 93 mid 变向拔投
+Reggie_Miller 1994 IND 31 26 87 96 78 80 64 91 57 97 mid 绕出急停
+Russell_Westbrook 2023 LAC 0 06 91 81 93 79 87 96 82 77 guard 领防压迫
+Steve_Nash 2010 PHO 13 26 87 98 99 63 62 85 58 97 drive 绕底挑篮
+Victor_Wembanyama 2025 SAS 1 16 96 89 85 99 83 87 98 89 mid 高点干拔
+Vince_Carter 1999 TOR 15 25 97 82 73 83 84 99 76 79 cut 新秀飞扣
+Yao_Ming 2008 HOU 11 * 98 94 73 92 98 59 97 34 clutch 关键勾手
+Anthony_Edwards 2021 MIN 1 10 90 80 73 70 85 97 67 79 cut 新秀空袭
+Charles_Barkley 1993 PHO 34 06 98 87 90 87 99 90 99 72 mid 背身转投
+Damian_Lillard 2024 MIL 0 22 94 91 89 70 79 93 64 93 drive 贴地加速
+David_Robinson 1991 SAS 50 23 97 84 77 99 93 97 99 51 drive 左手跨步
+Derrick_Rose 2012 CHI 1 08 96 90 94 79 82 97 63 78 clutch 冷静收尾
+Dwight_Howard 2013 LAL 12 12 96 48 61 96 99 82 99 31 drive 正面强起
+George_Gervin 1983 SAS 44 20 95 94 75 73 71 90 66 55 post 长人背打
+Jalen_Brunson 2024 NYK 11 10 95 96 92 74 85 90 62 96 deep 急停三分
+James_Harden 2026 LAC 1 14 88 92 98 76 89 80 79 93 mid 节奏抛投
+Ja_Morant 2021 MEM 12 14 94 81 92 72 70 99 64 70 mid 急停抛投
+Jimmy_Butler 2021 MIA 22 12 92 87 95 97 91 89 86 53 guard 抢断封线
+Kyrie_Irving 2024 DAL 11 22 97 96 88 77 76 95 68 94 run 追风拉杆
+Patrick_Ewing 1995 NYK 33 11 95 92 66 97 96 75 97 43 run 中路跟进
+Paul_Pierce 2006 BOS 34 20 94 95 85 85 89 87 83 90 post 强吃错位
+Penny_Hardaway 1994 ORL 1 18 93 82 92 86 79 96 74 73 run 高速推进
+Ray_Allen 2008 BOS 20 * 86 95 79 82 77 87 64 98 run 快下追射
+Reggie_Miller 2001 IND 31 14 81 94 77 76 66 83 53 95 pass 牵制分球
+Russell_Westbrook 2024 LAC 0 15 92 77 90 80 88 96 84 67 mid 高位擦板
+Scottie_Pippen 1998 CHI 33 17 92 86 91 99 92 89 82 82 post 错位转身
+Shai_Gilgeous-Alexander 2022 OKC 2 08 95 91 90 81 82 94 71 75 pass 持球引防
+Tracy_McGrady 2006 HOU 1 25 91 94 85 82 82 92 81 86 cut 滑翔接应
+Trae_Young 2024 ATL 11 17 88 91 99 59 59 93 55 93 mid 掩护抛射
+Tyrese_Haliburton 2022 IND 0 13 85 89 96 78 69 91 67 96 run 早攻加速
+Zion_Williamson 2025 NOP 1 12 99 75 89 84 99 93 88 57 post 低位碾压
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -406,6 +483,12 @@ extra_honors["盖帽王"]={"olajuha01-hou-1990"}
 extra_honors["最佳第六人"].add("ginobma01-sas-2008")
 extra_honors["最佳新秀"].add("rosede01-chi-2009")
 extra_honors["最佳新秀阵容一阵"].add("rosede01-chi-2009")
+extra_honors["总冠军"].update({"pippesc01-chi-1993", "pippesc01-chi-1998"})
+extra_honors["助攻王"].add("stockjo01-uta-1994")
+extra_honors["抢断王"].update({"iversal01-phi-2003", "butleji01-mia-2021"})
+extra_honors["篮板王"].add("robinda01-sas-1991")
+extra_honors["最佳新秀"].add("cartevi01-tor-1999")
+extra_honors["最佳新秀阵容一阵"].update({"hardaan01-orl-1994", "cartevi01-tor-1999", "edwaran01-min-2021", "tatumja01-bos-2018"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -427,6 +510,7 @@ for r in rows('Player Award Shares'):
     if r['winner']=='TRUE' and r['award'] in ('nba mvp','nba dpoy'):
         honors.setdefault((r['player_id'],r['season']),[]).append('常规赛 MVP' if r['award']=='nba mvp' else '最佳防守球员')
 cards=[]
+used_seasons=set()
 for row in spec.strip().splitlines():
     n,y,t,jersey,s,*rest=row.split()
     name=n.replace('_',' ')
@@ -438,6 +522,13 @@ for row in spec.strip().splitlines():
     awards=honors.get((r['player_id'],y),[])[:]
     image_id=r['player_id']+'-'+t.lower()+'-'+y
     awards.extend(title for title,ids in extra_honors.items() if image_id in ids)
+    # A second legacy key can represent a different play style in the same season.
+    # Keep the real statistics and awards, and give the artwork a stable variant ID.
+    if image_id in used_seasons:
+        image_id += '-'+('duo' if s=='*' else 'v'+s)
+        season += ' · '+rest[9]
+    else:
+        used_seasons.add(image_id)
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
     if n=="LeBron_James" and y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
