@@ -276,6 +276,14 @@ Kyrie_Irving 2024 DAL 11 11 95 97 89 76 75 94 66 96 mid 换手急停
 Ben_Wallace 2003 DET 3 22 86 40 63 99 99 84 99 27 cut 空切补扣
 Chauncey_Billups 2006 DET 1 19 84 91 96 90 88 82 60 97 pass 高位指挥官
 Jaylen_Brown 2023 BOS 7 10 96 92 76 86 91 95 80 85 run 侧翼疾驰
+Bill_Russell 1961 BOS 6 15 90 69 78 99 95 94 99 28 cut 飞身接应
+Elgin_Baylor 1962 LAL 22 06 99 94 82 84 91 96 99 56 drive 滞空挑筐
+Pau_Gasol 2009 LAL 16 19 95 90 83 89 89 76 94 42 mid 轴心跳投
+Dennis_Rodman 1998 CHI 91 08 78 45 79 96 95 82 99 34 pass 抢板长传
+LaMelo_Ball 2022 CHO 2 10 85 86 95 74 69 94 79 91 deep 追身远投
+Dwight_Howard 2013 LAL 12 16 96 50 59 94 99 81 98 29 post 背身重扣
+Donovan_Mitchell 2025 CLE 45 19 93 91 88 84 86 95 70 91 run 突袭前场
+Jalen_Brunson 2025 NYK 11 18 93 97 94 74 86 87 55 92 clutch 关键左手
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -337,6 +345,9 @@ extra_honors["助攻王"].add("stockjo01-uta-1992")
 extra_honors["抢断王"].add("stockjo01-uta-1992")
 extra_honors["助攻王"].add("youngtr01-atl-2025")
 extra_honors["篮板王"].add("wallabe01-det-2003")
+extra_honors["总冠军"].update({"russebi01-bos-1961", "gasolpa01-lal-2009", "rodmade01-chi-1998"})
+extra_honors["篮板王"].update({"rodmade01-chi-1998", "howardw01-lal-2013"})
+extra_honors["年度最佳关键球员"]={"brunsja01-nyk-2025"}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
