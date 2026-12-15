@@ -1238,7 +1238,12 @@ function getPlayer(rarity){return randomCardForRarity(rarity)||randomCardForRari
 
 function addPlayer(c){let duplicate=state.owned.some(x=>x.id===c.id);if(duplicate)c.duplicate=true;state.owned.push(c);return c}
 const poolToggle=document.getElementById('pixelsOnly');
-const pixelPool=seasonCards.map(v=>player(v.cardId)).filter(Boolean);
+const pixelPool=[];
+function refreshPixelPool(){
+ pixelPool.splice(0,pixelPool.length,...seasonCards.map(v=>player(v.cardId)).filter(Boolean));
+ describePool();
+}
+refreshPixelPool();
 function describePool(){
  const only=poolToggle.checked;
  document.getElementById('fullOdds').hidden=only;
@@ -1246,7 +1251,6 @@ function describePool(){
  document.getElementById('poolNote').textContent=only?'仅限 '+pixelPool.length+' 张独立插画，每版等概率。取消勾选可抽全卡库。':'全卡库 · 尚未配图的版本显示姓名缩写。';
 }
 poolToggle.addEventListener('change',describePool);
-describePool();
 function drawTestCard(){
  if(!poolToggle.checked)return getPlayer(rarityRoll());
  const p=pixelPool[Math.floor(Math.random()*pixelPool.length)];
@@ -1580,7 +1584,7 @@ async function loadExpandedPlayers(){
  const lines=csv.split(/\r?\n/);const seen=new Set(DB.slice(0,500).map(p=>String(p[0]).toLowerCase().replace(/\s+/g,' ').trim()));const additions=[];const now=2026;for(let i=1;i<lines.length&&seen.size<2000;i++){if(!lines[i].trim())continue;const c=parseCSVLine(lines[i]);const name=(c[1]||'').replace(/\s*\*+$/,'').trim();if(!name)continue;const key=name.toLowerCase().replace(/\s+/g,' ').trim();if(seen.has(key))continue;const from=Number(c[2])||0,to=Number(c[3])||from;const posRaw=(c[4]||'').toUpperCase();let pos=posRaw.includes('C')?'C':posRaw.includes('F')?'SF':'PG';if(posRaw.includes('G')&&posRaw.includes('F'))pos='SF';else if(posRaw.includes('G'))pos='SG';const roles=careerPositions.get(photoKey(name)+':'+from)||
  ({'G-F':['SF','SG'],'F-G':['SF','SG'],'F-C':['C','PF'],'C-F':['C','PF']})[posRaw];
 if(roles)pos=roles[0];
-const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}additions.forEach(Versions.register);DB.push(...additions);state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${DB.length.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 04 · PLAYER DATABASE '+DB.length.toLocaleString();makeMarket();renderAll();if(typeof Album!=='undefined'){Album.remember();persist();if(document.getElementById('album').classList.contains('active'))Album.render()}if(document.getElementById('matches').classList.contains('active'))Matches.render()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；扩展名单未能载入，请刷新重试。`;}}
+const active=ACTIVE_CANDIDATES.has(name);const ovr=stableRating(name,from,to);const rarity=rarityByOVR(ovr);const statusText=active?'现役球员':(to>=2022?'近年球员 · 状态待核验':'退役/历史球员');const id='HIST_'+i+'_'+key.replace(/[^a-z0-9]+/g,'_');additions.push([name,'NBA历史',pos,ovr,rarity,'🏀',name,`${statusText} · NBA生涯 ${from||'?'}-${to||'?'} · 游戏估值`,roles]);seen.add(key)}additions.forEach(Versions.register);DB.push(...additions);refreshPixelPool();state.owned.forEach(normalizeCard);cleanLineup();status.textContent=`已载入 ${DB.length.toLocaleString()} 条卡牌记录（含退役与现役）；其中 ${additions.length.toLocaleString()} 名扩展球员使用游戏估值。`;document.querySelector('.hero .eyebrow').textContent='FANTASY COLLECTOR · SEASON 04 · PLAYER DATABASE '+DB.length.toLocaleString();makeMarket();renderAll();if(typeof Album!=='undefined'){Album.remember();persist();if(document.getElementById('album').classList.contains('active'))Album.render()}if(document.getElementById('matches').classList.contains('active'))Matches.render()}catch(e){status.textContent=`当前可用基础卡库 ${new Set(DB.map(p=>p[0])).size.toLocaleString()} 张；扩展名单未能载入，请刷新重试。`;}}
 async function loadPhotoCoverage(){
  const roster=loadExpandedPlayers();
  const status=document.getElementById('playerDatabaseCount');

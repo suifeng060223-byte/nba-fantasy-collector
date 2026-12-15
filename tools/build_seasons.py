@@ -514,10 +514,19 @@ Rudy_Gobert 2023 MIN 27 12 92 53 63 95 96 75 97 35 post 低位强攻
 Chet_Holmgren 2024 OKC 7 22 88 87 68 83 93 76 83 86 deep 远投牵制
 Chris_Paul 2024 GSW 3 24 75 86 85 74 75 84 68 82 cut 空切终结
 Paolo_Banchero 2024 ORL 5 19 94 88 80 78 92 76 79 80 guard 强侧封锁
+Austin_Reaves 2025 LAL 15 13 85 86 87 73 71 84 64 88 drive 变速突破
+Elton_Brand 2006 LAC 42 - 94 88 71 92 96 72 93 35 post 低位强打
+Walt_Frazier 1973 NYK 10 - 90 92 92 98 82 92 78 58 guard 外线紧逼
+Muggsy_Bogues 1994 CHH 1 - 75 82 97 86 60 98 57 52 pass 穿针引线
+Maurice_Cheeks 1983 PHI 10 - 83 80 92 97 69 91 54 46 run 抢断反击
+Derek_Fisher 2001 LAL 2 - 74 82 78 84 82 80 52 87 clutch 关键远投
+Bruce_Bowen 2005 SAS 12 - 69 72 65 98 80 83 61 89 guard 侧翼封锁
+Harrison_Barnes 2015 GSW 40 - 85 81 67 82 83 86 78 87 cut 空切暴扣
+Rudy_Gay 2011 MEM 22 - 91 86 68 82 84 91 76 83 mid 干拔跳投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
-teams.update(PHW="费城勇士",MIL="雄鹿")
+teams.update(CHH="夏洛特黄蜂",PHW="费城勇士",MIL="雄鹿")
 teams.update(UTA="爵士",POR="开拓者")
 teams.update(SEA="超音速",BRK="篮网",CIN="辛辛那提皇家",SFW="旧金山勇士")
 teams.update(IND="步行者",MEM="灰熊",ATL="老鹰",SAC="国王",NOP="鹈鹕",DET="活塞",CHO="黄蜂",LAC="快船")
@@ -597,6 +606,7 @@ extra_honors["总冠军"].update(['boshch01-mia-2013', 'ginobma01-sas-2007', 'gi
 extra_honors["篮板王"].update(['jordade01-lac-2014', 'rodmade01-chi-1997'])
 extra_honors["最佳新秀"].update(['ballla01-cho-2021', 'banchpa01-orl-2023'])
 extra_honors["最佳新秀阵容一阵"].update(['ballla01-cho-2021', 'banchpa01-orl-2023', 'wagnefr01-orl-2022'])
+extra_honors["总冠军"].update({"fraziwa01-nyk-1973", "cheekma01-phi-1983", "fishede01-lal-2001", "bowenbr01-sas-2005", "barneha02-gsw-2015"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
