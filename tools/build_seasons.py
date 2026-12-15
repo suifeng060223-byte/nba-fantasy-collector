@@ -523,6 +523,10 @@ Derek_Fisher 2001 LAL 2 - 74 82 78 84 82 80 52 87 clutch 关键远投
 Bruce_Bowen 2005 SAS 12 - 69 72 65 98 80 83 61 89 guard 侧翼封锁
 Harrison_Barnes 2015 GSW 40 - 85 81 67 82 83 86 78 87 cut 空切暴扣
 Rudy_Gay 2011 MEM 22 - 91 86 68 82 84 91 76 83 mid 干拔跳投
+Darrell_Armstrong 1999 ORL 10 - 80 81 87 86 62 95 59 78 run 板凳快攻
+Darren_Collison 2018 IND 2 - 79 87 88 77 62 91 52 94 deep 弧顶冷箭
+Jared_Dudley 2012 PHO 3 - 77 83 72 80 82 73 70 86 cut 底线空切
+Kenny_Anderson 1994 NJN 7 - 84 80 96 78 65 94 58 70 pass 突分妙传
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -607,6 +611,8 @@ extra_honors["篮板王"].update(['jordade01-lac-2014', 'rodmade01-chi-1997'])
 extra_honors["最佳新秀"].update(['ballla01-cho-2021', 'banchpa01-orl-2023'])
 extra_honors["最佳新秀阵容一阵"].update(['ballla01-cho-2021', 'banchpa01-orl-2023', 'wagnefr01-orl-2022'])
 extra_honors["总冠军"].update({"fraziwa01-nyk-1973", "cheekma01-phi-1983", "fishede01-lal-2001", "bowenbr01-sas-2005", "barneha02-gsw-2015"})
+extra_honors["最佳第六人"].add("armstda01-orl-1999")
+extra_honors["进步最快球员"]={"armstda01-orl-1999"}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
