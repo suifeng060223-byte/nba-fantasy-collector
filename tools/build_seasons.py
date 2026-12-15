@@ -571,6 +571,15 @@ Nick_Anderson 1995 ORL 25 - 86 83 76 82 82 84 68 90 deep 侧翼射手
 Rafer_Alston 2008 HOU 12 - 77 77 88 80 61 92 59 81 pass 变向分球
 Tom_Chambers 1990 PHO 24 - 96 88 69 69 85 85 81 65 drive 长驱暴扣
 Vlade_Divac 2001 SAC 21 - 84 79 89 84 90 61 84 35 pass 高位策应
+Jason_Collins 2003 NJN 35 - 72 57 59 84 93 58 75 30 guard 内线卡位
+Jerryd_Bayless 2016 MIL 19 - 77 83 78 68 69 86 55 90 deep 弧顶接投
+Jud_Buechler 1998 CHI 30 - 71 77 68 78 75 76 64 79 cut 底线切入
+Kelenna_Azubuike 2009 GSW 7 - 87 81 61 77 85 85 75 91 drive 强侧突破
+Keon_Clark 2002 TOR 7 - 86 63 58 90 74 80 86 26 guard 弱侧补防
+Thomas_Bryant 2020 WAS 13 - 90 77 64 74 88 72 87 83 post 篮下强打
+Yogi_Ferrell 2018 DAL 11 - 74 81 78 72 56 92 58 86 run 反击推进
+Zach_Collins 2023 SAS 23 - 85 80 79 79 87 69 83 79 pass 高位分球
+Antonio_Daniels 1999 SAS 33 - 79 71 80 73 76 87 52 59 drive 换手突进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -671,6 +680,7 @@ extra_honors["篮板王"].add("drumman01-det-2016")
 extra_honors.setdefault("最佳新秀阵容二阵",set()).add("dosunay01-chi-2022")
 extra_honors["最佳第六人"].add("crawfja01-lac-2014")
 extra_honors["抢断王"].add("blaylmo01-atl-1997")
+extra_honors["总冠军"].update({"buechju01-chi-1998","daniean01-sas-1999"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
