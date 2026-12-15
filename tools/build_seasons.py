@@ -268,6 +268,14 @@ Giannis_Antetokounmpo 2026 MIL 34 26 99 83 90 89 99 92 95 75 post 转轴强起
 Ja_Morant 2026 MEM 12 26 88 76 95 69 72 95 59 61 pass 腾空送球
 Tracy_McGrady 2010 HOU 3 10 71 78 74 64 74 65 60 62 mid 试探急停
 Tony_Parker 2015 SAS 9 15 89 91 88 72 68 90 47 89 pass 突分找空位
+Patrick_Ewing 1990 NYK 33 19 97 92 69 99 96 79 97 34 post 禁区翻身
+Reggie_Miller 2000 IND 31 22 80 95 77 75 64 85 54 97 clutch 决胜绕屏
+Penny_Hardaway 1995 ORL 1 14 96 86 95 83 81 97 70 81 drive 长步变向
+Grant_Hill 2000 DET 33 13 98 91 88 83 87 96 81 82 drive 侧翼撕裂
+Kyrie_Irving 2024 DAL 11 11 95 97 89 76 75 94 66 96 mid 换手急停
+Ben_Wallace 2003 DET 3 22 86 40 63 99 99 84 99 27 cut 空切补扣
+Chauncey_Billups 2006 DET 1 19 84 91 96 90 88 82 60 97 pass 高位指挥官
+Jaylen_Brown 2023 BOS 7 10 96 92 76 86 91 95 80 85 run 侧翼疾驰
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -328,6 +336,7 @@ extra_honors["得分王"].add("gervige01-sas-1979")
 extra_honors["助攻王"].add("stockjo01-uta-1992")
 extra_honors["抢断王"].add("stockjo01-uta-1992")
 extra_honors["助攻王"].add("youngtr01-atl-2025")
+extra_honors["篮板王"].add("wallabe01-det-2003")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
