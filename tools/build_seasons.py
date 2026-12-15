@@ -256,6 +256,10 @@ Pau_Gasol 2011 LAL 16 11 93 92 86 88 89 72 95 50 pass 高位分切
 Tony_Parker 2011 SAS 9 11 94 88 91 74 68 98 52 81 run 疾速推进
 Manu_Ginobili 2012 SAS 20 12 90 93 88 82 77 84 71 97 deep 左手追射
 Kawhi_Leonard 2020 LAC 2 - 95 98 83 97 93 87 86 91 mid 肘区急停
+Karl_Malone 1999 UTA 32 - 95 94 84 95 99 79 96 45 guard 强侧封堵
+George_Gervin 1979 SAS 44 - 99 96 73 71 68 97 72 64 run 飞身挑筐
+Scottie_Pippen 1992 CHI 33 - 96 88 91 98 88 97 86 62 cut 底线暴扣
+John_Stockton 1992 UTA 12 - 88 92 99 96 72 94 57 90 guard 贴身断球
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -311,6 +315,10 @@ extra_honors["得分王"].add("gilgesh01-okc-2025")
 extra_honors["助攻王"].update({"paulch01-lac-2014", "nashst01-pho-2005"})
 extra_honors["抢断王"].add("paulch01-lac-2014")
 extra_honors["篮板王"]={"malonmo01-phi-1985"}
+extra_honors["总冠军"].add("pippesc01-chi-1992")
+extra_honors["得分王"].add("gervige01-sas-1979")
+extra_honors["助攻王"].add("stockjo01-uta-1992")
+extra_honors["抢断王"].add("stockjo01-uta-1992")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
