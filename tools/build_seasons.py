@@ -589,6 +589,15 @@ Seth_Curry 2021 PHI 31 - 79 90 76 64 59 80 52 96 deep 绕掩护远投
 Shareef_Abdur-Rahim 2002 ATL 3 - 92 86 77 79 86 82 90 69 mid 肘区单打
 Shawn_Bradley 2001 DAL 44 - 79 70 54 94 72 49 80 30 guard 高位封盖
 Speedy_Claxton 2003 SAS 10 - 78 74 82 80 57 96 55 34 run 快攻推进
+Maurice_Evans 2009 ATL 1 - 80 78 62 79 84 80 67 83 cut 弱侧切入
+Ryan_Bowen 2005 HOU 40 - 71 63 64 81 73 75 67 47 guard 协防干扰
+Amir_Coffey 2022 LAC 7 - 81 79 70 75 73 82 62 84 drive 左手突破
+Brian_Cardinal 2011 DAL 35 - 65 75 72 74 82 58 65 84 deep 底角接投
+Calvin_Booth 2001 DAL 52 - 78 70 54 87 75 65 78 28 guard 禁区封盖
+Daequan_Cook 2009 MIA 14 - 72 80 60 69 68 82 60 86 deep 外线速射
+Elden_Campbell 2004 DET 41 - 80 69 57 82 88 57 76 28 post 低位转身
+Facundo_Campazzo 2021 DEN 7 - 70 74 90 81 62 88 51 77 pass 突分调度
+Greg_Anthony 1999 POR 50 - 74 77 82 83 70 87 54 82 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -691,6 +700,8 @@ extra_honors["最佳第六人"].add("crawfja01-lac-2014")
 extra_honors["抢断王"].add("blaylmo01-atl-1997")
 extra_honors["总冠军"].update({"buechju01-chi-1998","daniean01-sas-1999"})
 extra_honors["总冠军"].update({"edwarja01-det-1990","beaubro01-dal-2011","claxtsp01-sas-2003"})
+extra_honors["总冠军"].update({"cardibr01-dal-2011","campbel01-det-2004"})
+extra_honors["三分球大赛冠军"]={"cookda02-mia-2009"}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
