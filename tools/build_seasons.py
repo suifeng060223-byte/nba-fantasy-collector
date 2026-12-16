@@ -598,6 +598,15 @@ Daequan_Cook 2009 MIA 14 - 72 80 60 69 68 82 60 86 deep 外线速射
 Elden_Campbell 2004 DET 41 - 80 69 57 82 88 57 76 28 post 低位转身
 Facundo_Campazzo 2021 DEN 7 - 70 74 90 81 62 88 51 77 pass 突分调度
 Greg_Anthony 1999 POR 50 - 74 77 82 83 70 87 54 82 run 快攻推进
+Marquese_Chriss 2020 GSW 32 - 87 64 70 79 80 80 84 39 cut 顺下空接
+Stacey_Augmon 1995 ATL 2 - 87 69 70 90 76 88 73 32 run 反击长驱
+Terrell_Brandon 1996 CLE 1 - 84 91 92 86 62 91 61 83 mid 急停跳投
+Thanasis_Antetokounmpo 2021 MIL 43 - 83 57 62 80 85 87 72 48 drive 强侧突破
+Travis_Best 2000 IND 4 - 79 80 84 78 74 90 52 75 pass 突分串联
+Aron_Baynes 2014 SAS 16 - 78 66 58 79 93 60 82 27 guard 禁区协防
+Bryn_Forbes 2021 MIL 7 - 73 86 63 59 60 80 52 95 deep 绕掩护接投
+Dale_Davis 2000 IND 32 - 88 57 59 87 95 70 96 25 post 篮下强打
+Dorian_Finney-Smith 2022 DAL 10 - 79 77 65 89 80 81 75 87 deep 底角投射
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -702,6 +711,7 @@ extra_honors["总冠军"].update({"buechju01-chi-1998","daniean01-sas-1999"})
 extra_honors["总冠军"].update({"edwarja01-det-1990","beaubro01-dal-2011","claxtsp01-sas-2003"})
 extra_honors["总冠军"].update({"cardibr01-dal-2011","campbel01-det-2004"})
 extra_honors["三分球大赛冠军"]={"cookda02-mia-2009"}
+extra_honors["总冠军"].update({"antetth01-mil-2021","baynear01-sas-2014","forbebr01-mil-2021"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
