@@ -616,6 +616,15 @@ Markelle_Fultz 2023 ORL 20 - 87 82 88 81 76 89 66 65 pass 突分调度
 Miles_Bridges 2022 CHO 0 - 93 81 76 77 88 90 82 76 drive 强突暴扣
 Troy_Brown_Jr. 2023 LAL 7 - 76 76 67 79 73 79 71 84 deep 底角三分
 Wilson_Chandler 2017 DEN 21 - 84 82 71 79 84 81 79 78 mid 侧翼急停
+LaPhonso_Ellis 1994 DEN 20 - 86 76 64 84 85 81 87 37 post 低位强打
+Al-Farouq_Aminu 2019 POR 8 - 78 71 66 88 81 80 84 78 guard 侧翼协防
+Daniel_Ewing 2006 LAC 3 - 73 72 75 75 66 85 53 61 drive 变向切入
+DeSagana_Diop 2006 DAL 7 - 73 43 52 90 95 61 87 25 guard 护筐封盖
+Deyonta_Davis 2017 MEM 23 - 81 54 47 77 78 74 80 25 cut 顺下接应
+Elijah_Bryant 2021 MIL 3 - 78 74 71 73 77 79 65 68 pass 突分调度
+Jeremy_Evans 2012 UTA 40 - 90 55 51 75 67 88 75 26 run 快攻暴扣
+Jevon_Carter 2023 MIL 5 - 72 83 76 85 72 86 52 91 deep 弧顶接投
+Josh_Boone 2008 NJN 2 - 84 48 53 77 85 71 86 25 post 禁区强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -722,6 +731,8 @@ extra_honors["总冠军"].update({"cardibr01-dal-2011","campbel01-det-2004"})
 extra_honors["三分球大赛冠军"]={"cookda02-mia-2009"}
 extra_honors["总冠军"].update({"antetth01-mil-2021","baynear01-sas-2014","forbebr01-mil-2021"})
 extra_honors["总冠军"].add("brownde02-sas-2005")
+extra_honors["总冠军"].add("bryanel01-mil-2021")
+extra_honors.setdefault("扣篮大赛冠军",set()).add("evansje01-uta-2012")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
