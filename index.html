@@ -1257,6 +1257,7 @@ function drawTestCard(){
  return {id:p[0],uid:Date.now()+Math.random(),rarity:rarityByOVR(p[3]),acquired:Date.now(),level:0};
 }
 function pull(n,kind){
+ if(activeDoor || document.getElementById('reveal').classList.contains('show'))return;
  if(!['coin','gem','ten'].includes(kind)||n!==(kind==='ten'?10:1))return;
  const got=[];
  for(let i=0;i<n;i++){
@@ -1272,35 +1273,67 @@ const doorThemes={
  '殿堂':{intro:'✧ HALL OF FAME · 荣耀殿堂',final:'✧ 殿堂降临 ✧',beat:950,hold:2050,sparks:0},
  GOAT:{intro:'◆ GOAT · ICE DIAMOND ◆',final:'◆ GOAT · 巅峰加冕 ◆',beat:1150,hold:2600,sparks:36}
 };
-let doorTimer=null,doorResolve=null;
-function waitDoor(ms){return new Promise(resolve=>{doorTimer=setTimeout(resolve,ms)})}
-async function startDoorReveal(c){
+// Each opening owns its own timers. Finishing (skip, timeout, error or normal)
+// cancels pending waits and renders results exactly once.
+let activeDoor=null;
+function waitDoor(session,ms){
+ return new Promise(resolve=>{
+  if(session.done){resolve(false);return;}
+  session.resume=resolve;
+  session.timer=setTimeout(()=>{
+   session.timer=null;session.resume=null;resolve(!session.done);
+  },ms);
+ });
+}
+function finishDoor(session){
+ if(!session||session.done)return;
+ session.done=true;
+ clearTimeout(session.timer);clearTimeout(session.watchdog);
+ const resume=session.resume;
+ session.timer=null;session.resume=null;
+ if(resume)resume(false);
+ if(activeDoor!==session)return;
+ activeDoor=null;
+ document.getElementById('doorStage').classList.remove('show');
+ session.render();
+}
+async function startDoorReveal(c,session){
  let p=player(c.id),stage=document.getElementById('doorStage'),frame=document.getElementById('doorFrame'),step=document.getElementById('doorStep'),hero=document.getElementById('doorPlayer');
- // 先清空球员卡：开门和属性公布阶段绝不提前露出球员照片。
+ const goat=c.rarity==='GOAT',theme=doorThemes[c.rarity];
+ if(!p||!theme)return;
  hero.innerHTML='';hero.classList.remove('show-player');stage.classList.add('show');frame.classList.remove('open','revealed');
- const goat=c.rarity==='GOAT';
- const theme=doorThemes[c.rarity];
  stage.dataset.tier=c.rarity;
- frame.querySelector('.door-sparks').innerHTML=Array.from({length:theme.sparks},(_,i)=>
-  `<i style="--angle:${360*i/theme.sparks}deg;--delay:${(i*7%13)*.04}s"></i>`).join('');
+ const compact=window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+ const sparks=compact?Math.min(theme.sparks,12):theme.sparks;
+ frame.querySelector('.door-sparks').innerHTML=Array.from({length:sparks},(_,i)=>
+  `<i style="--angle:${360*i/sparks}deg;--delay:${(i*7%13)*.04}s"></i>`).join('');
  stage.classList.toggle('goat',goat);
  if(goat)stage.dataset.goat=p[1];else delete stage.dataset.goat;
  const kicker=stage.querySelector('.door-kicker');
  kicker.textContent=theme.intro;
  step.hidden=false;
  step.innerHTML=`<small>PLAYER DISCOVERED</small>${c.rarity} 球员即将登场`;
- await waitDoor(550);frame.classList.add('open');await waitDoor(1050);
- step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;await waitDoor(theme.beat);
- step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;await waitDoor(theme.beat);
- step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;await waitDoor(theme.beat+200);
- // 最后一步才展示完整球员卡与照片。
+ if(!await waitDoor(session,550))return;
+ frame.classList.add('open');
+ if(!await waitDoor(session,1050))return;
+ step.innerHTML=`<small>POSITION</small>位置 · ${p[2]}`;
+ if(!await waitDoor(session,theme.beat))return;
+ step.innerHTML=`<small>OVERALL</small>综合评分 ${getOVR(c)}`;
+ if(!await waitDoor(session,theme.beat))return;
+ step.innerHTML=`<small>TEAM</small>球队 · ${p[1]}`;
+ if(!await waitDoor(session,theme.beat+200))return;
  hero.innerHTML=cardHTML(c);hero.classList.add('show-player');
  step.hidden=true;frame.classList.add('revealed');
  kicker.textContent=theme.final;
- await waitDoor(theme.hold);stage.classList.remove('show');
+ await waitDoor(session,theme.hold);
 }
-function skipDoorReveal(){if(doorTimer){clearTimeout(doorTimer);doorTimer=null;}document.getElementById('doorStage').classList.remove('show');if(doorResolve){doorResolve();doorResolve=null;}}
+function skipDoorReveal(){finishDoor(activeDoor);}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&activeDoor)finishDoor(activeDoor);
+});
 function showReveal(got){
+ if(activeDoor)finishDoor(activeDoor);
+ if(!got.length)return;
  const star=got.reduce((best,c)=>getOVR(c)>getOVR(best)?c:best);
  const high=RANK[star.rarity]>=4;
  document.getElementById('revealTitle').textContent=doorThemes[star.rarity]?.final||'新球员加入';
@@ -1311,10 +1344,14 @@ function showReveal(got){
   if(got.length===1){let c=got[0],p=player(c.id);wrap.innerHTML=`<div class="reveal-card">${cardHTML(c)}</div><div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(c)}</span><span>球队：${p[1]}</span></div>`}
   else{wrap.innerHTML=`<div class="grid">${got.map(c=>cardHTML(c)).join('')}</div>`;if(high){let p=player(star.id);wrap.innerHTML+=`<div class="reveal-stats"><span>位置：${p[2]}</span><span>最高数据：综合评分 ${getOVR(star)}</span><span>球队：${p[1]}</span></div>`}}
  };
- if(high){doorResolve=()=>{doorResolve=null;renderCards()};startDoorReveal(star).then(()=>{if(doorResolve){doorResolve();doorResolve=null}else renderCards()})}
- else renderCards();
+ if(high){
+  const session={done:false,timer:null,resume:null,watchdog:null,render:renderCards};
+  activeDoor=session;
+  session.watchdog=setTimeout(()=>finishDoor(session),12000);
+  startDoorReveal(star,session).catch(err=>console.warn('Door animation failed; showing cards',err)).finally(()=>finishDoor(session));
+ }else renderCards();
 }
-function closeReveal(){document.getElementById('reveal').classList.remove('show')}
+function closeReveal(){if(activeDoor)finishDoor(activeDoor);document.getElementById('reveal').classList.remove('show')}
 function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='album')Album.render();if(id==='matches')Matches.render();if(id==='collection')renderCollection('全部');if(id==='lineup')renderLineup();if(id==='tasks')renderTasks();if(id==='market')renderMarket();if(id==='arena')renderArena();if(id==='club')renderClub();window.scrollTo({top:0,behavior:'smooth'})}
 
 function closeDetail(){document.getElementById('detail').classList.remove('show')}
