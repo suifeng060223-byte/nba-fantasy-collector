@@ -625,6 +625,15 @@ Elijah_Bryant 2021 MIL 3 - 78 74 71 73 77 79 65 68 pass 突分调度
 Jeremy_Evans 2012 UTA 40 - 90 55 51 75 67 88 75 26 run 快攻暴扣
 Jevon_Carter 2023 MIL 5 - 72 83 76 85 72 86 52 91 deep 弧顶接投
 Josh_Boone 2008 NJN 2 - 84 48 53 77 85 71 86 25 post 禁区强攻
+José_Calderón 2009 TOR 8 - 75 86 94 69 88 80 54 88 pass 挡拆分球
+D.J._Augustin 2011 CHA 14 - 75 80 86 67 84 89 51 81 drive 变速突破
+Earl_Boykins 2006 DEN 11 - 77 85 79 65 82 94 38 78 run 快攻急停
+Francisco_García 2009 SAC 32 - 76 81 72 81 82 78 66 84 deep 底角远投
+Darrell_Arthur 2011 MEM 00 - 82 78 56 83 82 78 76 33 cut 中路顺下
+Quincy_Acy 2015 NYK 4 - 80 66 58 82 80 74 84 65 post 低位强攻
+Hamidou_Diallo 2022 DET 6 - 88 69 63 78 79 91 74 55 run 快下暴扣
+Kessler_Edwards 2022 BRK 14 - 74 74 54 80 77 78 71 79 guard 侧翼补防
+Gabriel_Deck 2021 OKC 6 - 81 71 74 76 76 75 78 42 post 背身终结
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -714,7 +723,7 @@ extra_honors["进步最快球员"]={"armstda01-orl-1999"}
 extra_honors["总冠军"].add("fryech01-cle-2016")
 extra_honors["进步最快球员"].add("anderry01-orl-2012")
 extra_honors["总冠军"].update("ezelife01-gsw-2015 clarkia01-gsw-2017 belljo01-gsw-2018 cookqu01-lal-2020 barrybr01-sas-2005".split())
-teams.update(WAS="奇才")
+teams.update(CHA="山猫",WAS="奇才")
 extra_honors["总冠军"].add("caldwke01-den-2023")
 extra_honors["最佳新秀"].add("barnesc01-tor-2022")
 extra_honors["最佳新秀阵容一阵"].add("barnesc01-tor-2022")
@@ -739,6 +748,7 @@ def rows(name):
         for r in csv.DictReader(io.TextIOWrapper(reader,encoding='utf-8-sig')):
             if r.get('lg','NBA')=='NBA' and int(r['season'])<=2026:
                 yield r
+import unicodedata
 def key(r):
     return r["player"].replace("Amar’e","Amare").replace("Amar'e","Amare").replace("Stojaković","Stojakovic").replace("Anfernee Hardaway","Penny Hardaway").replace("Ginóbili","Ginobili").replace("De'Aaron","DeAaron").replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
@@ -777,8 +787,8 @@ for row in spec.strip().splitlines():
     if n=="LeBron_James" and y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
     print(n,y,r['pos'],alt,awards,per['pts'])
-    cards.append(dict(cardId=cid,playerId=''.join(c for c in name.lower() if c.isalpha()),name=name,
-        season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=int(jersey),positions=[r['pos']]+alt,
+    cards.append(dict(cardId=cid,playerId=''.join(c for c in unicodedata.normalize('NFD',name.lower()) if c.isalpha()),name=name,
+        season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=jersey if jersey=="00" else int(jersey),positions=[r['pos']]+alt,
         perGame=per,games=int(r['g']),honors=awards,attributes=dict(zip('finish shot pass def strength speed boards three'.split(),map(int,rest[:8]))),
         trigger=rest[8],trait=rest[9],imageId=image_id,
         source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))

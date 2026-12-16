@@ -30,4 +30,4 @@ try{
   assert(v.trigger==='guard'?margin<0:margin>0,v.imageId);
  }
 }finally{Math.random=original}
-console.log('PASS 617 season traits changed results in the expected direction, 617,000 paired possessions');
+console.log('PASS 626 season traits changed results in the expected direction, 626,000 paired possessions');
