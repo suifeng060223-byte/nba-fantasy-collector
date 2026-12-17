@@ -687,6 +687,10 @@ Bonzie_Colson 2019 MIL 50 - 76 68 55 76 72 71 83 62 post 禁区补篮
 Kyle_Alexander 2020 MIA 17 - 77 55 50 76 70 74 78 32 cut 顺下接应
 Amida_Brimah 2021 IND 37 - 76 48 49 84 70 69 77 25 guard 禁区封盖
 Bryce_Dejean-Jones 2016 NOP 31 - 78 74 64 75 77 83 65 78 deep 侧翼接投
+Paul_Arizin 1962 PHW 11 - 86 91 68 74 88 80 76 65 cut 无球切入
+Dave_Cowens 1973 BOS 18 - 89 82 77 92 96 83 97 36 run 快攻推进
+Dave_DeBusschere 1973 NYK 22 - 82 85 74 96 89 77 91 60 guard 强侧协防
+Walt_Bellamy 1971 ATL 8 - 89 68 65 84 89 74 91 25 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -797,6 +801,8 @@ extra_honors["总冠军"].add("bryanel01-mil-2021")
 extra_honors.setdefault("扣篮大赛冠军",set()).add("evansje01-uta-2012")
 extra_honors["最佳新秀阵容二阵"].add("brookma01-njn-2012")
 extra_honors["总冠军"].add("chiozch01-gsw-2022")
+extra_honors["总冠军"].add("debusda01-nyk-1973")
+extra_honors.setdefault("全明星赛 MVP",set()).add("cowenda01-bos-1973")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
