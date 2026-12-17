@@ -724,6 +724,10 @@ Morris_Almond 2009 UTA 22 - 76 79 57 69 74 78 58 67 cut 底线切入
 Ronald_Dupree 2004 CHI 20 - 79 69 62 75 77 84 72 52 run 快攻终结
 Paul_Davis 2007 LAC 40 - 75 72 56 73 72 62 80 27 post 低位强攻
 Marcus_Banks 2008 MIA 5 - 80 76 76 82 77 90 51 81 drive 变向突破
+Primož_Brezec 2006 CHA 7 - 82 78 58 71 80 62 79 27 post 低位强攻
+Chris_Douglas-Roberts 2011 MIL 17 - 80 75 62 74 76 82 59 64 drive 变向突破
+Gustavo_Ayón 2012 NOH 15 - 81 68 73 83 79 71 84 25 cut 顺下接应
+Enes_Freedom 2016 OKC 11 - 88 77 56 66 83 69 93 59 post 禁区补篮
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
