@@ -683,6 +683,10 @@ Jack_Cooley 2018 SAC 45 - 80 57 51 75 72 60 88 25 post 禁区补篮
 Derrick_Brown 2012 CHA 4 - 82 69 61 76 80 84 71 49 cut 底线切入
 David_Andersen 2010 HOU 13 - 75 82 64 70 76 65 75 76 deep 外弹远投
 Matt_Costello 2018 SAS 10 - 74 58 56 79 70 65 82 31 guard 禁区协防
+Bonzie_Colson 2019 MIL 50 - 76 68 55 76 72 71 83 62 post 禁区补篮
+Kyle_Alexander 2020 MIA 17 - 77 55 50 76 70 74 78 32 cut 顺下接应
+Amida_Brimah 2021 IND 37 - 76 48 49 84 70 69 77 25 guard 禁区封盖
+Bryce_Dejean-Jones 2016 NOP 31 - 78 74 64 75 77 83 65 78 deep 侧翼接投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
