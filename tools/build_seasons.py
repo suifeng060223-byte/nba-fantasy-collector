@@ -695,6 +695,10 @@ Don_Chaney 1974 BOS 12 - 76 72 75 92 84 82 70 51 guard 外线封锁
 Tom_Boerwinkle 1971 CHI 18 - 75 66 84 82 85 57 95 25 pass 高位策应
 Alvan_Adams 1977 PHO 33 - 85 83 85 82 87 79 82 44 cut 中路空切
 Dick_Barnett 1970 NYK 12 - 80 88 71 78 85 81 55 61 drive 变向急停
+Wayne_Embry 1963 CIN 15 - 88 69 65 82 89 65 92 25 post 低位强攻
+Bob_Boozer 1968 CHI 19 - 84 85 64 76 88 77 86 49 cut 底线切入
+Jerry_Chambers 1967 LAL 40 - 74 75 58 71 72 81 65 51 run 快攻终结
+Carlos_Clark 1984 BOS 40 - 72 68 62 82 75 81 58 45 guard 外线紧逼
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -808,6 +812,7 @@ extra_honors["总冠军"].add("chiozch01-gsw-2022")
 extra_honors["总冠军"].add("debusda01-nyk-1973")
 extra_honors.setdefault("全明星赛 MVP",set()).add("cowenda01-bos-1973")
 extra_honors["总冠军"].update({"chanedo01-bos-1974","barnedi01-nyk-1970"})
+extra_honors["总冠军"].add("clarkca01-bos-1984")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
