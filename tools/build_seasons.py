@@ -699,6 +699,15 @@ Wayne_Embry 1963 CIN 15 - 88 69 65 82 89 65 92 25 post 低位强攻
 Bob_Boozer 1968 CHI 19 - 84 85 64 76 88 77 86 49 cut 底线切入
 Jerry_Chambers 1967 LAL 40 - 74 75 58 71 72 81 65 51 run 快攻终结
 Carlos_Clark 1984 BOS 40 - 72 68 62 82 75 81 58 45 guard 外线紧逼
+Dee_Brown 1991 BOS 7 - 86 78 76 80 82 94 53 63 run 快攻暴扣
+Keith_Erickson 1972 LAL 24 - 76 78 76 80 72 76 72 56 cut 底线切入
+Larry_Costello 1967 PHI 21 - 73 81 86 78 76 75 53 52 pass 组织分球
+Michael_Gbinije 2017 DET 9 - 71 66 64 76 72 77 58 61 guard 侧翼协防
+Ron_Bonham 1965 BOS 21 - 74 80 57 67 72 73 63 62 cut 空切接应
+M.L._Carr 1981 BOS 30 - 76 73 69 86 79 82 68 58 guard 强侧封锁
+Dana_Barros 1991 SEA 11 - 75 82 77 70 80 87 42 90 deep 外线急投
+Charles_Bradley 1983 BOS 35 - 76 69 63 74 73 84 59 47 drive 变向切入
+Bill_Buntin 1966 DET 17 - 78 64 55 75 74 65 82 25 post 禁区补篮
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -813,6 +822,9 @@ extra_honors["总冠军"].add("debusda01-nyk-1973")
 extra_honors.setdefault("全明星赛 MVP",set()).add("cowenda01-bos-1973")
 extra_honors["总冠军"].update({"chanedo01-bos-1974","barnedi01-nyk-1970"})
 extra_honors["总冠军"].add("clarkca01-bos-1984")
+extra_honors["总冠军"].update({"erickke01-lal-1972","costela01-phi-1967","bonharo01-bos-1965","carrml01-bos-1981"})
+extra_honors["最佳新秀阵容一阵"].add("brownde01-bos-1991")
+extra_honors["扣篮大赛冠军"].add("brownde01-bos-1991")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
