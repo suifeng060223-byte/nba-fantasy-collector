@@ -679,6 +679,10 @@ Keljin_Blevins 2022 POR 21 - 72 68 58 74 72 77 62 69 cut 空切攻筐
 Devin_Ebanks 2012 LAL 3 - 76 69 58 78 74 81 71 53 run 快下终结
 Melvin_Frazier 2020 ORL 35 - 76 67 56 80 73 85 62 65 guard 外线封锁
 Michael_Frazier 2020 HOU 21 - 70 74 61 73 72 77 55 77 deep 底角远投
+Jack_Cooley 2018 SAC 45 - 80 57 51 75 72 60 88 25 post 禁区补篮
+Derrick_Brown 2012 CHA 4 - 82 69 61 76 80 84 71 49 cut 底线切入
+David_Andersen 2010 HOU 13 - 75 82 64 70 76 65 75 76 deep 外弹远投
+Matt_Costello 2018 SAS 10 - 74 58 56 79 70 65 82 31 guard 禁区协防
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
