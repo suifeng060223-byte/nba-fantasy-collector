@@ -652,6 +652,15 @@ James_Anderson 2014 PHI 9 - 77 76 69 74 83 79 68 76 deep 侧翼远投
 MarShon_Brooks 2012 NJN 9 - 82 82 73 68 81 85 65 72 drive 变向突破
 Gary_Forbes 2011 DEN 0 - 78 73 64 74 78 77 71 72 cut 底线切入
 Diante_Garrett 2014 UTA 8 - 70 74 81 76 79 84 53 79 pass 挡拆分球
+Dalano_Banton 2022 TOR 45 - 77 65 76 75 74 86 66 54 run 长驱快攻
+Jose_Alvarado 2022 NOP 15 - 74 73 80 87 81 88 47 72 guard 后场抢断
+Josh_Christopher 2022 HOU 9 - 82 74 69 75 77 86 58 69 drive 强突攻筐
+James_Bouknight 2022 CHO 5 - 79 74 64 67 72 85 56 76 cut 空切终结
+Dragan_Bender 2018 PHO 35 - 72 68 67 76 80 68 75 80 deep 外弹远投
+Cristiano_Felício 2017 CHI 6 - 82 59 53 75 78 68 87 25 post 禁区补篮
+Carsen_Edwards 2020 BOS 4 - 72 76 66 69 74 87 45 78 deep 急停远投
+Jacob_Evans 2019 GSW 10 - 72 70 68 77 72 78 62 64 guard 侧翼协防
+Kadeem_Allen 2019 NYK 0 - 78 76 81 80 76 81 55 80 pass 突分调度
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
