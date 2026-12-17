@@ -756,6 +756,10 @@ Corey_Crowder 1992 UTA 15 - 75 73 61 73 77 74 68 78 cut 空切接应
 Lionel_Chalmers 2005 LAC 0 - 70 69 76 72 63 84 45 66 drive 持球突破
 Willie_Anderson 1989 SAS 40 - 85 81 79 78 76 86 68 41 run 快攻推进
 Vince_Edwards 2019 HOU 12 - 68 72 62 71 74 73 67 75 deep 外线接投
+Mike_Bantom 1981 IND 42 - 81 76 70 80 78 76 79 26 cut 空切接应
+Larry_Drew 1983 KCK 22 - 83 83 89 76 61 88 49 39 drive 持球突破
+Jeff_Cook 1981 PHO 45 - 76 71 67 79 78 70 80 28 run 快攻推进
+Tom_Burleson 1975 SEA 16 - 77 66 57 82 79 57 83 18 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -879,6 +883,8 @@ teams.update(VAN="温哥华灰熊")
 extra_honors["总冠军"].add("gazean01-sas-1999")
 extra_honors["总冠军"].add("boothke01-chi-1998")
 extra_honors["最佳新秀阵容一阵"].add("anderwi01-sas-1989")
+teams.update(KCK="堪萨斯城国王")
+extra_honors["最佳新秀阵容一阵"].add("burleto01-sea-1975")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
