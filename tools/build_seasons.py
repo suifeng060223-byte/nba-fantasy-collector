@@ -736,6 +736,10 @@ Charlie_Bell 2007 MIL 42 - 78 80 79 79 67 84 54 81 drive 持球突破
 Michael_Cage 1990 SEA 44 - 82 62 61 83 90 68 94 20 post 篮下强攻
 Kenny_Gattison 1991 CHH 33 - 81 70 63 78 84 71 83 25 cut 顺下接应
 Andrew_Gaze 1999 SAS 10 - 67 79 73 65 65 67 49 76 run 快攻接应
+Quincy_Douby 2007 SAC 8 - 74 76 67 71 59 85 41 73 drive 持球突破
+Maurice_Ager 2007 DAL 13 - 78 71 58 70 72 86 51 70 run 快攻终结
+Victor_Claver 2013 POR 18 - 76 70 69 79 76 76 72 69 cut 空切接应
+Keith_Booth 1998 CHI 22 - 75 63 59 73 80 73 74 33 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -857,6 +861,7 @@ extra_honors["总冠军"].add("bridgbi01-gsw-1975")
 extra_honors["最佳新秀阵容一阵"].add("drewjo01-atl-1975")
 teams.update(VAN="温哥华灰熊")
 extra_honors["总冠军"].add("gazean01-sas-1999")
+extra_honors["总冠军"].add("boothke01-chi-1998")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
