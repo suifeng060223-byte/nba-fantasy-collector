@@ -634,6 +634,15 @@ Quincy_Acy 2015 NYK 4 - 80 66 58 82 80 74 84 65 post 低位强攻
 Hamidou_Diallo 2022 DET 6 - 88 69 63 78 79 91 74 55 run 快下暴扣
 Kessler_Edwards 2022 BRK 14 - 74 74 54 80 77 78 71 79 guard 侧翼补防
 Gabriel_Deck 2021 OKC 6 - 81 71 74 76 76 75 78 42 post 背身终结
+Goran_Dragić 2018 MIA 7 - 87 84 86 73 88 87 59 81 drive 左手变速突破
+Wayne_Ellington 2018 MIA 2 - 70 82 63 73 84 80 55 91 deep 绕掩护远投
+Will_Bynum 2010 DET 12 - 84 75 81 71 80 92 48 61 run 快攻推进
+Tacko_Fall 2021 BOS 99 - 82 44 42 82 72 42 85 25 guard 禁区封盖
+Tim_Frazier 2017 NOP 2 - 72 73 87 72 80 86 55 69 pass 挡拆分球
+Tyler_Dorsey 2018 ATL 2 - 74 76 65 69 76 82 57 80 deep 侧翼接投
+Usman_Garuba 2023 HOU 16 - 76 58 64 84 75 74 86 67 guard 换防协防
+Carlos_Arroyo 2007 ORL 30 - 75 80 84 69 80 81 47 66 pass 突破分球
+Jordan_Adams 2015 MEM 3 - 79 75 62 78 73 76 64 72 cut 空切抢点
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
