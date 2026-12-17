@@ -670,6 +670,15 @@ Zylan_Cheatham 2020 NOP 45 - 79 59 65 76 73 82 76 38 cut 空切攻筐
 Milton_Doyle 2018 BRK 14 - 72 71 74 72 73 83 53 65 drive 变向突破
 Antonius_Cleveland 2020 DAL 3 - 75 63 56 81 73 84 62 57 guard 侧翼协防
 Jabari_Brown 2015 LAL 15 - 79 77 65 67 76 80 54 82 deep 侧翼远投
+Chris_Chiozza 2022 GSW 2 - 68 70 82 73 75 88 44 68 pass 挡拆分球
+Devon_Dotson 2021 CHI 3 - 74 70 75 75 72 89 49 62 run 快攻推进
+Devontae_Cacok 2021 LAL 12 - 81 50 52 78 74 74 85 25 cut 顺下接应
+Jabari_Bird 2018 BOS 26 - 78 71 60 75 72 83 61 66 drive 变向突破
+Charles_Cooke 2018 NOP 4 - 72 68 61 76 73 80 60 65 guard 侧翼协防
+Keljin_Blevins 2022 POR 21 - 72 68 58 74 72 77 62 69 cut 空切攻筐
+Devin_Ebanks 2012 LAL 3 - 76 69 58 78 74 81 71 53 run 快下终结
+Melvin_Frazier 2020 ORL 35 - 76 67 56 80 73 85 62 65 guard 外线封锁
+Michael_Frazier 2020 HOU 21 - 70 74 61 73 72 77 55 77 deep 底角远投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -779,6 +788,7 @@ extra_honors["总冠军"].add("brownde02-sas-2005")
 extra_honors["总冠军"].add("bryanel01-mil-2021")
 extra_honors.setdefault("扣篮大赛冠军",set()).add("evansje01-uta-2012")
 extra_honors["最佳新秀阵容二阵"].add("brookma01-njn-2012")
+extra_honors["总冠军"].add("chiozch01-gsw-2022")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:

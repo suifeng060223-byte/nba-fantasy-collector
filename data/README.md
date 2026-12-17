@@ -6,12 +6,12 @@ history.js 记录 1443 个可唯一匹配的姓名。使用 [NBA ABA BAA Stats](
 
 ## V4.8 赛季卡
 
-`seasons.js` 包含 251 人共 662 个版本。调用 `python tools/build_seasons.py <NBA-ABA-BAA-Stats.zip>` 可从上面的 NBA ABA BAA Stats 档案重建。按姓名、赛季结束年、球队三者同时匹配 Player Per Game，记录该队常规赛场次、年龄、主位和六项场均统计。2020–21 年罗斯只使用纽约的 35 场数据。来源列附数据集球员键和球队代码。球队变化按当年名称记录。
+`seasons.js` 包含 260 人共 671 个版本。调用 `python tools/build_seasons.py <NBA-ABA-BAA-Stats.zip>` 可从上面的 NBA ABA BAA Stats 档案重建。按姓名、赛季结束年、球队三者同时匹配 Player Per Game，记录该队常规赛场次、年龄、主位和六项场均统计。2020–21 年罗斯只使用纽约的 35 场数据。来源列附数据集球员键和球队代码。球队变化按当年名称记录。
 
 - 备选位置参考 Player Play By Play 的位置时间估算，通常采用至少 12% 的位置。无记录时不自动继承整个生涯的位置。2019–20 湖人詹姆斯采用 PG / SF，SF 为阵容角色判断。备选位置均属于游戏设定。
 - 当季最佳阵容、防守阵容、全明星、常规赛 MVP 和年度最佳防守球员来自 End of Season Teams、All-Star Selections、Player Award Shares。号码、冠军、总决赛 MVP 和单项王按历史记录人工整理，仍待独立复核。未收录不表示未获奖。
 - 八项能力均由开发者结合生涯特点与数据设定，没有官方评分授权或逐项核实。OVR 保留原卡等级，场均统计与能力值分开。原始存档 id 作为稳定 cardId 保留，旧编号不再用作展示名。旧版无可靠对应赛季时显示「赛季待核」与序号。
-- 当前 662 幅为 AI 生成的静态球员插画，源图保存在 tools/atlas，由 tools/pixel-art.cjs 按赛季拆分打包。公开发布前仍需复核姓名、形象与素材使用权。
+- 当前 671 幅为 AI 生成的静态球员插画，源图保存在 tools/atlas，由 tools/pixel-art.cjs 按赛季拆分打包。公开发布前仍需复核姓名、形象与素材使用权。
 
 后续卡面沿用已确认的写实像素近景，参考 tools/atlas。每个赛季独立构图，核对发型、面部、身材、号码、球衣、持球手与视线。避免同脸套模、镜像、换色或仅替换背景。新增图集需按图中顺序显式登记 imageId，保持与存档编号解耦。
 
