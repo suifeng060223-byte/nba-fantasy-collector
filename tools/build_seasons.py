@@ -752,6 +752,10 @@ Terry_Dehere 1994 LAC 24 - 74 77 76 70 64 81 48 72 mid 急停跳投
 Bimbo_Coles 1993 MIA 12 - 76 74 82 80 69 86 54 67 run 快攻推进
 Antonis_Fotsis 2002 MEM 6 - 78 76 64 73 74 73 76 78 cut 空切接应
 Tony_Bennett 1993 CHH 25 - 68 77 79 71 61 77 44 83 deep 外线接投
+Corey_Crowder 1992 UTA 15 - 75 73 61 73 77 74 68 78 cut 空切接应
+Lionel_Chalmers 2005 LAC 0 - 70 69 76 72 63 84 45 66 drive 持球突破
+Willie_Anderson 1989 SAS 40 - 85 81 79 78 76 86 68 41 run 快攻推进
+Vince_Edwards 2019 HOU 12 - 68 72 62 71 74 73 67 75 deep 外线接投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -874,6 +878,7 @@ extra_honors["最佳新秀阵容一阵"].add("drewjo01-atl-1975")
 teams.update(VAN="温哥华灰熊")
 extra_honors["总冠军"].add("gazean01-sas-1999")
 extra_honors["总冠军"].add("boothke01-chi-1998")
+extra_honors["最佳新秀阵容一阵"].add("anderwi01-sas-1989")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
