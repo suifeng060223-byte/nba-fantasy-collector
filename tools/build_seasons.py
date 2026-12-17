@@ -728,6 +728,10 @@ Primož_Brezec 2006 CHA 7 - 82 78 58 71 80 62 79 27 post 低位强攻
 Chris_Douglas-Roberts 2011 MIL 17 - 80 75 62 74 76 82 59 64 drive 变向突破
 Gustavo_Ayón 2012 NOH 15 - 81 68 73 83 79 71 84 25 cut 顺下接应
 Enes_Freedom 2016 OKC 11 - 88 77 56 66 83 69 93 59 post 禁区补篮
+Michael_Dickerson 2000 VAN 8 - 84 85 70 77 70 90 56 85 run 快攻终结
+Renaldo_Balkman 2007 NYK 32 - 79 60 62 84 80 82 85 35 cut 空切接应
+Chris_Childs 2000 NYK 1 - 71 75 87 82 71 82 48 79 drive 持球突破
+Alaa_Abdelnaby 1993 BOS 4 - 82 72 53 73 83 65 79 20 post 低位背打
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -847,6 +851,7 @@ extra_honors["最佳新秀阵容一阵"].add("brownde01-bos-1991")
 extra_honors["扣篮大赛冠军"].add("brownde01-bos-1991")
 extra_honors["总冠军"].add("bridgbi01-gsw-1975")
 extra_honors["最佳新秀阵容一阵"].add("drewjo01-atl-1975")
+teams.update(VAN="温哥华灰熊")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
