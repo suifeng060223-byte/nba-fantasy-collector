@@ -740,6 +740,10 @@ Quincy_Douby 2007 SAC 8 - 74 76 67 71 59 85 41 73 drive 持球突破
 Maurice_Ager 2007 DAL 13 - 78 71 58 70 72 86 51 70 run 快攻终结
 Victor_Claver 2013 POR 18 - 76 70 69 79 76 76 72 69 cut 空切接应
 Keith_Booth 1998 CHI 22 - 75 63 59 73 80 73 74 33 post 低位强攻
+Dwight_Buycks 2018 DET 20 - 77 75 77 73 64 85 48 70 drive 持球突破
+Vítor_Luiz_Faverani 2014 BOS 38 - 79 66 52 79 84 60 82 51 post 低位强攻
+Javaris_Crittenton 2009 WAS 8 - 78 67 79 74 72 84 62 38 run 快攻推进
+Nate_Darling 2021 CHO 30 - 64 73 63 65 62 76 46 79 deep 外线接投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
