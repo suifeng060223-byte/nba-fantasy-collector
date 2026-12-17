@@ -716,6 +716,10 @@ Jim_Cleamons 1976 CLE 35 - 76 78 84 90 86 81 61 52 guard 外线紧逼
 John_Drew 1975 ATL 22 - 87 81 62 76 85 87 88 50 cut 空切终结
 Ron_Brewer 1980 POR 10 - 79 84 71 74 85 82 58 54 drive 突破急停
 Chaundee_Brown_Jr. 2022 ATL 45 - 76 71 57 76 73 81 66 70 run 快攻推进
+Barry_Clemens 1968 CHI 16 - 76 80 64 74 79 74 71 54 cut 底线切入
+Duane_Cooper 1993 LAL 5 - 72 71 79 74 74 86 48 64 pass 突分调度
+Jerome_Beasley 2004 MIA 24 - 76 63 52 70 68 72 74 31 post 禁区强攻
+Kedrick_Brown 2003 BOS 5 - 78 69 59 80 76 87 76 67 run 快攻暴扣
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
