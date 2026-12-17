@@ -643,6 +643,15 @@ Tyler_Dorsey 2018 ATL 2 - 74 76 65 69 76 82 57 80 deep 侧翼接投
 Usman_Garuba 2023 HOU 16 - 76 58 64 84 75 74 86 67 guard 换防协防
 Carlos_Arroyo 2007 ORL 30 - 75 80 84 69 80 81 47 66 pass 突破分球
 Jordan_Adams 2015 MEM 3 - 79 75 62 78 73 76 64 72 cut 空切抢点
+Charles_Bassey 2023 SAS 28 - 82 60 58 85 73 68 89 42 guard 篮下封盖
+Deonte_Burton 2019 OKC 30 - 79 71 57 78 73 82 67 65 drive 强突攻筐
+Jaylen_Adams 2019 ATL 10 - 68 75 80 70 72 84 51 76 pass 突分调度
+Tyler_Ennis 2018 LAL 10 - 75 72 82 74 79 83 57 61 run 快攻推进
+Jonah_Bolden 2019 PHI 43 - 79 69 60 83 76 75 81 74 cut 顺下接应
+James_Anderson 2014 PHI 9 - 77 76 69 74 83 79 68 76 deep 侧翼远投
+MarShon_Brooks 2012 NJN 9 - 82 82 73 68 81 85 65 72 drive 变向突破
+Gary_Forbes 2011 DEN 0 - 78 73 64 74 78 77 71 72 cut 底线切入
+Diante_Garrett 2014 UTA 8 - 70 74 81 76 79 84 53 79 pass 挡拆分球
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -751,6 +760,7 @@ extra_honors["总冠军"].update({"antetth01-mil-2021","baynear01-sas-2014","for
 extra_honors["总冠军"].add("brownde02-sas-2005")
 extra_honors["总冠军"].add("bryanel01-mil-2021")
 extra_honors.setdefault("扣篮大赛冠军",set()).add("evansje01-uta-2012")
+extra_honors["最佳新秀阵容二阵"].add("brookma01-njn-2012")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
