@@ -661,6 +661,15 @@ Cristiano_Felício 2017 CHI 6 - 82 59 53 75 78 68 87 25 post 禁区补篮
 Carsen_Edwards 2020 BOS 4 - 72 76 66 69 74 87 45 78 deep 急停远投
 Jacob_Evans 2019 GSW 10 - 72 70 68 77 72 78 62 64 guard 侧翼协防
 Kadeem_Allen 2019 NYK 0 - 78 76 81 80 76 81 55 80 pass 突分调度
+Wendell_Carter_Jr. 2022 ORL 34 - 86 75 73 83 86 71 91 72 post 低位强攻
+Trent_Forrest 2022 UTA 3 - 77 68 81 79 76 83 56 49 pass 挡拆分球
+Sterling_Brown 2019 MIL 23 - 76 78 64 79 77 80 69 83 deep 底角接投
+Tarik_Black 2017 LAL 28 - 84 50 52 81 77 72 86 25 cut 顺下接应
+Jaron_Blossomgame 2019 CLE 4 - 77 68 56 76 75 79 78 65 run 快下终结
+Zylan_Cheatham 2020 NOP 45 - 79 59 65 76 73 82 76 38 cut 空切攻筐
+Milton_Doyle 2018 BRK 14 - 72 71 74 72 73 83 53 65 drive 变向突破
+Antonius_Cleveland 2020 DAL 3 - 75 63 56 81 73 84 62 57 guard 侧翼协防
+Jabari_Brown 2015 LAL 15 - 79 77 65 67 76 80 54 82 deep 侧翼远投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
