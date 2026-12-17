@@ -732,6 +732,10 @@ Michael_Dickerson 2000 VAN 8 - 84 85 70 77 70 90 56 85 run 快攻终结
 Renaldo_Balkman 2007 NYK 32 - 79 60 62 84 80 82 85 35 cut 空切接应
 Chris_Childs 2000 NYK 1 - 71 75 87 82 71 82 48 79 drive 持球突破
 Alaa_Abdelnaby 1993 BOS 4 - 82 72 53 73 83 65 79 20 post 低位背打
+Charlie_Bell 2007 MIL 42 - 78 80 79 79 67 84 54 81 drive 持球突破
+Michael_Cage 1990 SEA 44 - 82 62 61 83 90 68 94 20 post 篮下强攻
+Kenny_Gattison 1991 CHH 33 - 81 70 63 78 84 71 83 25 cut 顺下接应
+Andrew_Gaze 1999 SAS 10 - 67 79 73 65 65 67 49 76 run 快攻接应
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -852,6 +856,7 @@ extra_honors["扣篮大赛冠军"].add("brownde01-bos-1991")
 extra_honors["总冠军"].add("bridgbi01-gsw-1975")
 extra_honors["最佳新秀阵容一阵"].add("drewjo01-atl-1975")
 teams.update(VAN="温哥华灰熊")
+extra_honors["总冠军"].add("gazean01-sas-1999")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
