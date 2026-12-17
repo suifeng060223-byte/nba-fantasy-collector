@@ -708,6 +708,10 @@ M.L._Carr 1981 BOS 30 - 76 73 69 86 79 82 68 58 guard 强侧封锁
 Dana_Barros 1991 SEA 11 - 75 82 77 70 80 87 42 90 deep 外线急投
 Charles_Bradley 1983 BOS 35 - 76 69 63 74 73 84 59 47 drive 变向切入
 Bill_Buntin 1966 DET 17 - 78 64 55 75 74 65 82 25 post 禁区补篮
+John_Fairchild 1966 LAL 33 - 73 72 56 69 72 76 65 46 cut 底线切入
+Kenny_Carr 1979 LAL 2 - 82 68 57 77 77 81 82 40 run 快攻终结
+Bill_Bridges 1975 GSW 32 - 77 66 70 83 78 64 91 25 post 禁区补篮
+Charlie_Brown_Jr. 2022 PHI 16 - 72 66 59 82 74 82 64 60 guard 侧翼协防
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -825,6 +829,7 @@ extra_honors["总冠军"].add("clarkca01-bos-1984")
 extra_honors["总冠军"].update({"erickke01-lal-1972","costela01-phi-1967","bonharo01-bos-1965","carrml01-bos-1981"})
 extra_honors["最佳新秀阵容一阵"].add("brownde01-bos-1991")
 extra_honors["扣篮大赛冠军"].add("brownde01-bos-1991")
+extra_honors["总冠军"].add("bridgbi01-gsw-1975")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
