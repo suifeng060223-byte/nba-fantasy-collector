@@ -850,6 +850,10 @@ Austin_Reaves 2024 LAL 15 24 84 81 79 71 67 84 61 80 run 快攻抢分
 Draymond_Green 2013 GSW 23 11 71 60 64 81 83 74 77 45 post 低位强攻
 Rudy_Gobert 2023 MIN 27 23 88 49 57 93 95 71 98 20 clutch 关键补篮
 Franz_Wagner 2024 ORL 22 18 86 85 84 76 74 85 72 75 pass 转移助攻
+Adonal_Foyle 2005 GSW 31 - 74 44 42 85 90 61 86 15 guard 护筐封堵
+Alex_Caruso 2020 LAL 4 - 76 74 79 91 68 88 60 74 run 快攻冲刺
+Andrew_Bogut 2015 GSW 12 - 82 51 83 92 94 57 92 16 pass 长传策应
+Anthony_Bennett 2014 CLE 15 - 76 63 49 60 83 73 74 57 drive 强力攻筐
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -991,6 +995,7 @@ historical.update({("ABA","1970",pid) for pid in ("butlemi01","buntibi02","chapm
 extra_honors["总冠军"].add("greendr01-gsw-2022")
 extra_honors.setdefault("NBA 杯冠军",set()).update({"reaveau01-lal-2024","lopezbr01-mil-2025"})
 extra_honors["总冠军"].update({"greendr01-gsw-2015","lopezbr01-mil-2021"})
+extra_honors["总冠军"].update({"carusal01-lal-2020","bogutan01-gsw-2015"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
