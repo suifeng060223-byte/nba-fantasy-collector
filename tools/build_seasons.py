@@ -768,6 +768,10 @@ Corey_Gaines 1995 PHI 5 - 76 69 85 73 63 84 47 51 drive 持球突破
 Steve_Bardo 1996 DET 25 - 73 68 70 78 74 77 65 48 run 快攻推进
 Harry_Gallatin 1952 NYK 11 - 82 74 61 81 87 68 92 20 post 低位强攻
 Nat_Clifton 1952 NYK 8 - 77 65 70 82 88 72 91 19 cut 空切接应
+Claude_English 1971 POR 15 - 71 62 60 74 72 79 69 25 cut 空切接应
+Jimmy_Collins 1972 CHI 22 - 73 71 66 72 61 82 47 39 drive 持球突破
+John_Brown 1978 ATL 50 - 77 74 65 79 81 70 78 27 post 低位强攻
+Mack_Calvin 1978 DEN 20 - 76 78 83 72 61 85 43 46 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -921,6 +925,9 @@ for row in spec.strip().splitlines():
     name=n.replace('_',' ')
     k=name,y,t
     r=pg[k]
+    # Portland roster lists F, Claude English biography specifies small forward.
+    if k == ("Claude English", "1971", "POR") and r["pos"] == "NA":
+        r = dict(r, pos="SF")
     age=int(r['age'])
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
