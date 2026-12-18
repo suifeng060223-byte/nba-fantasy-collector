@@ -829,6 +829,10 @@ Mike_Butler 1970 NOB 10 - 71 76 68 68 62 81 53 77 deep 外线接投
 Bill_Bunting 1970 CAR 42 - 73 68 59 71 73 73 68 42 cut 空切接应
 Wayne_Chapman 1970 KEN 32 - 75 69 62 73 76 72 70 49 run 快攻推进
 Brook_Lopez 2019 MIL 11 - 81 85 60 83 89 65 70 86 deep 弧顶远投
+Draymond_Green 2022 GSW 23 - 78 68 91 93 86 73 83 61 run 抢板快推
+Rudy_Gobert 2025 MIN 27 - 89 50 57 92 94 69 96 24 cut 顺下空接
+Austin_Reaves 2024 LAL 15 - 82 84 85 72 68 81 62 84 pass 挡拆分球
+Brook_Lopez 2025 MIL 11 25 83 84 61 85 88 61 71 83 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -967,6 +971,8 @@ teams.update(STB="BAA 圣路易斯轰炸机")
 historical.update({("BAA","1947","ganttbo01"),("BAA","1947","connoch01"),("BAA","1949","egglelo01")})
 teams.update(NOB="ABA 新奥尔良海盗",CAR="ABA 卡罗来纳美洲狮",KEN="ABA 肯塔基上校")
 historical.update({("ABA","1970",pid) for pid in ("butlemi01","buntibi02","chapmwa01")})
+extra_honors["总冠军"].add("greendr01-gsw-2022")
+extra_honors.setdefault("NBA 杯冠军",set()).update({"reaveau01-lal-2024","lopezbr01-mil-2025"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
