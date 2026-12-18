@@ -776,6 +776,10 @@ Sherron_Collins 2011 CHA 11 - 73 67 75 71 73 80 44 67 drive 持球突破
 Sergei_Bazarevich 1995 ATL 5 - 74 76 82 74 61 84 46 71 run 快攻推进
 Martynas_Andriuškevičius 2006 CLE 15 - 69 61 49 75 71 59 78 28 cut 空切接应
 Ralph_Beard 1951 INO 12 - 82 86 81 76 64 88 50 45 mid 急停跳投
+Dennis_Bell 1975 NYK 46 - 74 70 61 74 72 77 67 32 drive 持球突破
+Bob_Feerick 1947 WSC 10 - 82 85 70 75 76 76 65 40 mid 急停跳投
+Ernie_Calverley 1947 PRO 3 - 72 76 88 72 57 84 42 42 run 快攻推进
+John_Beasley 1968 DLC 44 - 86 77 60 79 88 68 91 20 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -902,11 +906,13 @@ extra_honors["最佳新秀阵容一阵"].add("anderwi01-sas-1989")
 teams.update(KCK="堪萨斯城国王")
 extra_honors["最佳新秀阵容一阵"].add("burleto01-sea-1975")
 teams.update(INO="印第安纳波利斯奥林匹亚人")
+teams.update(WSC="BAA 华盛顿国会", PRO="BAA 普罗维登斯蒸汽压路机", DLC="ABA 达拉斯丛林队")
+historical = {("BAA","1947","feeribo01"), ("BAA","1947","calveer01"), ("ABA","1968","beasljo01")}
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
         for r in csv.DictReader(io.TextIOWrapper(reader,encoding='utf-8-sig')):
-            if r.get('lg','NBA')=='NBA' and int(r['season'])<=2026:
+            if (r.get('lg','NBA')=='NBA' or (r.get('lg'),r['season'],r.get('player_id')) in historical) and int(r['season'])<=2026:
                 yield r
 import unicodedata
 def key(r):
@@ -915,11 +921,11 @@ pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
 honors={}
 for r in rows('End of Season Teams'):
-    title={'All-NBA':'最佳阵容','All-Defense':'最佳防守阵容'}.get(r['type'])
+    title={'All-BAA':'BAA 最佳阵容','All-ABA':'ABA 最佳阵容','All-NBA':'最佳阵容','All-Defense':'最佳防守阵容'}.get(r['type'])
     if title:
         honors.setdefault((r['player_id'],r['season']),[]).append(title+' 一二三'[int(r['number_tm'][0])]+'阵')
 for r in rows('All-Star Selections'):
-    honors.setdefault((r['player_id'],r['season']),[]).append('全明星入选')
+    honors.setdefault((r['player_id'],r['season']),[]).append('ABA 全明星入选' if r.get('lg')=='ABA' else '全明星入选')
 for r in rows('Player Award Shares'):
     if r['winner']=='TRUE' and r['award'] in ('nba mvp','nba dpoy'):
         honors.setdefault((r['player_id'],r['season']),[]).append('常规赛 MVP' if r['award']=='nba mvp' else '最佳防守球员')
@@ -930,6 +936,8 @@ for row in spec.strip().splitlines():
     name=n.replace('_',' ')
     k=name,y,t
     r=pg[k]
+    if r["lg"]=="BAA" and r["pos"]=="NA":
+        r=dict(r,pos={"feeribo01":"SF","calveer01":"PG"}[r["player_id"]])
     # Career archive lists G only. PG/SG is a gameplay assignment.
     if k == ("Ralph Beard", "1951", "INO") and r["pos"] == "NA":
         r = dict(r, pos="PG")
@@ -950,6 +958,7 @@ for row in spec.strip().splitlines():
     else:
         used_seasons.add(image_id)
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
+    if k == ("Bob Feerick","1947","WSC"): alt = ["SG"]
     if k == ("Ralph Beard", "1951", "INO"): alt = ["SG"]
     if n=="LeBron_James" and y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
@@ -958,7 +967,7 @@ for row in spec.strip().splitlines():
         season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=jersey if jersey=="00" else int(jersey),positions=[r['pos']]+alt,
         perGame=per,games=int(r['g']),honors=awards,attributes=dict(zip('finish shot pass def strength speed boards three'.split(),map(int,rest[:8]))),
         trigger=rest[8],trait=rest[9],imageId=image_id,
-        source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='生涯档案为后卫，PG 和 SG 为游戏设定 · 属性为游戏估值' if image_id=='beardra01-ino-1951' else '赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
+        source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='BAA 生涯位置按游戏细分 · 属性为游戏估值' if r['lg']=='BAA' else '生涯档案为后卫，PG 和 SG 为游戏设定 · 属性为游戏估值' if image_id=='beardra01-ino-1951' else '赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
 assert len(cards)==len({c['imageId'] for c in cards})==len(spec.strip().splitlines())
 with open('data/seasons.js','w') as f:
     f.write('const seasonCards=[\n'+',\n'.join(json.dumps(c,ensure_ascii=False) for c in cards)+'\n];\n')
