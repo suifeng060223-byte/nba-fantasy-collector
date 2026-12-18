@@ -315,3 +315,6 @@
 
 ## V4.8 · 797 张独立插画
 - 新增 Dyson、Davis、Creek 和 Cherry 四名稀有球员。RealGM 名单及 StatMuse 核对号码，NBA-ABA 常规赛数据核对场均值，Creek 采用森林狼单队数据。累计 386 人，稀有剩余 46 张。
+
+## V4.8 · 801 张独立插画
+- 新增 Chamberlain、Anderson、Burden 和 Fox 四名稀有球员。StatMuse 核对号码，NBA-ABA 常规赛数据核对场均值。累计 390 人，稀有剩余 42 张。

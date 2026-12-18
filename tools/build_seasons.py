@@ -805,8 +805,13 @@ Jerome_Dyson 2012 NOH 11 - 76 66 72 73 65 84 55 52 drive 持球突破
 Josh_Davis 2005 PHI 23 - 75 72 56 72 79 68 76 71 deep 外线接投
 Mitch_Creek 2019 MIN 55 - 78 69 66 72 77 76 68 62 cut 空切接应
 Will_Cherry 2015 CLE 5 - 69 65 71 75 61 85 49 64 run 快攻推进
+Bill_Chamberlain 1974 PHO 24 - 77 74 63 71 72 78 69 54 cut 空切接应
+Antonio_Anderson 2010 OKC 8 - 73 66 70 76 73 76 61 60 drive 持球突破
+Ticky_Burden 1977 NYK 14 - 75 79 66 69 65 81 50 61 mid 急停跳投
+Harold_Fox 1973 BUF 7 - 70 71 73 70 62 84 51 53 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
+teams.update(BUF="布法罗勇敢者")
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 teams.update(CHH="夏洛特黄蜂",PHW="费城勇士",MIL="雄鹿")
 teams.update(UTA="爵士",POR="开拓者")
