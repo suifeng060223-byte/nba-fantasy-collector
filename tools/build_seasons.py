@@ -841,6 +841,10 @@ Draymond_Green 2014 GSW 23 06 76 69 75 86 84 77 79 66 cut 弱侧空切
 Jrue_Holiday 2018 NOP 11 18 85 82 85 93 78 89 60 74 drive 变向突破
 Rudy_Gobert 2020 UTA 27 20 91 51 55 95 94 73 98 21 run 快下终结
 Brook_Lopez 2014 BRK 11 14 88 82 56 80 90 67 75 28 mid 中距离跳投
+Rudy_Gobert 2016 UTA 27 06 83 48 58 90 87 72 93 18 pass 手递手策应
+Jrue_Holiday 2014 NOP 11 14 80 80 88 86 75 88 57 77 pass 挡拆分球
+Austin_Reaves 2022 LAL 15 17 76 73 71 74 64 79 60 69 cut 弱侧空切
+Brook_Lopez 2017 BRK 11 17 86 82 66 77 88 68 70 79 drive 面框突破
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
