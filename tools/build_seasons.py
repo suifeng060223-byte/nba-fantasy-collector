@@ -809,8 +809,13 @@ Bill_Chamberlain 1974 PHO 24 - 77 74 63 71 72 78 69 54 cut 空切接应
 Antonio_Anderson 2010 OKC 8 - 73 66 70 76 73 76 61 60 drive 持球突破
 Ticky_Burden 1977 NYK 14 - 75 79 66 69 65 81 50 61 mid 急停跳投
 Harold_Fox 1973 BUF 7 - 70 71 73 70 62 84 51 53 run 快攻推进
+Bert_Cook 1955 NYK 5 - 72 74 69 73 68 79 61 54 mid 急停跳投
+John_Barber 1957 STL 25 - 74 61 56 72 78 68 75 24 cut 空切接应
+Gary_Bergen 1957 NYK 18 - 72 62 54 75 79 59 76 21 post 低位强攻
+Mel_Daniels 1977 NYN 34 - 76 65 59 77 82 62 82 23 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
+teams.update(STL="圣路易斯老鹰", NYN="纽约篮网")
 teams.update(BUF="布法罗勇敢者")
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
 teams.update(CHH="夏洛特黄蜂",PHW="费城勇士",MIL="雄鹿")
@@ -971,6 +976,9 @@ for row in spec.strip().splitlines():
     name=n.replace('_',' ')
     k=name,y,t
     r=pg[k]
+    # StatMuse position histories supplement missing 1956-57 positions.
+    if r["pos"]=="NA" and k in {("John Barber","1957","STL"),("Gary Bergen","1957","NYK")}:
+        r=dict(r,pos="PF" if name=="John Barber" else "C")
     if r["lg"]=="BAA" and r["pos"]=="NA":
         r=dict(r,pos={"feeribo01":"SF","calveer01":"PG"}[r["player_id"]])
     # Career archive lists G only. PG/SG is a gameplay assignment.
