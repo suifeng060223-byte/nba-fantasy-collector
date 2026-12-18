@@ -780,6 +780,10 @@ Dennis_Bell 1975 NYK 46 - 74 70 61 74 72 77 67 32 drive 持球突破
 Bob_Feerick 1947 WSC 10 - 82 85 70 75 76 76 65 40 mid 急停跳投
 Ernie_Calverley 1947 PRO 3 - 72 76 88 72 57 84 42 42 run 快攻推进
 John_Beasley 1968 DLC 44 - 86 77 60 79 88 68 91 20 post 低位强攻
+Joe_Crispin 2002 PHO 11 - 68 79 75 66 60 78 42 85 deep 外线接投
+Norman_Black 1981 DET 50 - 74 69 66 72 73 78 56 38 drive 持球突破
+Craig_Dill 1968 PTP 13 - 76 66 54 77 81 62 81 20 post 低位强攻
+Charles_Beasley 1968 DLC 24 - 80 81 78 75 70 81 61 58 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -908,6 +912,9 @@ extra_honors["最佳新秀阵容一阵"].add("burleto01-sea-1975")
 teams.update(INO="印第安纳波利斯奥林匹亚人")
 teams.update(WSC="BAA 华盛顿国会", PRO="BAA 普罗维登斯蒸汽压路机", DLC="ABA 达拉斯丛林队")
 historical = {("BAA","1947","feeribo01"), ("BAA","1947","calveer01"), ("ABA","1968","beasljo01")}
+historical.update({("ABA","1968","dillcr01"), ("ABA","1968","beaslch01")})
+teams.update(PTP="ABA 匹兹堡风笛手")
+extra_honors.setdefault("ABA 总冠军",set()).add("dillcr01-ptp-1968")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -916,6 +923,8 @@ def rows(name):
                 yield r
 import unicodedata
 def key(r):
+    if r.get("player_id") == "beaslch01":
+        return "Charles Beasley", r["season"], r["team"]
     return r["player"].replace("Amar’e","Amare").replace("Amar'e","Amare").replace("Stojaković","Stojakovic").replace("Anfernee Hardaway","Penny Hardaway").replace("Ginóbili","Ginobili").replace("De'Aaron","DeAaron").replace("Dončić","Doncic").replace("Jokić","Jokic").replace("'",'’'),r['season'],r['team']
 pg={key(r):r for r in rows('Player Per Game')}
 roles={key(r):r for r in rows('Player Play By Play')}
