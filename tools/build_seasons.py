@@ -845,6 +845,10 @@ Rudy_Gobert 2016 UTA 27 06 83 48 58 90 87 72 93 18 pass 手递手策应
 Jrue_Holiday 2014 NOP 11 14 80 80 88 86 75 88 57 77 pass 挡拆分球
 Austin_Reaves 2022 LAL 15 17 76 73 71 74 64 79 60 69 cut 弱侧空切
 Brook_Lopez 2017 BRK 11 17 86 82 66 77 88 68 70 79 drive 面框突破
+DeAaron_Fox 2019 SAC 5 - 84 81 86 74 66 98 55 76 mid 急停跳投
+Austin_Reaves 2024 LAL 15 24 84 81 79 71 67 84 61 80 run 快攻抢分
+Draymond_Green 2013 GSW 23 11 71 60 64 81 83 74 77 45 post 低位强攻
+Rudy_Gobert 2023 MIN 27 23 88 49 57 93 95 71 98 20 clutch 关键补篮
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -1033,6 +1037,7 @@ for row in spec.strip().splitlines():
     age=int(r['age'])
     season=str(int(y)-1)+'–'+y[-2:]
     cid=name if s=="-" else name+" · "+(season if s=="*" else "2K"+s)
+    if k==("DeAaron Fox","2019","SAC"): cid="De"+chr(39)+"Aaron Fox"
     awards=honors.get((r['player_id'],y),[])[:]
     image_id=r['player_id']+'-'+t.lower()+'-'+y
     awards.extend(title for title,ids in extra_honors.items() if image_id in ids)
