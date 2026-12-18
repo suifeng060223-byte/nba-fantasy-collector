@@ -772,6 +772,10 @@ Claude_English 1971 POR 15 - 71 62 60 74 72 79 69 25 cut 空切接应
 Jimmy_Collins 1972 CHI 22 - 73 71 66 72 61 82 47 39 drive 持球突破
 John_Brown 1978 ATL 50 - 77 74 65 79 81 70 78 27 post 低位强攻
 Mack_Calvin 1978 DEN 20 - 76 78 83 72 61 85 43 46 run 快攻推进
+Sherron_Collins 2011 CHA 11 - 73 67 75 71 73 80 44 67 drive 持球突破
+Sergei_Bazarevich 1995 ATL 5 - 74 76 82 74 61 84 46 71 run 快攻推进
+Martynas_Andriuškevičius 2006 CLE 15 - 69 61 49 75 71 59 78 28 cut 空切接应
+Ralph_Beard 1951 INO 12 - 82 86 81 76 64 88 50 45 mid 急停跳投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -897,6 +901,7 @@ extra_honors["总冠军"].add("boothke01-chi-1998")
 extra_honors["最佳新秀阵容一阵"].add("anderwi01-sas-1989")
 teams.update(KCK="堪萨斯城国王")
 extra_honors["最佳新秀阵容一阵"].add("burleto01-sea-1975")
+teams.update(INO="印第安纳波利斯奥林匹亚人")
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -925,6 +930,9 @@ for row in spec.strip().splitlines():
     name=n.replace('_',' ')
     k=name,y,t
     r=pg[k]
+    # Career archive lists G only. PG/SG is a gameplay assignment.
+    if k == ("Ralph Beard", "1951", "INO") and r["pos"] == "NA":
+        r = dict(r, pos="PG")
     # Portland roster lists F, Claude English biography specifies small forward.
     if k == ("Claude English", "1971", "POR") and r["pos"] == "NA":
         r = dict(r, pos="SF")
@@ -942,6 +950,7 @@ for row in spec.strip().splitlines():
     else:
         used_seasons.add(image_id)
     alt=[p for p in ['PG','SG','SF','PF','C'] if p!=r['pos'] and int(roles.get(k,{}).get(p.lower()+'_percent') or 0)>=12]
+    if k == ("Ralph Beard", "1951", "INO"): alt = ["SG"]
     if n=="LeBron_James" and y=="2020": alt=['SF']
     per={a:float(r[a+"_per_game"]) if r.get(a+"_per_game") not in (None,"","NA") else None for a in ("pts","trb","ast","stl","blk","tov")}
     print(n,y,r['pos'],alt,awards,per['pts'])
@@ -949,7 +958,7 @@ for row in spec.strip().splitlines():
         season=season,year=int(y),team=teams[t],teamCode=t,age=age,number=jersey if jersey=="00" else int(jersey),positions=[r['pos']]+alt,
         perGame=per,games=int(r['g']),honors=awards,attributes=dict(zip('finish shot pass def strength speed boards three'.split(),map(int,rest[:8]))),
         trigger=rest[8],trait=rest[9],imageId=image_id,
-        source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
+        source='NBA ABA BAA Stats · '+r['player_id']+' / '+t+' / '+y,verification='生涯档案为后卫，PG 和 SG 为游戏设定 · 属性为游戏估值' if image_id=='beardra01-ino-1951' else '赛季统计与主位已核对 · 属性为游戏估值 · 号码和荣誉待复核'))
 assert len(cards)==len({c['imageId'] for c in cards})==len(spec.strip().splitlines())
 with open('data/seasons.js','w') as f:
     f.write('const seasonCards=[\n'+',\n'.join(json.dumps(c,ensure_ascii=False) for c in cards)+'\n];\n')
