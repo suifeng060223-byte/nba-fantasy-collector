@@ -309,3 +309,6 @@
 
 ## V4.8 · 789 张独立插画
 - 新增 DeLaurier、Davis、Akoon-Purcell 和 Bolden 四张稀有卡。RealGM 球队名单核对号码，NBA-ABA 常规赛数据核对场均值。累计 378 人，稀有剩余 54 张。
+
+## V4.8 · 793 张独立插画
+- 新增 2021–22 赛季 Ford、Echenique、Edwards 和 Buchanan 四名稀有球员。RealGM 球队名单核对号码，NBA-ABA 常规赛数据核对场均值。累计 382 人，稀有剩余 50 张。

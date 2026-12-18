@@ -797,6 +797,10 @@ Javin_DeLaurier 2022 MIL 12 - 75 58 57 77 77 74 78 26 cut 顺下接应
 Tyler_Davis 2019 OKC 34 - 78 62 57 73 85 56 79 21 post 低位强攻
 DeVaughn_Akoon-Purcell 2019 DEN 23 - 76 71 66 72 69 81 58 64 drive 持球突破
 Marques_Bolden 2021 CLE 24 - 75 59 54 78 81 66 78 23 cut 空切接应
+Aleem_Ford 2022 ORL 11 - 73 72 60 73 70 76 66 73 deep 外线接投
+Jaime_Echenique 2022 WAS 12 - 76 57 52 76 84 62 77 18 post 低位强攻
+Rob_Edwards 2022 OKC 25 - 71 74 63 70 69 78 55 76 deep 定点远投
+Shaq_Buchanan 2022 MEM 6 - 74 66 65 74 65 84 59 60 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
