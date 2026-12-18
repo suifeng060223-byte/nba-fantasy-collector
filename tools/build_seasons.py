@@ -764,6 +764,10 @@ Omar_Cook 2004 POR 10 - 71 67 81 75 64 84 47 60 drive 持球突破
 Thomas_Gardner 2009 ATL 3 - 73 76 59 71 74 77 54 76 deep 外线接投
 Marcus_Cousin 2011 UTA 50 - 74 61 49 76 83 61 79 20 post 低位强攻
 Tony_Brown 1990 MIL 35 - 76 70 65 78 72 76 61 55 cut 空切接应
+Corey_Gaines 1995 PHI 5 - 76 69 85 73 63 84 47 51 drive 持球突破
+Steve_Bardo 1996 DET 25 - 73 68 70 78 74 77 65 48 run 快攻推进
+Harry_Gallatin 1952 NYK 11 - 82 74 61 81 87 68 92 20 post 低位强攻
+Nat_Clifton 1952 NYK 8 - 77 65 70 82 88 72 91 19 cut 空切接应
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
