@@ -849,6 +849,7 @@ DeAaron_Fox 2019 SAC 5 - 84 81 86 74 66 98 55 76 mid 急停跳投
 Austin_Reaves 2024 LAL 15 24 84 81 79 71 67 84 61 80 run 快攻抢分
 Draymond_Green 2013 GSW 23 11 71 60 64 81 83 74 77 45 post 低位强攻
 Rudy_Gobert 2023 MIN 27 23 88 49 57 93 95 71 98 20 clutch 关键补篮
+Franz_Wagner 2024 ORL 22 18 86 85 84 76 74 85 72 75 pass 转移助攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
