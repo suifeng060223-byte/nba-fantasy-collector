@@ -784,6 +784,15 @@ Joe_Crispin 2002 PHO 11 - 68 79 75 66 60 78 42 85 deep 外线接投
 Norman_Black 1981 DET 50 - 74 69 66 72 73 78 56 38 drive 持球突破
 Craig_Dill 1968 PTP 13 - 76 66 54 77 81 62 81 20 post 低位强攻
 Charles_Beasley 1968 DLC 24 - 80 81 78 75 70 81 61 58 run 快攻推进
+Keith_Appling 2016 ORL 15 - 72 68 72 74 61 85 44 63 drive 持球突破
+Eric_Dawson 2012 SAS 23 - 76 68 55 77 81 67 83 25 post 低位强攻
+Gian_Clavell 2018 DAL 8 - 71 74 67 72 64 79 55 77 deep 外线接投
+Patrick_Christopher 2015 UTA 19 - 73 70 62 72 69 80 57 65 mid 急停跳投
+Sim_Bhullar 2015 SAC 32 - 78 56 53 76 92 45 82 17 post 低位强攻
+Matt_Freije 2007 ATL 4 - 72 73 62 69 74 71 68 67 cut 空切接应
+Sharrod_Ford 2006 PHO 23 - 74 62 55 76 79 75 77 24 run 快攻推进
+Nick_Fazekas 2008 LAC 20 - 80 75 61 72 76 63 82 56 cut 顺下接应
+Robert_Archibald 2003 MEM 21 - 75 62 58 74 82 63 75 22 post 低位强攻
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
