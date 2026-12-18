@@ -330,3 +330,6 @@
 
 ## V4.8 · 817 张独立插画
 - 新增 Gantt、Davis、Eggleston 和 Connors 四名稀有球员。StatMuse 核对号码和 BAA 位置，Davis 采用骑士时期。累计 406 人，稀有剩余 26 张。
+
+## V4.8 · 821 张独立插画
+- 新增 1969–70 ABA Butler、Bunting、Chapman 和 2018–19 雄鹿 Lopez。按球队赛季名单及 StatMuse 核对号码。累计 409 人，稀有剩余 22 张。

@@ -825,6 +825,10 @@ Bob_Gantt 1947 WSC 19 - 74 62 56 75 82 63 78 24 post 低位强攻
 Charlie_Davis 1972 CLE 18 - 73 75 69 66 60 83 49 59 drive 持球突破
 Lonnie_Eggleston 1949 STB 5 - 68 70 73 69 62 78 51 48 run 快攻推进
 Chuck_Connors 1947 BOS 11 - 74 63 60 74 77 69 76 27 cut 空切接应
+Mike_Butler 1970 NOB 10 - 71 76 68 68 62 81 53 77 deep 外线接投
+Bill_Bunting 1970 CAR 42 - 73 68 59 71 73 73 68 42 cut 空切接应
+Wayne_Chapman 1970 KEN 32 - 75 69 62 73 76 72 70 49 run 快攻推进
+Brook_Lopez 2019 MIL 11 - 81 85 60 83 89 65 70 86 deep 弧顶远投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -961,6 +965,8 @@ teams.update(PTP="ABA 匹兹堡风笛手")
 extra_honors.setdefault("ABA 总冠军",set()).add("dillcr01-ptp-1968")
 teams.update(STB="BAA 圣路易斯轰炸机")
 historical.update({("BAA","1947","ganttbo01"),("BAA","1947","connoch01"),("BAA","1949","egglelo01")})
+teams.update(NOB="ABA 新奥尔良海盗",CAR="ABA 卡罗来纳美洲狮",KEN="ABA 肯塔基上校")
+historical.update({("ABA","1970",pid) for pid in ("butlemi01","buntibi02","chapmwa01")})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
