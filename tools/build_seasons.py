@@ -801,6 +801,10 @@ Aleem_Ford 2022 ORL 11 - 73 72 60 73 70 76 66 73 deep 外线接投
 Jaime_Echenique 2022 WAS 12 - 76 57 52 76 84 62 77 18 post 低位强攻
 Rob_Edwards 2022 OKC 25 - 71 74 63 70 69 78 55 76 deep 定点远投
 Shaq_Buchanan 2022 MEM 6 - 74 66 65 74 65 84 59 60 run 快攻推进
+Jerome_Dyson 2012 NOH 11 - 76 66 72 73 65 84 55 52 drive 持球突破
+Josh_Davis 2005 PHI 23 - 75 72 56 72 79 68 76 71 deep 外线接投
+Mitch_Creek 2019 MIN 55 - 78 69 66 72 77 76 68 62 cut 空切接应
+Will_Cherry 2015 CLE 5 - 69 65 71 75 61 85 49 64 run 快攻推进
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")

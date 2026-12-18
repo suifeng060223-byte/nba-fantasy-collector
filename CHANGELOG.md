@@ -312,3 +312,6 @@
 
 ## V4.8 · 793 张独立插画
 - 新增 2021–22 赛季 Ford、Echenique、Edwards 和 Buchanan 四名稀有球员。RealGM 球队名单核对号码，NBA-ABA 常规赛数据核对场均值。累计 382 人，稀有剩余 50 张。
+
+## V4.8 · 797 张独立插画
+- 新增 Dyson、Davis、Creek 和 Cherry 四名稀有球员。RealGM 名单及 StatMuse 核对号码，NBA-ABA 常规赛数据核对场均值，Creek 采用森林狼单队数据。累计 386 人，稀有剩余 46 张。
