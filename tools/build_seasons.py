@@ -854,6 +854,10 @@ Adonal_Foyle 2005 GSW 31 - 74 44 42 85 90 61 86 15 guard 护筐封堵
 Alex_Caruso 2020 LAL 4 - 76 74 79 91 68 88 60 74 run 快攻冲刺
 Andrew_Bogut 2015 GSW 12 - 82 51 83 92 94 57 92 16 pass 长传策应
 Anthony_Bennett 2014 CLE 15 - 76 63 49 60 83 73 74 57 drive 强力攻筐
+Alex_English 1986 DEN 2 - 92 94 80 73 74 85 77 51 mid 高点跳投
+Bill_Cartwright 1992 CHI 24 - 81 70 55 81 89 57 78 13 post 背身勾射
+Carlos_Delfino 2011 MIL 10 - 75 82 75 80 71 78 73 84 pass 侧翼分球
+Donte_DiVincenzo 2024 NYK 0 - 80 86 77 83 71 87 72 93 deep 跑位远投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -995,6 +999,7 @@ historical.update({("ABA","1970",pid) for pid in ("butlemi01","buntibi02","chapm
 extra_honors["总冠军"].add("greendr01-gsw-2022")
 extra_honors.setdefault("NBA 杯冠军",set()).update({"reaveau01-lal-2024","lopezbr01-mil-2025"})
 extra_honors["总冠军"].update({"greendr01-gsw-2015","lopezbr01-mil-2021"})
+extra_honors["总冠军"].add("cartwbi01-chi-1992")
 extra_honors["总冠军"].update({"carusal01-lal-2020","bogutan01-gsw-2015"})
 archive=ZipFile(sys.argv[1])
 def rows(name):
