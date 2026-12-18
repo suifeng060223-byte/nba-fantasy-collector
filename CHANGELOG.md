@@ -327,3 +327,6 @@
 
 ## V4.8 · 813 张独立插画
 - 新增 Doll、Burmaster、Boven 和 Conlin 四名稀有球员。StatMuse 核对号码并补充前两人位置，Burmaster 当季穿过 10 号及 5 号，本卡采用 10 号。累计 402 人，稀有剩余 30 张。
+
+## V4.8 · 817 张独立插画
+- 新增 Gantt、Davis、Eggleston 和 Connors 四名稀有球员。StatMuse 核对号码和 BAA 位置，Davis 采用骑士时期。累计 406 人，稀有剩余 26 张。

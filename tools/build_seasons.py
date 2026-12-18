@@ -821,6 +821,10 @@ Bob_Doll 1950 BOS 19 - 75 64 61 76 80 65 78 26 post 低位强攻
 Jack_Burmaster 1950 SHE 10 - 73 71 72 69 66 80 55 51 drive 持球突破
 Don_Boven 1952 MLH 18 - 74 66 65 72 78 71 72 42 cut 空切接应
 Ed_Conlin 1957 SYR 8 - 75 75 68 70 72 73 72 54 mid 急停跳投
+Bob_Gantt 1947 WSC 19 - 74 62 56 75 82 63 78 24 post 低位强攻
+Charlie_Davis 1972 CLE 18 - 73 75 69 66 60 83 49 59 drive 持球突破
+Lonnie_Eggleston 1949 STB 5 - 68 70 73 69 62 78 51 48 run 快攻推进
+Chuck_Connors 1947 BOS 11 - 74 63 60 74 77 69 76 27 cut 空切接应
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
@@ -955,6 +959,8 @@ historical = {("BAA","1947","feeribo01"), ("BAA","1947","calveer01"), ("ABA","19
 historical.update({("ABA","1968","dillcr01"), ("ABA","1968","beaslch01")})
 teams.update(PTP="ABA 匹兹堡风笛手")
 extra_honors.setdefault("ABA 总冠军",set()).add("dillcr01-ptp-1968")
+teams.update(STB="BAA 圣路易斯轰炸机")
+historical.update({("BAA","1947","ganttbo01"),("BAA","1947","connoch01"),("BAA","1949","egglelo01")})
 archive=ZipFile(sys.argv[1])
 def rows(name):
     with archive.open(name+'.csv') as reader:
@@ -992,7 +998,7 @@ for row in spec.strip().splitlines():
     if r["pos"]=="NA" and k in {("John Barber","1957","STL"),("Gary Bergen","1957","NYK")}:
         r=dict(r,pos="PF" if name=="John Barber" else "C")
     if r["lg"]=="BAA" and r["pos"]=="NA":
-        r=dict(r,pos={"feeribo01":"SF","calveer01":"PG"}[r["player_id"]])
+        r=dict(r,pos={"ganttbo01":"PF","connoch01":"PF","egglelo01":"PG","feeribo01":"SF","calveer01":"PG"}[r["player_id"]])
     # Career archive lists G only. PG/SG is a gameplay assignment.
     if k == ("Ralph Beard", "1951", "INO") and r["pos"] == "NA":
         r = dict(r, pos="PG")
