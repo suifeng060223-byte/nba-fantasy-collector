@@ -813,6 +813,10 @@ Bert_Cook 1955 NYK 5 - 72 74 69 73 68 79 61 54 mid 急停跳投
 John_Barber 1957 STL 25 - 74 61 56 72 78 68 75 24 cut 空切接应
 Gary_Bergen 1957 NYK 18 - 72 62 54 75 79 59 76 21 post 低位强攻
 Mel_Daniels 1977 NYN 34 - 76 65 59 77 82 62 82 23 post 低位强攻
+Geoff_Crompton 1983 SAS 50 - 75 58 55 76 87 56 80 18 post 低位强攻
+Walt_Budko 1952 PHW 19 - 74 67 63 73 79 65 77 28 cut 空切接应
+Bird_Averitt 1977 BUF 14 - 74 72 69 65 61 85 48 56 drive 持球突破
+Dick_Farley 1959 DET 22 - 71 73 69 74 68 75 60 52 mid 急停跳投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(STL="圣路易斯老鹰", NYN="纽约篮网")

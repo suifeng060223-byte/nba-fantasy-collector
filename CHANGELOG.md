@@ -321,3 +321,6 @@
 
 ## V4.8 · 805 张独立插画
 - 新增 Cook、Barber、Bergen 和 Daniels 四名稀有球员。StatMuse 核对号码并补充 Barber 和 Bergen 的位置，NBA-ABA 常规赛数据核对场均值。累计 394 人，稀有剩余 38 张。
+
+## V4.8 · 809 张独立插画
+- 新增 Crompton、Budko、Averitt 和 Farley 四名稀有球员。StatMuse 按赛季核对号码，NBA-ABA 常规赛数据核对场均值。累计 398 人，稀有剩余 34 张。
