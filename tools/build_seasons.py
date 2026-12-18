@@ -793,6 +793,10 @@ Matt_Freije 2007 ATL 4 - 72 73 62 69 74 71 68 67 cut 空切接应
 Sharrod_Ford 2006 PHO 23 - 74 62 55 76 79 75 77 24 run 快攻推进
 Nick_Fazekas 2008 LAC 20 - 80 75 61 72 76 63 82 56 cut 顺下接应
 Robert_Archibald 2003 MEM 21 - 75 62 58 74 82 63 75 22 post 低位强攻
+Javin_DeLaurier 2022 MIL 12 - 75 58 57 77 77 74 78 26 cut 顺下接应
+Tyler_Davis 2019 OKC 34 - 78 62 57 73 85 56 79 21 post 低位强攻
+DeVaughn_Akoon-Purcell 2019 DEN 23 - 76 71 66 72 69 81 58 64 drive 持球突破
+Marques_Bolden 2021 CLE 24 - 75 59 54 78 81 66 78 23 cut 空切接应
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
