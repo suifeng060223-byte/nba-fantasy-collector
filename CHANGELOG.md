@@ -324,3 +324,6 @@
 
 ## V4.8 · 809 张独立插画
 - 新增 Crompton、Budko、Averitt 和 Farley 四名稀有球员。StatMuse 按赛季核对号码，NBA-ABA 常规赛数据核对场均值。累计 398 人，稀有剩余 34 张。
+
+## V4.8 · 813 张独立插画
+- 新增 Doll、Burmaster、Boven 和 Conlin 四名稀有球员。StatMuse 核对号码并补充前两人位置，Burmaster 当季穿过 10 号及 5 号，本卡采用 10 号。累计 402 人，稀有剩余 30 张。

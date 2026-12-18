@@ -817,8 +817,13 @@ Geoff_Crompton 1983 SAS 50 - 75 58 55 76 87 56 80 18 post 低位强攻
 Walt_Budko 1952 PHW 19 - 74 67 63 73 79 65 77 28 cut 空切接应
 Bird_Averitt 1977 BUF 14 - 74 72 69 65 61 85 48 56 drive 持球突破
 Dick_Farley 1959 DET 22 - 71 73 69 74 68 75 60 52 mid 急停跳投
+Bob_Doll 1950 BOS 19 - 75 64 61 76 80 65 78 26 post 低位强攻
+Jack_Burmaster 1950 SHE 10 - 73 71 72 69 66 80 55 51 drive 持球突破
+Don_Boven 1952 MLH 18 - 74 66 65 72 78 71 72 42 cut 空切接应
+Ed_Conlin 1957 SYR 8 - 75 75 68 70 72 73 72 54 mid 急停跳投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
+teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
 teams.update(STL="圣路易斯老鹰", NYN="纽约篮网")
 teams.update(BUF="布法罗勇敢者")
 teams.update(SAS="马刺",DAL="独行侠",MIN="森林狼",BOS="凯尔特人",NOH="黄蜂（新奥尔良）",PHO="太阳",TOR="猛龙",NJN="篮网")
@@ -980,6 +985,9 @@ for row in spec.strip().splitlines():
     name=n.replace('_',' ')
     k=name,y,t
     r=pg[k]
+    # StatMuse positions for missing 1949-50 entries. Burmaster also wore 5.
+    if r["pos"]=="NA" and k in {("Bob Doll","1950","BOS"),("Jack Burmaster","1950","SHE")}:
+        r=dict(r,pos="PF" if name=="Bob Doll" else "SG")
     # StatMuse position histories supplement missing 1956-57 positions.
     if r["pos"]=="NA" and k in {("John Barber","1957","STL"),("Gary Bergen","1957","NYK")}:
         r=dict(r,pos="PF" if name=="John Barber" else "C")
