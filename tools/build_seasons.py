@@ -837,6 +837,10 @@ Klay_Thompson 2014 GSW 11 06 79 90 67 81 70 81 54 94 cut 反跑空切
 Draymond_Green 2015 GSW 23 15 81 72 82 96 90 78 86 72 drive 强突篮下
 Austin_Reaves 2023 LAL 15 08 80 84 78 72 65 80 57 87 deep 定点远投
 Brook_Lopez 2021 MIL 11 21 85 80 58 86 91 66 74 77 cut 顺下空接
+Draymond_Green 2014 GSW 23 06 76 69 75 86 84 77 79 66 cut 弱侧空切
+Jrue_Holiday 2018 NOP 11 18 85 82 85 93 78 89 60 74 drive 变向突破
+Rudy_Gobert 2020 UTA 27 20 91 51 55 95 94 73 98 21 run 快下终结
+Brook_Lopez 2014 BRK 11 14 88 82 56 80 90 67 75 28 mid 中距离跳投
 """
 teams=dict(zip('CLE LAL CHI ORL GSW OKC NYK MIA HOU PHI DEN'.split(),'骑士 湖人 公牛 魔术 勇士 雷霆 尼克斯 热火 火箭 76人 掘金'.split()))
 teams.update(SHE="希博伊根红人",MLH="密尔沃基老鹰",SYR="锡拉丘兹民族")
