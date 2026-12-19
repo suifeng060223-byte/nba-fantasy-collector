@@ -45,13 +45,13 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
           const top=DB.filter(p=>p[3]>=95);
           const actions=top.filter(p=>photoOptions(p[6],true,p[0]).some(x=>x.action));
           const count=DB.filter(p=>photoOptions(p[6],true,p[0]).length).length;
-          return [nodes.filter(n=>n.id.startsWith('asset/images/')).length,nodes.length,
+          return [nodes.filter(n=>n.id.startsWith('asset/images/players/')).length,nodes.length,
                   localPhotos.size,count,actions.length,top.length];
         }""")
         print(path.name,'photos, all assets, players, cards, premium coverage:',stats,flush=True)
         assert stats[0]==photo_count and stats[4]==stats[5] and stats[5]>0
-        if path==candidate: assert stats[0]==stats[1]
-        else: assert stats[1]==1010
+        if path==candidate: assert stats[0]+20==stats[1]
+        else: assert stats[1]==1030
         page.click('#guideNext')
         page.click('#guideNext')
         page.click('#guideNext')

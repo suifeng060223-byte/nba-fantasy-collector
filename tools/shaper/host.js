@@ -72,9 +72,9 @@ const ShaperGame=(()=>{
    });
    await Promise.all(important.map(img=>img.decode()));
    await new Promise(resolve=>requestAnimationFrame(resolve));
-   if(check!==revision||reported||document.hidden||saveBlocked)return;
+   if(check!==revision||reported||document.hidden)return;
    if(!photoCatalogReady||DB.length!==packaged.rosterCount||
-      !localPhotos.size||localPhotos.size!==packaged.players.length||
+      (packaged.pixelOnly?!seasonCards.length || seasonCards.some(v=>!v.imageId):!localPhotos.size)||localPhotos.size!==packaged.players.length||
       !byId('recent').childElementCount||!document.querySelector('.view.active')||
       !document.querySelector('button[data-tab="matches"]')||
       (state.guide==='start'&&!byId('guideNext'))||typeof Matches==='undefined'||

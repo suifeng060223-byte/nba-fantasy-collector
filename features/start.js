@@ -44,9 +44,9 @@ function firstGame(){
  }
 }
 function starterGift(){
- if(saveBlocked||state.giftClaimed)return;
+ if(state.giftClaimed)return;
  try{
-  if(JSON.parse(localStorage.getItem(SAVE_KEY)||'{}').giftClaimed)return location.reload();
+  if(!saveBlocked&&JSON.parse(localStorage.getItem(SAVE_KEY)||'{}').giftClaimed)return location.reload();
  }catch(error){if(error.name!=='SecurityError')return}
  const used=new Set(),cards=[];
  // This pack never calls rarityRoll or increments paid pull counters.
@@ -66,7 +66,7 @@ function starterGift(){
 }
 function showGuide(){
  const box=document.getElementById('tipoff');
- if((state.guide==='done'&&state.giftClaimed)||saveBlocked){box.replaceChildren();return}
+ if((state.guide==='done'&&state.giftClaimed)){box.replaceChildren();return}
  if(!state.guide||state.guide==='done'){
   box.innerHTML=state.giftClaimed?'':'<button class="secondary" onclick="starterGift()">领取一次性新手十连</button>';
   return;
@@ -83,12 +83,12 @@ function showGuide(){
 }
 showGuide();
 
-// Accept old raw exports as well as mode-tagged saves. Reject unsafe DOM values.
+// Accept only mode-tagged test backups. Reject unsafe DOM values.
 function restoreData(data){
  const valid=n=>Number.isSafeInteger(n)&&n>=0;
  const record=v=>v&&typeof v==='object'&&!Array.isArray(v);
  if(!record(data)||!Array.isArray(data.owned)||![data.coins,data.gems,data.pulls].every(valid))throw Error('存档结构不完整');
- if(!isStandardSave(data))throw Error('仅支持正式存档，不能导入其他版本的特殊存档');
+ if(!isTestSave(data))throw Error('只支持测试存档，正式进度保持独立');
  const ids=new Set();
  for(const c of data.owned){
   if(!record(c)||!player(c.id)||!/^\d+(\.\d+)?$/.test(String(c.uid))||ids.has(String(c.uid))||!valid(c.level??0)||(c.level??0)>5)
@@ -98,7 +98,7 @@ function restoreData(data){
   normalizeCard(c);
   ids.add(String(c.uid));
  }
- const value=standardSave(data);
+ const value=testSave(data);
  if(value.teamName!==undefined&&typeof value.teamName!=='string')throw Error('队名格式错误');
  if(value.matches?.squads&&Object.values(value.matches.squads).some(slots=>!record(slots)))throw Error('挑战阵容格式错误');
  if(![value.lineup,value.tasks,value.achievements].every(record)||!Array.isArray(value.exchangeSelection))throw Error('阵容或任务格式错误');

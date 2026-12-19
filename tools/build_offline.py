@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / 'images/players'
 SOURCE = (ROOT / 'index.html').read_text(encoding='utf8')
 VERSION = re.search(r'<title>.*? (V[\d.]+)</title>', SOURCE)[1]
-MIME = {'.webp':'image/webp', '.jpg':'image/jpeg', '.svg':'image/svg+xml'}
+MIME = {'.png':'image/png', '.webp':'image/webp', '.jpg':'image/jpeg', '.svg':'image/svg+xml'}
 
 
 def data_uri(path):
@@ -101,6 +101,7 @@ def build(out, community, report):
           'actions:',sum(('action' in p)+len(p.get('actionByCard',{})) for p in players))
     if not community:
         files.update((ROOT / 'matches/logos').glob('*.svg'))
+    files.update((ROOT / 'images/pixel').glob('*.png'))
     content = embed(page,players,files)
     if community:
         target = out / f'FC-{VERSION}-Hupu-candidate.zip'

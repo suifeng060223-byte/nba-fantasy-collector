@@ -8,8 +8,12 @@ with sync_playwright() as pw:
     page = browser.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.route('**/*', lambda route: route.fulfill(path=Path('index.html'))
-               if route.request.url == 'http://game.test/' else route.abort())
+    def serve(route):
+        path=route.request.url.removeprefix('http://game.test/').split('?')[0] or 'index.html'
+        if path in ('index.html','data/seasons.js','features/versions.js','matches/data.js','features/chemistry.js'):
+            return route.fulfill(path=Path(path))
+        route.abort()
+    page.route('**/*', serve)
     page.goto('http://game.test/')
     page.evaluate("""() => {
       window.drawTest=(...scores)=>showReveal(scores.map((score,i)=>({

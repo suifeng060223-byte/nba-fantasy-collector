@@ -59,7 +59,7 @@ const Posters=(()=>{
  async function readArt(card){
   const p=card.data||player(card.id);
   if(!p)return null;
-  const photos=photoOptions(p[6],true,p[0]).filter(x=>x.url.startsWith('images/players/')&&
+  const photos=photoOptions(p[6],true,p[0]).filter(x=>x.pixel||x.url.startsWith('images/players/')&&
    (x.action||RANK[card.rarity]<5)&&x.source&&x.license&&/CC |CC0|Public domain/i.test(x.credit));
   for(const photo of photos){
    try{
@@ -92,6 +92,7 @@ const Posters=(()=>{
    if(img){
     const ratio=Math.min(w/img.naturalWidth,h/img.naturalHeight);
     const a=ratio*img.naturalWidth,b=ratio*img.naturalHeight;
+    ctx.imageSmoothingEnabled=!art[i].photo.pixel;
     ctx.drawImage(img,x+(w-a)/2,y+(h-b)/2,a,b);
    }else{
     ctx.textAlign='center';
@@ -156,7 +157,7 @@ const Posters=(()=>{
   text(gameURL,64,1306,25,white,765);
   const credits=[...new Set(art.filter(Boolean).map(x=>x.photo.credit))];
   if(credits.length){
-   text('摄影 · '+credits.slice(0,3).join(' / '),65,1350,19,ice,770,500);
+   text('图像 · '+credits.slice(0,3).join(' / '),65,1350,19,ice,770,500);
    text(credits.slice(3).join(' / ')+'    资料照未必同赛季 · 许可见站内「图片署名」',65,1388,19,ice,765,500);
   }
   if(el('withQR').checked){
@@ -189,9 +190,9 @@ const Posters=(()=>{
   generate({kind:'card',label:'球星收藏',cards:[{...c,data:player(c.id)}]});
  }
  function report(g,opponent,verdict){
-  const p=player(g.mvp.name);
+  const p=player(g.mvp.cardId||g.mvp.name);
   generate({kind:'report',label:'比赛战报',teams:g.teams,opponent,verdict,mvp:g.mvp,
-   cards:[{id:g.mvp.name,data:p||[g.mvp.name,'',null,0,'普通','',g.mvp.name],rarity:g.mvp.tier||'普通'}]});
+   cards:[{id:g.mvp.cardId||g.mvp.name,data:p||[g.mvp.name,'',null,0,'普通','',g.mvp.name],rarity:g.mvp.tier||'普通'}]});
  }
  el('withQR').onchange=()=>generate(current);
  el('teamName').value=state.teamName||'';

@@ -51,6 +51,30 @@ function newGame(home,away){
 function clockText(g){
  return (g.period>4?'加时 '+(g.period-4):'第 '+g.period+' 节')+' · '+[Math.floor(g.time/60),g.time%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
+// Situational ratings use the card's season, never the player's career maximum.
+function seasonEdge(shooter,passer,marker,t,three,transition,clutch){
+ const a=shooter.profile,b=passer.profile,d=marker.profile;
+ const run=t===3||transition;
+ let value=0;
+ if(a&&!three){
+  // Keep the position boost and level already applied by prepare().
+  const finish=run||t===1;
+  const target=finish?a.finish:t===4?a.shot:.55*a.finish+.45*a.shot;
+  value+=target-Math.round(.55*a.finish+.45*a.shot);
+  if(run)value+=(a.speed-85)*.18;
+  if(t===1)value+=(a.strength-85)*.18;
+ }
+ if(d&&!three)value-=((run?d.speed:t===1?d.strength:85)-85)*.12;
+ const triggers={
+  run:run&&!three?4:0,drive:(run||t===1)&&!three?4:0,
+  mid:t===4&&!three?4:0,post:t===1&&!three?5:0,
+  clutch:clutch?5:0,deep:t===2&&three?4:0,cut:passer.pass>=85?3:0
+ };
+ const bonus=triggers[a?.trigger]||0;
+ const assist=b?.trigger==='pass'?3:0, guard=d?.trigger==='guard'&&!three?4:0;
+ const active=[bonus&&a,assist&&b,guard&&d].filter(Boolean);
+ return {value:value+Math.min(6,bonus+assist)-guard,traits:active.map(p=>p.trait)};
+}
 function playPossession(g){
  if(g.done)return;
  const side=g.ball,off=g.teams[side],opp=g.teams[1-side];
@@ -61,7 +85,8 @@ function playPossession(g){
  const shooter=pick(attack,p=>(p.score-48)*(t===1&&p.i>=3||t===2&&p.i<3?2.5:1)*(p.energy+80));
  const marker=defense[shooter.i];
  const passer=pick(attack.filter(p=>p!==shooter),p=>(p.pass-45)*(p.i===0?2.3:1));
- const shot3=Math.random() < [0.33,0.1,0.68,0.29,0.24][t]*(shooter.i===4?0.42:1);
+ const range=shooter.profile?clamp((shooter.profile.three-48)/40,.025,1.15):1;
+ const shot3=Math.random() < [0.33,0.1,0.68,0.29,0.24][t]*(shooter.i===4?0.42:1)*range;
  const fx=off.effects||{},defenseFx=opp.effects||{};
  const clutch=g.period>=4&&g.time<=120&&Math.abs(off.points-opp.points)<=5;
  const big=shooter.i>=3;
@@ -70,7 +95,8 @@ function playPossession(g){
  const situational=(clutch?fx.clutch||0:0)+(fast||g.breakaway?fx.break||0:0)
    +(shot3?fx.cut||0:big?fx.inside||0:fx.drive||0)
    +(screen?(fx.pick||0)+(fx.lob||0):0);
- const skill=(shot3?shooter.three:shooter.score)+Math.min(4,extra+situational);
+ const season=seasonEdge(shooter,passer,marker,t,shot3,g.breakaway,clutch);
+ const skill=(shot3?shooter.three:shooter.score)+Math.min(4,extra+situational)+season.value;
  const advantage=matchup(t,opp.tactic);
  off.attackCount++;
  if(advantage>0)off.favorable++;
@@ -91,7 +117,7 @@ function playPossession(g){
   const chance=(shot3?.368:.585)+edge*.006+(stop?.006:0)+(fast&&g.breakaway?.15:0)
    +(slow?.002:0)+(t===1&&shooter.i>=3?.041:0)-(100-shooter.energy)*.0009;
   g.breakaway=false;
-  const move=screen&&fx.lob?'空接':screen&&fx.pick?'挡拆顺下':shot3?'外线出手':t===1?'背身强打':fast?'快攻上篮':'突破抛投';
+  const move=screen&&fx.lob?'空接':screen&&fx.pick?'挡拆顺下':shot3?'外线出手':t===1?'背身强打':fast?'快攻上篮':slow&&shooter.profile?'中投':'突破抛投';
   // Compare the very same roll with and without the direct matchup modifier.
   const roll=block?1:Math.random();
   const hit=roll<clamp(chance,.18,.82);
@@ -113,6 +139,7 @@ function playPossession(g){
    rebound.reb++;
    event=shooter.name+' '+move+(block?'被 '+marker.name+' 封盖':'未中')+' · '+rebound.name+' 篮板';
   }
+  if(season.traits.length)event+=' · '+season.traits.join(' / ');
   if(tipped)event+=hit?' · 战术克制破局':' · 战术克制干扰';
  }
  for(const team of g.teams)for(const p of team.players){

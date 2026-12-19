@@ -14,6 +14,9 @@ def serve(route):
     url = route.request.url
     if url == 'http://game.test/':
         return route.fulfill(path=Path('index.html'))
+    path=Path(url.removeprefix('http://game.test/').split('?')[0])
+    if path.as_posix() in ('data/seasons.js','features/versions.js','matches/data.js','features/chemistry.js'):
+        return route.fulfill(path=path)
     if url.endswith('data/roster.csv'):
         return route.fulfill(body=csv, headers={'Access-Control-Allow-Origin': '*'})
     route.abort()
@@ -29,7 +32,7 @@ with sync_playwright() as pw:
     page.on('dialog', lambda dialog: (messages.append(dialog.message), dialog.accept()))
     page.route('**/*', serve)
     page.goto('http://game.test/')
-    page.wait_for_function('DB.length===503')
+    page.wait_for_function('DB.length===532')
     print(page.evaluate("""() => ({
         base: new Set(DB.slice(0,500).filter(p=>eligiblePositions(p).length>1).map(athleteKey)).size,
         wilt: positionLabel(player('Wilt Chamberlain')),
@@ -50,7 +53,7 @@ with sync_playwright() as pw:
             JSON.stringify({...fresh(),coins:321,owned,lineup:{C:1,PF:'2',PG:4,SG:5,SF:6}}));
         }""",old_flag)
         page.reload()
-        page.wait_for_function('DB.length===503')
+        page.wait_for_function('DB.length===532')
         page.evaluate("switchTab('lineup')")
         assert page.evaluate("""!state.lineup.C && state.lineup.PF==='2' && state.coins===321 &&
           state.owned.length===9 && state.owned[0].locked && lineupMetrics().chosen.length===4""")
@@ -66,7 +69,7 @@ with sync_playwright() as pw:
         page.evaluate("setLineup('PF','9')")
         assert page.evaluate("lineupMetrics().chosen.length===5")
         page.reload()
-        page.wait_for_function('DB.length===503')
+        page.wait_for_function('DB.length===532')
         assert page.evaluate("state.lineup.PF==='9' && state.lineup.C==='2'")
         page.evaluate("setLineup('PG','8'); setLineup('SG','7')")
         assert len(messages)==1 and '已在 PG' in messages[0]
